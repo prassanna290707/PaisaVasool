@@ -1,0 +1,50 @@
+{
+  "topics": 140,
+  "tuning average": {
+    "trend_scout": 3.4,
+    "last_month_fastest": 2.8,
+    "random": 2.0
+  },
+  "21 dates in 2025, average": {
+    "trend_scout": 4.76,
+    "last_month_fastest": 1.95,
+    "random": 2.0
+  },
+  "tuning by date": [
+    {
+      "date": "2026-01-09",
+      "topics": 127,
+      "trend_scout": 4,
+      "last_month_fastest": 1,
+      "random": 2
+    },
+    {
+      "date": "2026-01-16",
+      "topics": 130,
+      "trend_scout": 1,
+      "last_month_fastest": 3,
+      "random": 2
+    },
+    {
+      "date": "2026-01-23",
+      "topics": 129,
+      "trend_scout": 2,
+      "last_month_fastest": 2,
+      "random": 2
+    },
+    {
+      "date": "2026-01-30",
+      "topics": 128,
+      "trend_scout": 5,
+      "last_month_fastest": 5,
+      "random": 2
+    },
+    {
+      "date": "2026-02-06",
+      "topics": 126,
+      "trend_scout": 5,
+      "last_month_fastest": 3,
+      "random": 2
+    }
+  ]
+}
