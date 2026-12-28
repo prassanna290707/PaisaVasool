@@ -1,6 +1,6 @@
 """Run everything and write RESULTS.md. This is the one command that reproduces the results.
 
-Run:  python run_all.py              about 6 to 15 minutes
+Run:  python run_all.py              about 8 to 18 minutes
       python run_all.py --steps 4 5  only some steps
       python run_all.py --summary    only rewrite RESULTS.md from the saved scores
 
@@ -22,6 +22,8 @@ STEPS = [("Make the clues", "Influencer_Intel", ["features.py"]),
          ("Check every creator, real and altered", "Campaign_Auditor", ["campaign_auditor.py", "prepare"]),
          ("Train and test Campaign Auditor", "Campaign_Auditor", ["campaign_auditor.py", "test"]),
          ("Test the spending plans", "Planner", ["backtest.py", "headset"]),
+         ("Test the range of the whole plan", "Planner", ["range_test.py"]),
+         ("Measure the drop for labelled ads", "Planner", ["sponsored.py"]),
          ("Make one plan and time it", "Planner", ["planner.py"])]
 
 
@@ -34,8 +36,9 @@ def summary():
     i, t3 = read("Influencer_Intel", "tuning_results.json"), read("Influencer_Intel", "three_post_results.json")
     t, a = read("Trend_Scout", "trend_results.json"), read("Campaign_Auditor", "audit_results.json")
     p, s = read("Planner", "plan_results_headset.json"), read("Planner", "speed.json")
-    missing = [n for n, x in zip(("Influencer Intel", "three posts", "Trend Scout", "Campaign Auditor", "plans", "speed"),
-                                 (i, t3, t, a, p, s)) if x is None]
+    w, ad = read("Planner", "range_results.json"), read("Planner", "sponsored_effect.json")
+    missing = [n for n, x in zip(("Influencer Intel", "three posts", "Trend Scout", "Campaign Auditor", "plans", "speed", "plan range", "labelled ads"),
+                                 (i, t3, t, a, p, s, w, ad)) if x is None]
     if missing:
         sys.exit("Scores missing for: " + ", ".join(missing) + ". Run python run_all.py first.")
     row = lambda *c: "| " + " | ".join(str(x) for x in c) + " |"
@@ -70,6 +73,19 @@ def summary():
             row("Plan", "Total views", "Budget wasted"), row(*["---"] * 3)]
     x = p["20% of creators altered"]
     out += [row(n, cr(v), x["budget wasted on altered creators"][n]) for n, v in x["total views"].items()]
+    c = ad["check on later ads"]
+    out += ["", "## Range of the whole plan", "",
+            f"{w['plans']} past plans: 8 dates at least 28 days apart, 3 briefs. An 80% range should be right about {.8 * w['plans']:.0f} times.", "",
+            row("Range", "Real total inside", "Typical high divided by low"), row(*["---"] * 3),
+            row("Ours", w["planner's 80% range, inside"], w["typical high divided by low"]["planner"]),
+            row("Ours, width chosen without the tested date", w["width chosen without the tested date, inside"], ""),
+            row("Before the width was corrected", w["raw simulation, inside"], w["typical high divided by low"]["raw simulation"]),
+            row("Adding up each creator's low and high", w["adding up creator ranges, inside"], w["typical high divided by low"]["added up"]), "",
+            "The width was chosen after seeing these plans, so the second row is the fairer number.", "",
+            "## Labelled ads", "",
+            f"Labelled ads got {ad['times_normal']} times the views the planner expects for a normal Short (95% interval {ad['low']} to {ad['high']}; "
+            f"{ad['ads']} ads, {ad['creators']} creators). On {c['ads']} later ads, using a drop learned earlier cut the error from "
+            f"{c['error_without_the_drop']} to {c['error_with_the_drop']}. The app shows this as a warning; it does not change the plan or its score."]
     out += ["", "## Speed and cost of one plan", "", row("Measure", "Value"), row("---", "---")]
     out += [row(k.capitalize(), v) for k, v in s.items()]
     (ROOT / "RESULTS.md").write_text("\n".join(out) + "\n", encoding="utf-8")

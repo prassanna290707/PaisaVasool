@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Toaster } from "sonner"
 import { ApproveBar } from "@/components/ApproveBar"
 import { BriefPanel } from "@/components/BriefPanel"
@@ -26,12 +26,13 @@ export default function App() {
   const [error, setError] = useState("")
   const [approved, setApproved] = useState<string | null>(null)
   const [round, setRound] = useState(0)
+  const [ad, setAd] = useState(false)
   const shown = useRef("")
 
   useEffect(() => {
     getOptions().then((o) => {
       setOptions(o)
-      setAsk((a) => a ?? { brief: { ...blank, sample: "headset" }, budget: 1_000_000, limits: o.limits, banned: [] })
+      setAsk((a) => a ?? { brief: { ...blank, sample: "headset" }, budget: 1_000_000, limits: o.limits, banned: [], sponsored: false })
       setError("")
     }).catch((e) => { setError(e.message); setBusy(false) })
   }, [round])
@@ -53,6 +54,9 @@ export default function App() {
   const change = useCallback((x: Partial<Ask>) => setAsk((a) => a && { ...a, ...x }), [])
   const newBrief = !!plan && !!ask && shown.current !== JSON.stringify(ask.brief)
 
+  const effect = ad ? (options?.sponsored ?? null) : null
+  const view = useMemo(() => (plan && effect ? asAd(plan, effect.times_normal) : plan), [plan, effect])
+
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[21rem_minmax(0,1fr)]">
       {options && ask ? (
@@ -72,9 +76,9 @@ export default function App() {
               </AlertDescription>
             </Alert>
           )}
-          {!plan || (busy && newBrief) ? busy && <Waiting /> : ask && goal !== null && (
+          {!plan || !view || (busy && newBrief) ? busy && <Waiting /> : ask && goal !== null && (
             <div className={cn("flex flex-col gap-16 transition-opacity", busy && "opacity-55")}>
-              <Outcome plan={plan} goal={goal} onGoal={setGoal} />
+              <Outcome plan={view} goal={goal} onGoal={setGoal} ad={ad} effect={options!.sponsored} onAd={(x) => { setAd(x); setApproved(null) }} />
               <Creators key={plan.brand} plan={plan} onRemove={(u) => change({ banned: [...ask.banned, u] })} />
               <Debate items={plan.disagreements} />
               <LeftOut plan={plan} ask={ask} onAllow={(u) => change({ banned: ask.banned.filter((x) => x !== u) })} />
@@ -82,13 +86,19 @@ export default function App() {
             </div>
           )}
         </div>
-        {plan && ask && goal !== null && !(busy && newBrief) && (
-          <div className="sticky bottom-0 mt-auto"><ApproveBar plan={plan} ask={ask} goal={goal} busy={busy || !!error} approved={approved} onApproved={setApproved} /></div>
+        {view && ask && goal !== null && !(busy && newBrief) && (
+          <div className="sticky bottom-0 mt-auto"><ApproveBar plan={view} ask={{ ...ask, sponsored: ad }} goal={goal} busy={busy || !!error} approved={approved} onApproved={setApproved} /></div>
         )}
       </main>
       <Toaster position="top-right" toastOptions={{ className: "font-sans!" }} />
     </div>
   )
+}
+
+/** The same plan if every post is a labelled ad. The creators stay the same, because one average applies to all. */
+function asAd(p: Plan, times: number): Plan {
+  const x = (n: number) => Math.round(n * times)
+  return { ...p, expected: x(p.expected), low: x(p.low), high: x(p.high), middle: x(p.middle), quantiles: p.quantiles.map(x) }
 }
 
 function Waiting() {
@@ -117,6 +127,12 @@ function Honest({ plan, options }: { plan: Plan; options: Options }) {
         <p className="max-w-[72ch]">
           On {t.dates} past dates with a ₹10,00,000 gaming headset brief, this planner's picks earned {views(t.ours)} real views. Buying the most-followed
           creators earned {views(t.most_followed)}, and the same planner without its agents earned {views(t.plain)}. A few very large creators drive most of that.
+        </p>
+      )}
+      {options.range && (
+        <p className="max-w-[72ch]">
+          The likely range should be right 8 times in 10. On {options.range.plans} past plans, the real total fell inside it {options.range.inside} times.
+          Its width was corrected using those plans; when each date was tested without its own help, it was right {options.range.left_out} times.
         </p>
       )}
       <p>This plan took {plan.seconds < 0.1 ? "under 0.1" : plan.seconds} seconds and ₹{plan.language_model_cost} of language model use.</p>

@@ -13,7 +13,7 @@ Built for the EnCode challenge "Spend It Right" (Live2.ai). It uses YouTube Shor
 | Trend Scout | Which topics will grow in the next 4 weeks? | First version |
 | Campaign Auditor | Can we trust the numbers, and does the creator fit the brief? | First version |
 | Planner | Who gets how much? | First version |
-| App and chat | Can the manager question and change the plan? | Not built yet |
+| App | Can the manager question, change and approve the plan? | First version, without the language model |
 
 ## Results so far
 
@@ -30,6 +30,9 @@ These are from past dates used for tuning. The final test has not been run.
 | Planner | Views earned over 5 dates, headset brief | 167.3 million | 155.6 million (planner without agents), 128.5 million (most followed) |
 | Planner | Budget wasted when 20% of creators are altered | 1.5% | 20.9% without the Auditor |
 
+The range for a whole plan was right on 20 of 24 past plans (19 when tested on dates it was not adjusted on); the target is 80%.
+Labelled ads got about 35% fewer views than normal Shorts, which the app can show as a warning.
+
 Removing Trend Scout did not change the total, so it does not help the plan yet.
 
 ## Folders
@@ -38,6 +41,7 @@ Removing Trend Scout did not change the total, so it does not help the plan yet.
 - `Data` - the date splits and unseen creators; the dataset itself is not shared
 - `Influencer_Intel`, `Trend_Scout`, `Campaign_Auditor` - one folder per agent, with its saved scores
 - `Planner` - joins the agents, splits the budget and tests the plans
+- `App` - the web app for the brand manager
 
 Read `DATA_NOTE.md` for sources, licences and known gaps.
 
@@ -69,7 +73,7 @@ View counts change over time, so rebuilt data will not match ours exactly. If a 
 python run_all.py
 ```
 
-It takes about 6 to 15 minutes. To run one part alone, start from the main folder each time.
+It takes about 8 to 18 minutes. To run one part alone, start from the main folder each time.
 
 ```
 cd Influencer_Intel
@@ -93,9 +97,17 @@ python planner.py --budget 1000000 --goal 20000000
 python backtest.py headset
 ```
 
+**3. Open the app.** The page is already built, so Node is not needed.
+
+```
+cd App
+python app.py
+```
+
 ## Tools used
 
-- **Libraries:** pandas, NumPy, LightGBM, scikit-learn, SciPy, joblib
+- **Libraries:** pandas, NumPy, LightGBM, scikit-learn, SciPy, joblib, FastAPI, Uvicorn
+- **Page:** React, Vite, Tailwind CSS, shadcn/ui, Recharts (full list in `App/web/package.json`, design guides in `App/web/README.md`)
 - **Data:** YTShorts-92K (CC0 1.0), YouTube Data API v3
 - **AI tools:** Claude (planning, code and data checks), Gemini (some channel suggestions)
 

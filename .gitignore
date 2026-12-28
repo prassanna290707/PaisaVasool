@@ -13,3 +13,5 @@ __pycache__/
 *.docx
 .env
 push_to_github.bat
+node_modules/
+App/approvals/

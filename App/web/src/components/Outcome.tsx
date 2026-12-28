@@ -2,7 +2,8 @@ import NumberFlow from "@number-flow/react"
 import { useMemo } from "react"
 import { Area, AreaChart, ReferenceArea, ReferenceLine, ResponsiveContainer, XAxis } from "recharts"
 import { Slider } from "@/components/ui/slider"
-import type { Plan } from "@/lib/api"
+import { Switch } from "@/components/ui/switch"
+import type { AdEffect, Plan } from "@/lib/api"
 import { chance, rupees, views } from "@/lib/format"
 
 /** How often each total came up in the 10,000 simulated runs, rebuilt from their quantiles. */
@@ -15,7 +16,10 @@ function shape(q: number[], top: number) {
   return [{ x: 0, y: 0 }, ...smooth.map((y, i) => ({ x: (i + 0.5) * w, y })), { x: top, y: smooth[bins - 1] }]
 }
 
-export function Outcome({ plan, goal, onGoal }: { plan: Plan; goal: number; onGoal: (n: number) => void }) {
+type Props = { plan: Plan; goal: number; onGoal: (n: number) => void; ad: boolean; effect: AdEffect; onAd: (x: boolean) => void }
+
+export function Outcome({ plan, goal, onGoal, ad, effect, onAd }: Props) {
+  const fewer = (x: number) => Math.round(100 * (1 - x))
   const top = useMemo(() => Math.max(plan.quantiles[188], goal * 1.02), [plan, goal])
   const data = useMemo(() => shape(plan.quantiles, top), [plan, top])
   const p = Math.round(100 * chance(plan.quantiles, goal))
@@ -67,6 +71,19 @@ export function Outcome({ plan, goal, onGoal }: { plan: Plan; goal: number; onGo
         <p className="mt-3 max-w-[70ch] text-[0.95rem] text-muted-foreground">
           Drag the marker to your goal. The dark area is every simulated campaign that passed it. The tinted band is the likely range.
         </p>
+        {effect && (
+          <div className="mt-6 flex items-start gap-3 border-t pt-5">
+            <Switch id="ad" checked={ad} onCheckedChange={onAd} className="mt-1" aria-describedby="ad-note" />
+            <div>
+              <label htmlFor="ad" className="cursor-pointer text-lg font-semibold">These posts will be labelled as ads</label>
+              <p id="ad-note" className="max-w-[66ch] text-[0.95rem] text-muted-foreground">
+                {ad ? `The figures above are now cut by ${fewer(effect.times_normal)}%.` : "The figures above are for a creator's normal Shorts."} In our data, labelled ads
+                got about {fewer(effect.times_normal)}% fewer views than expected, and the true drop is probably between {fewer(effect.high)}% and {fewer(effect.low)}%.
+                That comes from {effect.ads} ads by {effect.creators} creators. It does not change who is picked.
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

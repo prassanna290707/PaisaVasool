@@ -1,9 +1,11 @@
 export type Sample = { id: string; brand: string; goal: string; audience: string; avoid_note: string; topics: string[]; categories: string[] }
 export type Limits = { min_creators: number; max_big: number; max_posts: number; max_share: number }
 export type Track = { ours: number; most_followed: number; plain: number; dates: number } | null
-export type Options = { samples: Sample[]; topics: string[]; categories: string[]; limits: Limits; date: string; track: Track }
+export type AdEffect = { times_normal: number; low: number; high: number; creators: number; ads: number } | null
+export type RangeProof = { plans: number; inside: number; left_out: number } | null
+export type Options = { samples: Sample[]; topics: string[]; categories: string[]; limits: Limits; date: string; track: Track; sponsored: AdEffect; range: RangeProof }
 export type Brief = { sample: string | null; brand: string; goal: string; audience: string; categories: string[]; topics: string[]; avoid: string }
-export type Ask = { brief: Brief; budget: number; limits: Limits; banned: string[] }
+export type Ask = { brief: Brief; budget: number; limits: Limits; banned: string[]; sponsored: boolean }
 export type Creator = {
   username: string; url: string; category: string; subscribers: number; price: number; posts: number; spend: number
   usual: number; expected: number; typical: number; low: number; high: number; trust: number; problem: string

@@ -22,6 +22,7 @@ RISK = .10          # how much a wide range counts against a creator
 TREND = .30         # how much topic growth moves the expected views
 MIN_TRUST = .10     # below this the Auditor blocks the creator
 SAME_CREATOR = .25  # how strongly one creator's posts rise and fall together (0.23 in past data)
+WIDTH = 0.80         # the raw simulated totals were too spread out on past plans, so they are pulled in (see range_test.py)
 Z80 = 1.2816        # an 80% range covers this many standard deviations on each side
 AGENTS = ("intel", "trend", "auditor")
 
@@ -95,8 +96,8 @@ class Planner:
                  bounds=Bounds(0, allowed.astype(float)), options=dict(mip_rel_gap=1e-6, time_limit=20))
         return None if s.x is None else pd.Series((s.x.round().reshape(n, 3) @ [1, 2, 3]).astype(int), r.index)
 
-    def simulate(self, o, posts, runs=10000, seed=2027):
-        """Total views of the plan, imagined 10,000 times."""
+    def simulate(self, o, posts, runs=10000, seed=2027, width=WIDTH):
+        """Total views of the plan, imagined 10,000 times. width below 1 pulls every total towards the middle one."""
         rng, total = np.random.default_rng(seed), np.zeros(runs)
         for c, k in posts[posts > 0].items():
             x = o.loc[c]
@@ -106,9 +107,10 @@ class Planner:
             mid = x["mid"]
             y = np.exp(mid + np.where(z > 0, z * x.up, z * x.down)) * x.usual * x.lift
             total += (y * made).sum(1)
-        return total
+        middle = max(np.median(total), 1)
+        return middle * (np.maximum(total, 1) / middle) ** width
 
-    def plan(self, r, budget=1_000_000, limits=LIMITS, without=(), banned=(), goal=None, explain=True):
+    def plan(self, r, budget=1_000_000, limits=LIMITS, without=(), banned=(), goal=None, explain=True, width=WIDTH):
         o = self.outlook(r, without)
         lo, hi = self.agents.simple_range
         base = "intel" in without
@@ -118,11 +120,11 @@ class Planner:
         posts = self.choose(r, v, budget, limits, banned=banned)
         if posts is None:
             return None
-        total = self.simulate(o, posts)
+        total = self.simulate(o, posts, width=width)
         p = r.join(o[["expected", "low", "high", "risk", "blocked", "lift"]].rename(columns={"low": "low_views", "high": "high_views"}))
         p["usual_views"], p["posts"] = o.usual, posts
         p["spend"] = p.posts * p.price
-        res = dict(table=p, picks=p[p.posts > 0].sort_values("spend", ascending=False), spent=int(p.spend.sum()), budget=budget,
+        res = dict(state=(r, o, v, posts, budget, limits, banned), total=total, table=p, picks=p[p.posts > 0].sort_values("spend", ascending=False), spent=int(p.spend.sum()), budget=budget,
                    expected=total.mean(), low=np.quantile(total, .1), high=np.quantile(total, .9),
                    goal=goal, goal_chance=None if goal is None else float((total >= goal).mean()))
         if explain:
@@ -138,31 +140,33 @@ class Planner:
         return res
 
     # ---- explaining it -----------------------------------------------------------------------------------------
-    def rejected(self, r, o, v, posts, budget, limits, banned, top=5):
-        """The strongest creators left out, why, and what would bring them in."""
+    def why_not(self, c, r, o, v, posts, budget, limits, banned):
+        """Why one creator was left out, and what would bring them in."""
         worth = lambda q: sum(v[i, k - 1] for i, k in enumerate(q.values) if k)
-        best, out = worth(posts), []
-        free = np.where(o.blocked, o.expected, v[:, 0])
-        order = r.index[np.argsort(-free)]
-        for c in [c for c in order if posts[c] == 0][:top]:
-            name, i = r.username[c], r.index.get_loc(c)
-            if c in banned:
-                why, change = "you removed this creator", "you allow them again"
-            elif o.blocked[c]:
-                why, change = f"the Auditor blocked them: {r.problem[c]} (trust {100 * r.trust[c]:.0f})", "a person checks the numbers and clears them"
+        best, i = worth(posts), r.index.get_loc(c)
+        if c in banned:
+            why, change = "you removed this creator", "you allow them again"
+        elif o.blocked[c]:
+            why, change = f"the Auditor blocked them: {r.problem[c]} (trust {100 * r.trust[c]:.0f})", "a person checks the numbers and clears them"
+        else:
+            q = self.choose(r, v, budget, limits, must=c, banned=banned)
+            if q is None:
+                one = r.price[c] > limits["max_share"] * budget
+                why = "one post costs more than the share of the budget allowed for one creator" if one else "no legal plan includes them"
+                change = "the budget or the share limit goes up" if one else "the limits or the budget change"
             else:
-                q = self.choose(r, v, budget, limits, must=c, banned=banned)
-                if q is None:
-                    why, change = "no legal plan includes them", "the limits or the budget change"
-                else:
-                    more = (best - worth(q)) / max(v[i, q[c] - 1], 1)
-                    why = f"adding them would cost the plan about {100 * (best - worth(q)) / best:.1f}% of its value"
-                    change = f"their expected views were about {100 * more:.0f}% higher"
-                    big = (r.subscribers[posts > 0] >= BIG).sum()
-                    if r.subscribers[c] >= BIG and big >= limits["max_big"]:
-                        why = f"only {limits['max_big']} creators with 10 lakh+ followers are allowed, and stronger ones took those places"
-            out.append(dict(channel_id=c, username=name, expected=o.expected[c], price=int(r.price[c]), why=why, would_change_if=change))
-        return pd.DataFrame(out)
+                more = (best - worth(q)) / max(v[i, q[c] - 1], 1)
+                why = f"adding them would cost the plan about {100 * (best - worth(q)) / best:.1f}% of its value"
+                change = f"their expected views were about {100 * more:.0f}% higher"
+                if r.subscribers[c] >= BIG and (r.subscribers[posts > 0] >= BIG).sum() >= limits["max_big"]:
+                    why = f"only {limits['max_big']} creators with 10 lakh+ followers are allowed, and stronger ones took those places"
+        return dict(channel_id=c, username=r.username[c], expected=o.expected[c], price=int(r.price[c]), why=why, would_change_if=change)
+
+    def rejected(self, r, o, v, posts, budget, limits, banned, top=5):
+        """The strongest creators left out."""
+        order = r.index[np.argsort(-np.where(o.blocked, o.expected, v[:, 0]))]
+        out = [self.why_not(c, r, o, v, posts, budget, limits, banned) for c in [c for c in order if posts[c] == 0][:top]]
+        return pd.DataFrame(out, columns=["channel_id", "username", "expected", "price", "why", "would_change_if"])
 
 
 def most_followed(r, budget=1_000_000, limits=LIMITS):

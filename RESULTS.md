@@ -55,11 +55,28 @@ Dates where the real total fell inside the plan's 80% range: 5 of 5.
 | our plan | 15.13 crore | 1.5% |
 | without Campaign Auditor | 13.68 crore | 20.9% |
 
+## Range of the whole plan
+
+24 past plans: 8 dates at least 28 days apart, 3 briefs. An 80% range should be right about 19 times.
+
+| Range | Real total inside | Typical high divided by low |
+| --- | --- | --- |
+| Ours | 20 | 4.4 |
+| Ours, width chosen without the tested date | 19 |  |
+| Before the width was corrected | 23 | 6.4 |
+| Adding up each creator's low and high | 24 | 16.9 |
+
+The width was chosen after seeing these plans, so the second row is the fairer number.
+
+## Labelled ads
+
+Labelled ads got 0.65 times the views the planner expects for a normal Short (95% interval 0.53 to 0.82; 278 ads, 75 creators). On 67 later ads, using a drop learned earlier cut the error from 1.0007 to 0.9679. The app shows this as a warning; it does not change the plan or its score.
+
 ## Speed and cost of one plan
 
 | Measure | Value |
 | --- | --- |
-| Start-up seconds | 8.3 |
-| First plan seconds | 9.5 |
-| Changed plan seconds | 0.2 |
+| Start-up seconds | 17.2 |
+| First plan seconds | 14.9 |
+| Changed plan seconds | 0.7 |
 | Language model cost per plan (rs) | 0 |

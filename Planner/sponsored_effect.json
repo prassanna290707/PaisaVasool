@@ -1,0 +1,13 @@
+{
+  "times_normal": 0.65,
+  "low": 0.53,
+  "high": 0.82,
+  "creators": 75,
+  "ads": 278,
+  "check on later ads": {
+    "ads": 67,
+    "learned_times_normal": 0.6,
+    "error_without_the_drop": 1.0007,
+    "error_with_the_drop": 0.9679
+  }
+}

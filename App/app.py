@@ -55,6 +55,7 @@ class Ask(BaseModel):
     budget: int = Field(1_000_000, ge=5_000, le=100_000_000)
     limits: Limits = Limits()
     banned: list[str] = []
+    sponsored: bool = False          # the posts will be labelled ads: a warning only, it never changes the picks
 
 
 class AskWhy(Ask):
@@ -140,17 +141,23 @@ def to_json(brief, fits, p, seconds):
         creators=sorted(t.username))
 
 
+def saved(name):
+    p = HERE.parent / "Planner" / name
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 @app.get("/api/options")
 def options():
     c = ["Tech / Gaming", "Beauty / Fashion", "Food / Cooking", "Fitness / Health / Medical", "Lifestyle / Vlog", "Comedy / Entertainment",
          "Science / Education", "Sports", "DIY / Art / Craft", "Challenges / Pranks / Family", "Animation", "Animals"]
     samples = [dict(id=k, brand=v["brand"], topics=v["topics"], categories=v["categories"], **SAMPLES[k]) for k, v in BRIEFS.items()]
-    path, track = HERE.parent / "Planner" / "plan_results_headset.json", None
-    if path.exists():
-        past = json.loads(path.read_text(encoding="utf-8"))
+    past, wide, track, proof = saved("plan_results_headset.json"), saved("range_results.json"), None, None
+    if wide:
+        proof = dict(plans=wide["plans"], inside=wide["planner's 80% range, inside"], left_out=wide["width chosen without the tested date, inside"])
+    if past:
         t = past["total views"]
         track = dict(ours=t["our plan"], most_followed=t["most followed"], plain=t["planner baseline"], dates=len(past["views by date"]))
-    return dict(samples=samples,track=track,  topics=sorted(TOPICS), categories=c, limits=LIMITS, date=DATE, big=BIG, ready=bool(desk.reports))
+    return dict(samples=samples, track=track, topics=sorted(TOPICS), categories=c, limits=LIMITS, date=DATE, big=BIG, ready=bool(desk.reports), sponsored=saved("sponsored_effect.json"), range=proof)
 
 
 @app.post("/api/plan")
@@ -194,7 +201,8 @@ def approve(a: Approval):
     now = dt.datetime.now()
     path = folder / f"plan_{now:%Y%m%d_%H%M%S}.json"
     record = dict(approved_by=a.approved_by, approved_at=now.isoformat(timespec="seconds"), note=a.note, limits=a.limits.model_dump(),
-                  removed_creators=a.banned, plan=to_json(brief, fits, p, 0))
+                  removed_creators=a.banned, posts_are_labelled_ads=a.sponsored,
+                  labelled_ad_effect=saved("sponsored_effect.json") if a.sponsored else None, plan=to_json(brief, fits, p, 0))
     path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
     return dict(saved=path.name, approved_at=record["approved_at"])
 

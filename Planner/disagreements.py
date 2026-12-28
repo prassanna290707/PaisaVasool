@@ -15,7 +15,7 @@ GOOD, CAREFUL, BLOCK, EVEN = "good", "careful", "block", "no strong view"
 
 def opinions(x):
     m = np.exp(x.mid)
-    intel = (GOOD if m >= 1.1 else CAREFUL if m <= .8 else EVEN, f"a typical next Short should get {m:.1f} times their usual views")
+    intel = (GOOD if m >= 1.1 else CAREFUL if m <= .8 else EVEN, f"a typical next Short should get {m:.2f} times their usual views")
     g = np.exp(x.topic_growth)
     view = GOOD if x.topic_growth >= .05 else CAREFUL if x.topic_growth <= -.05 else EVEN
     trend = (view, f"their main topic '{x.main_topic}' should grow {g:.2f} times as fast as the average topic" if x.main_topic else "no clear topic")
@@ -45,9 +45,10 @@ def find(p, others, left_out, more=4):
         effect = []
         for agent, posts in others.items():
             if posts is not None and posts[c] != x.posts:
-                effect.append(f"without {agent} the plan would buy {posts[c]}")
+                n = posts[c]
+                effect.append(f"without {agent} the plan would buy {n or 'no'} post{'' if n == 1 else 's'} from them")
         if effect:
-            text += " This opinion mattered: " + "; ".join(effect) + "."
+            text += " This changed the plan: " + "; ".join(effect) + "."
         rows.append(dict(channel_id=c, username=x.username, posts=int(x.posts), value_rank=int(value[c]), changed_plan=bool(effect),
                          opinions=[dict(agent=a, view=v, evidence=e) for a, (v, e) in say.items()], settled=text))
     d = pd.DataFrame(rows, columns=["channel_id", "username", "posts", "value_rank", "changed_plan", "opinions", "settled"])

@@ -22,7 +22,7 @@ export function Creators({ plan, onRemove }: { plan: Plan; onRemove: (u: string)
     <section aria-labelledby="who" className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5">
         <h2 id="who">Who gets the money</h2>
-        <p className="max-w-[65ch] text-muted-foreground">Chosen from {plan.considered} creators who fit the brief and posted at least 3 Shorts in the last 28 days.</p>
+        <p className="max-w-[65ch] text-muted-foreground">Chosen from {plan.considered} creators who fit the brief and posted at least 3 Shorts in the last 28 days. Figures for each creator are for normal Shorts.</p>
       </div>
 
       <div className="flex h-14 gap-0.5 overflow-hidden rounded-lg">
