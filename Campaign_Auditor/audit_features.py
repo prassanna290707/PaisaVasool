@@ -26,9 +26,11 @@ def check(h):
     like = np.log1p(h["likes"]) - v
     out = dict.fromkeys(NAMES, 0.0)
 
-    # the simple baseline: two posts in a row, each divided by the usual result, take the lower
-    usual = np.array([np.median(v[max(0, i - 10):i]) if i >= 5 else np.median(v[:10]) for i in range(n)])
-    out["biggest_jump"] = np.minimum(v[1:] - usual[1:], v[:-1] - usual[1:]).max()
+    # the rules' baseline: two posts in a row, each divided by its usual result, take the lower
+    allowed = np.searchsorted(day, day - 7, side="right")           # the usual result needs 10 posts, 7+ days old
+    ratio = np.array([v[i] - np.median(v[k - 10:k]) if k >= 10 else np.nan for i, k in enumerate(allowed)])
+    pairs = np.minimum(ratio[1:], ratio[:-1])
+    out["biggest_jump"] = np.nanmax(pairs) if np.isfinite(pairs).any() else 0.0
 
     # a two-week burst: views rise, but likes do not rise with them
     best = best_like = -9.0

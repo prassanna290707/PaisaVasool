@@ -2,7 +2,7 @@
   "brief": "headset",
   "views by date": {
     "2026-01-09": {
-      "creators": 67,
+      "creators": 68,
       "most followed": 37421476,
       "our plan": 41962505,
       "without Influencer Intel": 36981270,
@@ -11,7 +11,7 @@
       "planner baseline": 36981270
     },
     "2026-01-16": {
-      "creators": 69,
+      "creators": 70,
       "most followed": 28899201,
       "our plan": 44407109,
       "without Influencer Intel": 44646380,
@@ -20,7 +20,7 @@
       "planner baseline": 44646380
     },
     "2026-01-23": {
-      "creators": 70,
+      "creators": 71,
       "most followed": 37628140,
       "our plan": 39473256,
       "without Influencer Intel": 38442381,
@@ -29,7 +29,7 @@
       "planner baseline": 38442381
     },
     "2026-01-30": {
-      "creators": 69,
+      "creators": 70,
       "most followed": 6341200,
       "our plan": 15911149,
       "without Influencer Intel": 10722413,
@@ -65,14 +65,14 @@
   "dates inside the 80% range": "5 of 5",
   "20% of creators altered": {
     "total views": {
-      "most followed": 103345030,
-      "our plan": 147975905,
-      "without Campaign Auditor": 133280320
+      "most followed": 106459759,
+      "our plan": 151266677,
+      "without Campaign Auditor": 136776057
     },
     "budget wasted on altered creators": {
-      "most followed": "20.1%",
-      "our plan": "1.6%",
-      "without Campaign Auditor": "22.3%"
+      "most followed": "19.4%",
+      "our plan": "1.5%",
+      "without Campaign Auditor": "20.9%"
     }
   }
 }

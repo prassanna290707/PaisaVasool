@@ -1,33 +1,33 @@
 {
   "20 draws": {
     "campaign_auditor": {
-      "caught_of_10": 8.55,
+      "caught_of_10": 8.6,
       "spikes_of_3": 2.55,
-      "gaps_of_3": 2.55,
+      "gaps_of_3": 2.6,
       "swaps_of_4": 3.45,
       "worst_draw": 7
     },
     "biggest_jump_rule": {
-      "caught_of_10": 2.25,
-      "spikes_of_3": 0.75,
-      "gaps_of_3": 0.5,
-      "swaps_of_4": 1.0,
+      "caught_of_10": 2.35,
+      "spikes_of_3": 0.65,
+      "gaps_of_3": 0.55,
+      "swaps_of_4": 1.15,
       "worst_draw": 0
     }
   },
   "500 draws": {
     "campaign_auditor": {
-      "caught_of_10": 8.47,
+      "caught_of_10": 8.49,
       "spikes_of_3": 2.47,
-      "gaps_of_3": 2.54,
-      "swaps_of_4": 3.46,
-      "worst_draw": 6
+      "gaps_of_3": 2.57,
+      "swaps_of_4": 3.45,
+      "worst_draw": 5
     },
     "biggest_jump_rule": {
-      "caught_of_10": 2.4,
-      "spikes_of_3": 0.62,
-      "gaps_of_3": 0.51,
-      "swaps_of_4": 1.28,
+      "caught_of_10": 2.42,
+      "spikes_of_3": 0.64,
+      "gaps_of_3": 0.49,
+      "swaps_of_4": 1.3,
       "worst_draw": 0
     }
   }

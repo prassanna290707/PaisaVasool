@@ -25,9 +25,9 @@ These are from past dates used for tuning. The final test has not been run.
 | Influencer Intel | Error on creators not seen in training | 0.877 | 0.929 |
 | Influencer Intel | Results inside the 80% range | 79.8% | 77.5%, with a wider range |
 | Trend Scout | Hits in its top 10, 5 dates in 2026 | 3.4 | 2.8 |
-| Campaign Auditor | Planted problems caught, out of 10 | 8.55 | 2.25 |
+| Campaign Auditor | Planted problems caught, out of 10 | 8.6 | 2.35 |
 | Planner | Views earned over 5 dates, headset brief | 167.3 million | 155.6 million (planner without agents), 128.5 million (most followed) |
-| Planner | Budget wasted when 20% of creators are altered | 1.6% | 22.3% without the Auditor |
+| Planner | Budget wasted when 20% of creators are altered | 1.5% | 20.9% without the Auditor |
 
 Removing Trend Scout did not change the total, so it does not help the plan yet.
 

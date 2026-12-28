@@ -99,7 +99,9 @@ class Agents:
         for c in sorted(fits.index):
             q = self.by_creator[c]
             q = q[q.publishedAt < date]
-            if len(q) < 22 or (q.publishedAt >= date - WINDOW).sum() < 3:      # rule: 3+ posts in 28 days
+            # rule: 3+ posts in 28 days. A usual result also needs 10 posts that are at least 7 days old.
+            old_enough = (q.publishedAt.dt.normalize() <= date - pd.Timedelta(days=7)).sum()
+            if (q.publishedAt >= date - WINDOW).sum() < 3 or old_enough < 10:
                 continue
             kind = ""
             if altered and c in altered:

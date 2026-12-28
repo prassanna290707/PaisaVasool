@@ -49,12 +49,13 @@ The API data is not in the repository. `find_channels.py` and `collect_shorts.py
 
 1. **Views were counted on two dates.** The extra creators' posts had about seven more months to gain views. We compare each post with the same creator's usual result, which reduces this problem but does not remove it.
 2. **View counting changed on 31 March 2025.** Earlier posts are marked `old_view_count`.
-3. **Follower counts are later snapshots.** They are used only for prices and the most-followed baseline, never as a model input.
-4. **Creators are not a random sample.** The Kaggle set covers Europe and North America and leans towards large channels. The extra set is Indian and depends on our search words.
-5. **Deleted and private videos are missing.**
-6. **Topics are broad.** Kaggle topics were labelled by its authors. Ours came from the search words, with clear errors corrected, so some may be wrong.
-7. **Shorts only.** Results may not apply to long videos or other platforms.
-8. **Paid posts are not reliably labelled,** so we predict a creator's next posts, not sponsored posts in particular.
+3. **Two exceptions in the test rules are used.** Follower counts were taken later, and earlier posts' final views are used once a post is at least 7 days old.
+4. **Follower counts are later snapshots.** They are used only for prices and the most-followed baseline, never as a model input.
+5. **Creators are not a random sample.** The Kaggle set covers Europe and North America and leans towards large channels. The extra set is Indian and depends on our search words.
+6. **Deleted and private videos are missing.**
+7. **Topics are broad.** Kaggle topics were labelled by its authors. Ours came from the search words, with clear errors corrected, so some may be wrong.
+8. **Shorts only.** Results may not apply to long videos or other platforms.
+9. **Paid posts are not reliably labelled,** so we predict a creator's next posts, not sponsored posts in particular.
 
 Kaggle's ready-made race, gender and age columns are not used.
 
