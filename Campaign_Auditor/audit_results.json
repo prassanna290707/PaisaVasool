@@ -1,0 +1,34 @@
+{
+  "20 draws": {
+    "campaign_auditor": {
+      "caught_of_10": 8.55,
+      "spikes_of_3": 2.55,
+      "gaps_of_3": 2.55,
+      "swaps_of_4": 3.45,
+      "worst_draw": 7
+    },
+    "biggest_jump_rule": {
+      "caught_of_10": 2.25,
+      "spikes_of_3": 0.75,
+      "gaps_of_3": 0.5,
+      "swaps_of_4": 1.0,
+      "worst_draw": 0
+    }
+  },
+  "500 draws": {
+    "campaign_auditor": {
+      "caught_of_10": 8.47,
+      "spikes_of_3": 2.47,
+      "gaps_of_3": 2.54,
+      "swaps_of_4": 3.46,
+      "worst_draw": 6
+    },
+    "biggest_jump_rule": {
+      "caught_of_10": 2.4,
+      "spikes_of_3": 0.62,
+      "gaps_of_3": 0.51,
+      "swaps_of_4": 1.28,
+      "worst_draw": 0
+    }
+  }
+}
