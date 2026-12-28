@@ -6,11 +6,15 @@ Run:  python planner.py                                  plan for the gaming hea
 Briefs: headset, sunscreen, protein
 """
 import argparse
+import json
 import sys
+import time
 import numpy as np
 import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
-from agents import BRIEFS, Agents
+import disagreements
+from agents import BRIEFS, HERE, Agents
+from reasons import explain as explain_creators, short
 
 LIMITS = dict(min_creators=4, max_big=2, max_posts=3, max_share=.35)
 BIG = 1_000_000
@@ -122,8 +126,15 @@ class Planner:
                    expected=total.mean(), low=np.quantile(total, .1), high=np.quantile(total, .9),
                    goal=goal, goal_chance=None if goal is None else float((total >= goal).mean()))
         if explain:
+            res["reasons"] = explain_creators(p, self.agents.intel)
             res["rejected"] = self.rejected(r, o, v, posts, budget, limits, banned)
-            res["disagreements"] = self.disagreements(p, banned)
+            others = {}
+            for name, off in (("Influencer Intel", "intel"), ("Trend Scout", "trend"), ("Campaign Auditor", "auditor")):
+                if off not in without:
+                    o2 = self.outlook(r, (*without, off))
+                    others[name] = self.choose(r, self.values(o2), budget, limits, banned=banned)
+            why = dict(zip(res["rejected"].channel_id, res["rejected"].why))
+            res["disagreements"] = disagreements.find(p.drop(index=list(banned)), others, why)
         return res
 
     # ---- explaining it -----------------------------------------------------------------------------------------
@@ -145,32 +156,12 @@ class Planner:
                     why, change = "no legal plan includes them", "the limits or the budget change"
                 else:
                     more = (best - worth(q)) / max(v[i, q[c] - 1], 1)
-                    why = f"the plan would lose about {100 * (best - worth(q)) / best:.1f}% of its value"
+                    why = f"adding them would cost the plan about {100 * (best - worth(q)) / best:.1f}% of its value"
                     change = f"their expected views were about {100 * more:.0f}% higher"
                     big = (r.subscribers[posts > 0] >= BIG).sum()
                     if r.subscribers[c] >= BIG and big >= limits["max_big"]:
                         why = f"only {limits['max_big']} creators with 10 lakh+ followers are allowed, and stronger ones took those places"
             out.append(dict(channel_id=c, username=name, expected=o.expected[c], price=int(r.price[c]), why=why, would_change_if=change))
-        return pd.DataFrame(out)
-
-    @staticmethod
-    def disagreements(p, banned=()):
-        """Where the agents pull in different directions, and how it was settled."""
-        out, strong = [], p.expected / p.price
-        strong = strong >= strong.quantile(.75)
-        for c, x in p.iterrows():
-            if c in banned:
-                continue
-            if x.blocked and (strong[c] or x.topic_growth > .15):
-                who = "Influencer Intel expects good value" if strong[c] else f"Trend Scout expects '{x.main_topic}' to grow"
-                out.append(dict(username=x.username, conflict=f"{who}, but the Auditor doubts the numbers ({x.problem}, trust {100 * x.trust:.0f})",
-                                settled="not bought: trust is below 10, so a person must check first"))
-            elif x.posts and x.topic_growth < -.15:
-                out.append(dict(username=x.username, conflict=f"Trend Scout expects '{x.main_topic}' to slow down, but Influencer Intel expects {x.expected:,.0f} views a post",
-                                settled=f"bought {x.posts}: expected views were changed by {100 * (x.lift - 1):+.0f}% for the trend and are still strong for the price"))
-            elif x.posts and x.trust < .5:
-                out.append(dict(username=x.username, conflict=f"Influencer Intel likes them, but the Auditor is unsure ({x.problem}, trust {100 * x.trust:.0f})",
-                                settled=f"bought {x.posts}, with a warning to check: trust is above the blocking line of 10"))
         return pd.DataFrame(out)
 
 
@@ -197,17 +188,22 @@ def show(p, title):
     print(f"\n{title}\nSpend: Rs {f(p['spent'])} of {f(p['budget'])}\n")
     for x in p["picks"].itertuples():
         print(f"{x.username}: {x.posts} post(s), Rs {f(x.spend)}")
-        print(f"    expected {f(x.expected)} views a post, range {f(x.low_views)} to {f(x.high_views)} (usual {f(x.usual_views)})")
-        print(f"    main topic: {x.main_topic} | fits the brief: {100 * x.fit:.0f}% of posts | trust {100 * x.trust:.0f}")
-    print(f"\nWhole plan: about {f(p['expected'])} views, 80% range {f(p['low'])} to {f(p['high'])}")
+        for why in p["reasons"][x.Index]:
+            print(f"    - {why}")
+    print(f"\nWhole plan: about {short(p['expected'])} views, 80% range {short(p['low'])} to {short(p['high'])}")
     if p["goal"]:
-        print(f"Chance of passing {f(p['goal'])} views: {100 * p['goal_chance']:.0f}%")
+        print(f"Chance of passing {short(p['goal'])} views: {100 * p['goal_chance']:.0f}%")
     print("\nStrongest creators left out")
     for x in p["rejected"].itertuples():
         print(f"  {x.username}: {x.why}. Would change if {x.would_change_if}.")
     print("\nWhere the agents disagreed")
+    if not len(p["disagreements"]):
+        print("  Nowhere: no creator got a 'good' from one agent and a warning from another.")
     for x in p["disagreements"].itertuples():
-        print(f"  {x.username}: {x.conflict}.\n      Settled: {x.settled}.")
+        print(f"  {x.username}")
+        for q in x.opinions:
+            print(f"      {q['agent']}: {q['view']} ({q['evidence']})")
+        print(f"      Settled: {x.settled}")
     print("\nThis is a recommendation. A person must approve it before any money is spent.")
 
 
@@ -223,7 +219,17 @@ if __name__ == "__main__":
     a = a.parse_args()
     if pd.Timestamp(a.date) > pd.Timestamp("2026-03-06"):
         raise SystemExit("Dates after 6 March 2026 would use the final test weeks.")
+    t0 = time.time()
     pl = Planner()
+    t1 = time.time()
     r = pl.agents.report(a.date, pl.agents.who_fits(BRIEFS[a.brief], a.date))
     banned = r.index[r.username.str.lower().isin(["@" + x.lower().lstrip("@") for x in a.without_creator])]
-    show(pl.plan(r, a.budget, goal=a.goal, banned=banned), f"{BRIEFS[a.brief]['brand']}, plan date {a.date}, {len(r)} creators considered")
+    result = pl.plan(r, a.budget, goal=a.goal, banned=banned)
+    t2 = time.time()
+    pl.plan(r, a.budget - 100_000, goal=a.goal, banned=banned)
+    t3 = time.time()
+    show(result, f"{BRIEFS[a.brief]['brand']}, plan date {a.date}, {len(r)} creators considered")
+    speed = {"start-up seconds": round(t1 - t0, 1), "first plan seconds": round(t2 - t1, 1),
+             "changed plan seconds": round(t3 - t2, 1), "language model cost per plan (Rs)": 0}
+    (HERE / "speed.json").write_text(json.dumps(speed, indent=2), encoding="utf-8")
+    print(f"\nSpeed: start-up {t1 - t0:.0f}s, first plan {t2 - t1:.0f}s, changed plan {t3 - t2:.1f}s. Language model cost: Rs 0 (not used yet).")

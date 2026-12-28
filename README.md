@@ -23,6 +23,7 @@ These are from past dates used for tuning. The final test has not been run.
 |---|---|---|---|
 | Influencer Intel | Error on later posts (lower is better) | 0.868 | 0.929 |
 | Influencer Intel | Error on creators not seen in training | 0.877 | 0.929 |
+| Influencer Intel | Error on new creators with only 3 earlier posts | 0.970 (worse) | 0.929 |
 | Influencer Intel | Results inside the 80% range | 79.8% | 77.5%, with a wider range |
 | Trend Scout | Hits in its top 10, 5 dates in 2026 | 3.4 | 2.8 |
 | Campaign Auditor | Planted problems caught, out of 10 | 8.6 | 2.35 |
@@ -62,7 +63,13 @@ python build_dataset.py path/to/YTShorts-92K_raw_data.json
 View counts change over time, so rebuilt data will not match ours exactly. If a channel has disappeared,
 `build_dataset.py` will also draw different unseen creators; our original draw is in the first version of `Data/splits.json`.
 
-**2. Run the agents.** Start from the main folder each time.
+**2. Run everything.** One command trains and tests every part and writes `RESULTS.md`:
+
+```
+python run_all.py
+```
+
+It takes about 6 to 15 minutes. To run one part alone, start from the main folder each time.
 
 ```
 cd Influencer_Intel

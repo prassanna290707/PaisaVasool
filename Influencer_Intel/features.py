@@ -30,8 +30,9 @@ def title_clues(t):
                 indic=int(any("\u0900" <= c <= "\u0D7F" for c in t)))
 
 
-def creator_clues(q, first=0):
-    """All clues for one creator's posts, oldest first. `first` skips the rows before it."""
+def creator_clues(q, first=0, keep=None):
+    """All clues for one creator's posts, oldest first. `first` skips the rows before it.
+    keep=3 hides all but the latest three allowed posts, for the test on creators with little history."""
     day = q.publishedAt.values.astype("datetime64[D]").astype(int)
     hours = q.publishedAt.values.astype("datetime64[h]").astype(int)
     views = q.views.values
@@ -48,20 +49,21 @@ def creator_clues(q, first=0):
             added += 1
         if k < USUAL:
             continue
-        usual = np.log(np.median(views[k - USUAL:k]) + 1)
-        h10, h30, h90 = v[k - 10:k] - usual, v[max(0, k - 30):k] - usual, v[max(0, k - 90):k] - usual
-        d10 = dur[k - 10:k]
-        similar = np.array(sorted({j for w in words[i] for j in seen.get(w, ())})[-20:], dtype=int)
-        close = np.abs(np.log((dur[max(0, k - 60):k] + 5) / (dur[i] + 5))) < .25
-        base60 = v[max(0, k - 60):k]
+        s = 0 if keep is None else k - keep                        # first post the model may look at
+        usual = np.log(np.median(views[max(s, k - USUAL):k]) + 1)
+        h10, h30, h90 = v[max(s, k - 10):k] - usual, v[max(s, k - 30):k] - usual, v[max(s, k - 90):k] - usual
+        d10 = dur[max(s, k - 10):k]
+        similar = np.array(sorted({j for w in words[i] for j in seen.get(w, ()) if j >= s})[-20:], dtype=int)
+        close = np.abs(np.log((dur[max(s, k - 60):k] + 5) / (dur[i] + 5))) < .25
+        base60 = v[max(s, k - 60):k]
         r = dict(row=q.index[i], target=v[i] - usual, usual=usual,
                  last1=h10[-1], last3=np.median(h10[-3:]), last5=np.mean(h10[-5:]), mean10=h10.mean(),
                  mean30=h30.mean(), med30=np.median(h30), mean90=h90.mean(), med90=np.median(h90),
                  std10=h10.std(), std30=h30.std(), std90=h90.std(), max10=h10.max(), min10=h10.min(),
                  q20=np.quantile(h90, .2), q80=np.quantile(h90, .8),
                  slope=np.polyfit(np.arange(len(h30)), h30, 1)[0],
-                 history=np.log(k), like_rate=np.nan, comment_rate=np.nan,
-                 old_share=old[k - 10:k].mean(), days_since_allowed=day[i] - day[k - 1],
+                 history=np.log(k - s), like_rate=np.nan, comment_rate=np.nan,
+                 old_share=old[max(s, k - 10):k].mean(), days_since_allowed=day[i] - day[k - 1],
                  gap_days=(hours[i] - hours[i - 1]) / 24,
                  posts_28d=i - np.searchsorted(day, day[i] - 28), posts_7d=i - np.searchsorted(day, day[i] - 7),
                  duration=dur[i], duration_vs_usual=np.log((dur[i] + 5) / (np.median(d10) + 5)),
@@ -69,9 +71,11 @@ def creator_clues(q, first=0):
                  similar_titles=(v[similar].mean() - usual) if len(similar) else np.nan,
                  similar_count=len(similar))
         for name, x in (("like_rate", like), ("comment_rate", com)):
-            x = x[max(0, k - 30):k]
+            x = x[max(s, k - 30):k]
             if np.isfinite(x).any():
                 r[name] = np.nanmean(x)
+        if keep is not None:                                       # these would reveal the hidden posts
+            r.update(gap_days=np.nan, posts_28d=np.nan, posts_7d=np.nan)
         out.append(r)
     return out
 

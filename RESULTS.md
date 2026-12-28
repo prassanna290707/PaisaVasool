@@ -1,0 +1,65 @@
+# Results on the tuning weeks
+
+Made by `run_all.py`. The final test has not been run, so these are not the final scores.
+
+## Influencer Intel
+
+Error against the usual-result baseline. Lower is better.
+
+| Test | Posts | Baseline | Ours | Clear win |
+| --- | --- | --- | --- | --- |
+| Later posts | 13,736 | 0.9289 | 0.8681 | yes |
+| New creators (simulated) | 13,736 | 0.9289 | 0.8771 | yes |
+| Later posts, title not known (used by the planner) | 13,736 | 0.9289 | 0.8848 | yes |
+| New creators, only 3 earlier posts | 13,736 | 0.9289 | 0.9699 | no |
+
+80% range: 79.8% of results inside, average width 2.708. Baseline range: 77.5% inside, width 2.836.
+
+## Trend Scout
+
+Topics: 140. Hits among the top 10 picks, average of five dates.
+
+| Ours | Last month's fastest | Random |
+| --- | --- | --- |
+| 3.4 | 2.8 | 2.0 |
+
+## Campaign Auditor
+
+Altered creators caught out of 10, average of 20 draws.
+
+|  | Total | Spikes (of 3) | Gaps (of 3) | Swaps (of 4) |
+| --- | --- | --- | --- | --- |
+| Ours | 8.6 | 2.55 | 2.6 | 3.45 |
+| Biggest-jump rule | 2.35 | 0.65 | 0.55 | 1.15 |
+
+## Spending plan
+
+Gaming headset brief, Rs 10,00,000. Real views of the bought posts.
+
+| Date | most followed | our plan | without Influencer Intel | without Trend Scout | without Campaign Auditor | planner baseline |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-01-09 | 3.74 crore | 4.20 crore | 3.70 crore | 4.20 crore | 4.20 crore | 3.70 crore |
+| 2026-01-16 | 2.89 crore | 4.44 crore | 4.46 crore | 4.44 crore | 4.44 crore | 4.46 crore |
+| 2026-01-23 | 3.76 crore | 3.95 crore | 3.84 crore | 3.95 crore | 3.95 crore | 3.84 crore |
+| 2026-01-30 | 0.63 crore | 1.59 crore | 1.07 crore | 1.59 crore | 1.59 crore | 1.07 crore |
+| 2026-02-06 | 1.82 crore | 2.55 crore | 2.48 crore | 2.56 crore | 2.55 crore | 2.48 crore |
+| **Total** | **12.85 crore** | **16.73 crore** | **15.56 crore** | **16.73 crore** | **16.73 crore** | **15.56 crore** |
+
+Dates where the real total fell inside the plan's 80% range: 5 of 5.
+
+**When 20% of eligible creators are altered** (money given to them earns zero):
+
+| Plan | Total views | Budget wasted |
+| --- | --- | --- |
+| most followed | 10.65 crore | 19.4% |
+| our plan | 15.13 crore | 1.5% |
+| without Campaign Auditor | 13.68 crore | 20.9% |
+
+## Speed and cost of one plan
+
+| Measure | Value |
+| --- | --- |
+| Start-up seconds | 8.3 |
+| First plan seconds | 9.5 |
+| Changed plan seconds | 0.2 |
+| Language model cost per plan (rs) | 0 |

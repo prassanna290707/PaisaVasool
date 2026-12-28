@@ -1,0 +1,22 @@
+{
+  "new creators, only 3 earlier posts": {
+    "posts": 13736,
+    "creators": 331,
+    "baseline": 0.9289,
+    "model": 0.9699,
+    "better_by_percent": -4.41,
+    "gain_low": -0.0533,
+    "gain_high": -0.0294,
+    "clear_win": false
+  },
+  "for comparison: guess the middle of those 3 posts": {
+    "posts": 13736,
+    "creators": 331,
+    "baseline": 0.9289,
+    "model": 1.019,
+    "better_by_percent": -9.7,
+    "gain_low": -0.1021,
+    "gain_high": -0.077,
+    "clear_win": false
+  }
+}
