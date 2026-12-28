@@ -12,7 +12,7 @@ Built for the EnCode challenge "Spend It Right" (Live2.ai). It uses YouTube Shor
 | Influencer Intel | How will this creator's next Shorts do, compared with their usual? | First version |
 | Trend Scout | Which topics will grow in the next 4 weeks? | First version |
 | Campaign Auditor | Can we trust the numbers, and does the creator fit the brief? | First version |
-| Planner | Who gets how much? | Not built yet |
+| Planner | Who gets how much? | First version |
 | App and chat | Can the manager question and change the plan? | Not built yet |
 
 ## Results so far
@@ -26,12 +26,17 @@ These are from past dates used for tuning. The final test has not been run.
 | Influencer Intel | Results inside the 80% range | 79.8% | 77.5%, with a wider range |
 | Trend Scout | Hits in its top 10, 5 dates in 2026 | 3.4 | 2.8 |
 | Campaign Auditor | Planted problems caught, out of 10 | 8.55 | 2.25 |
+| Planner | Views earned over 5 dates, headset brief | 167.3 million | 155.6 million (planner without agents), 128.5 million (most followed) |
+| Planner | Budget wasted when 20% of creators are altered | 1.6% | 22.3% without the Auditor |
+
+Removing Trend Scout did not change the total, so it does not help the plan yet.
 
 ## Folders
 
 - `Data_Collection` - scripts that collect and clean the data
 - `Data` - the date splits and unseen creators; the dataset itself is not shared
 - `Influencer_Intel`, `Trend_Scout`, `Campaign_Auditor` - one folder per agent, with its saved scores
+- `Planner` - joins the agents, splits the budget and tests the plans
 
 Read `DATA_NOTE.md` for sources, licences and known gaps.
 
@@ -75,10 +80,15 @@ python campaign_auditor.py prepare
 python campaign_auditor.py test
 python brand_fit.py headset
 ```
+```
+cd Planner
+python planner.py --budget 1000000 --goal 20000000
+python backtest.py headset
+```
 
 ## Tools used
 
-- **Libraries:** pandas, NumPy, LightGBM, scikit-learn
+- **Libraries:** pandas, NumPy, LightGBM, scikit-learn, SciPy, joblib
 - **Data:** YTShorts-92K (CC0 1.0), YouTube Data API v3
 - **AI tools:** Claude (planning, code and data checks), Gemini (some channel suggestions)
 

@@ -30,8 +30,8 @@ def title_clues(t):
                 indic=int(any("\u0900" <= c <= "\u0D7F" for c in t)))
 
 
-def creator_clues(q):
-    """All clues for one creator's posts, oldest first."""
+def creator_clues(q, first=0):
+    """All clues for one creator's posts, oldest first. `first` skips the rows before it."""
     day = q.publishedAt.values.astype("datetime64[D]").astype(int)
     hours = q.publishedAt.values.astype("datetime64[h]").astype(int)
     views = q.views.values
@@ -40,7 +40,7 @@ def creator_clues(q):
     dur, old = q.duration.values.astype(float), q.old_view_count.values
     words = [set(WORD.findall(t.lower())) - STOP for t in q.title]
     out, seen, added = [], defaultdict(list), 0
-    for i in range(len(q)):
+    for i in range(first, len(q)):
         k = np.searchsorted(day, day[i] - WAIT, side="right")     # posts 0..k-1 are allowed
         while added < k:
             for w in words[added]:

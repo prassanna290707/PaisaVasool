@@ -13,7 +13,7 @@ import warnings
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from joblib import Parallel, delayed
+from joblib import Parallel, delayed, dump
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.model_selection import GroupKFold
 from audit_features import NAMES, check, plant
@@ -86,13 +86,16 @@ def run_draws(f, score, draws, seed):
 def test():
     f = pd.read_pickle(HERE / "checks.pkl")
     p = pd.DataFrame(0.0, index=f.index, columns=["clean", *KINDS])
+    folds = []                              # for the planner: a detector that never saw the creator
     for a, b in GroupKFold(5).split(f, groups=f.channel_id):
         m = fit(f.iloc[a])
+        folds.append((set(f.channel_id.iloc[b]), m))
         p.loc[f.index[b], m.classes_] = m.predict_proba(f[NAMES].iloc[b])
     res = {"20 draws": {"campaign_auditor": run_draws(f, 1 - p.clean, 20, 11), "biggest_jump_rule": run_draws(f, f.biggest_jump, 20, 11)},
            "500 draws": {"campaign_auditor": run_draws(f, 1 - p.clean, 500, 12), "biggest_jump_rule": run_draws(f, f.biggest_jump, 500, 12)}}
     (HERE / "audit_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     (HERE / "model.pkl").write_bytes(pickle.dumps(fit(f)))
+    dump(folds, HERE / "fold_models.pkl", compress=3)
     names = pd.read_csv(DATA / "creators.csv", encoding="utf-8-sig").set_index("channel_id")
     r = p[f.kind == "clean"].assign(channel_id=f.channel_id[f.kind == "clean"]).set_index("channel_id")
     t = pd.DataFrame(dict(username=names.username, topic=names.topic)).loc[r.index]

@@ -1,0 +1,78 @@
+{
+  "brief": "headset",
+  "views by date": {
+    "2026-01-09": {
+      "creators": 67,
+      "most followed": 37421476,
+      "our plan": 41962505,
+      "without Influencer Intel": 36981270,
+      "without Trend Scout": 41962505,
+      "without Campaign Auditor": 41962505,
+      "planner baseline": 36981270
+    },
+    "2026-01-16": {
+      "creators": 69,
+      "most followed": 28899201,
+      "our plan": 44407109,
+      "without Influencer Intel": 44646380,
+      "without Trend Scout": 44407109,
+      "without Campaign Auditor": 44407109,
+      "planner baseline": 44646380
+    },
+    "2026-01-23": {
+      "creators": 70,
+      "most followed": 37628140,
+      "our plan": 39473256,
+      "without Influencer Intel": 38442381,
+      "without Trend Scout": 39473256,
+      "without Campaign Auditor": 39473256,
+      "planner baseline": 38442381
+    },
+    "2026-01-30": {
+      "creators": 69,
+      "most followed": 6341200,
+      "our plan": 15911149,
+      "without Influencer Intel": 10722413,
+      "without Trend Scout": 15911149,
+      "without Campaign Auditor": 15911149,
+      "planner baseline": 10722413
+    },
+    "2026-02-06": {
+      "creators": 73,
+      "most followed": 18170745,
+      "our plan": 25521580,
+      "without Influencer Intel": 24819127,
+      "without Trend Scout": 25556800,
+      "without Campaign Auditor": 25521580,
+      "planner baseline": 24819127
+    }
+  },
+  "total views": {
+    "most followed": 128460762,
+    "our plan": 167275599,
+    "without Influencer Intel": 155611571,
+    "without Trend Scout": 167310819,
+    "without Campaign Auditor": 167275599,
+    "planner baseline": 155611571
+  },
+  "our plan against": {
+    "most followed": "+30.2%",
+    "without Influencer Intel": "+7.5%",
+    "without Trend Scout": "-0.0%",
+    "without Campaign Auditor": "+0.0%",
+    "planner baseline": "+7.5%"
+  },
+  "dates inside the 80% range": "5 of 5",
+  "20% of creators altered": {
+    "total views": {
+      "most followed": 103345030,
+      "our plan": 147975905,
+      "without Campaign Auditor": 133280320
+    },
+    "budget wasted on altered creators": {
+      "most followed": "20.1%",
+      "our plan": "1.6%",
+      "without Campaign Auditor": "22.3%"
+    }
+  }
+}

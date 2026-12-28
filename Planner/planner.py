@@ -1,0 +1,229 @@
+"""Planner: splits the budget using the three agents' findings.
+
+Run:  python planner.py                                  plan for the gaming headset brief, 10 lakh, 6 March 2026
+      python planner.py --budget 600000 --goal 3000000   other budget, and the chance of passing a goal
+      python planner.py --brief protein --without-creator @name
+Briefs: headset, sunscreen, protein
+"""
+import argparse
+import sys
+import numpy as np
+import pandas as pd
+from scipy.optimize import Bounds, LinearConstraint, milp
+from agents import BRIEFS, Agents
+
+LIMITS = dict(min_creators=4, max_big=2, max_posts=3, max_share=.35)
+BIG = 1_000_000
+RISK = .10          # how much a wide range counts against a creator
+TREND = .30         # how much topic growth moves the expected views
+MIN_TRUST = .10     # below this the Auditor blocks the creator
+SAME_CREATOR = .25  # how strongly one creator's posts rise and fall together (0.23 in past data)
+Z80 = 1.2816        # an 80% range covers this many standard deviations on each side
+AGENTS = ("intel", "trend", "auditor")
+
+
+def publish_table(posts):
+    """Chance that a creator publishes at least 1, 2 or 3 posts in 28 days, by how many they published in the last 28."""
+    rows, w = [], pd.Timedelta(days=28)
+    for date in pd.date_range("2025-06-01", "2025-12-05", freq="28D"):
+        past = posts[(posts.publishedAt < date) & (posts.publishedAt >= date - w)].groupby("channel_id").size()
+        nxt = posts[(posts.publishedAt >= date) & (posts.publishedAt < date + w)].groupby("channel_id").size()
+        past = past[past >= 3]
+        rows.append(pd.DataFrame({"past": past, "next": nxt.reindex(past.index).fillna(0)}))
+    t = pd.concat(rows)
+    b = np.digitize(t.past, EDGES)
+    return np.array([[(t.next[b == i] >= j).mean() for j in (1, 2, 3)] for i in range(len(EDGES) + 1)])
+
+
+EDGES = [4, 6, 9, 14, 22]
+
+
+class Planner:
+    def __init__(self, agents=None):
+        self.agents = agents or Agents()
+        self.publish = publish_table(self.agents.posts)
+
+    # ---- one creator -------------------------------------------------------------------------------------------
+    def outlook(self, r, without=()):
+        """Expected views and risk for one post, after hearing the agents."""
+        if "intel" in without:            # the baseline: usual result and the simple range
+            lo, hi = self.agents.simple_range
+            mid, low, high = (np.full(len(r), x) for x in (0.0, lo, hi))
+        else:
+            mid, low, high = r.mid.values, r.low.values, r.high.values
+        up, down = (high - mid)[:, None] / Z80, (mid - low)[:, None] / Z80
+        z = np.linspace(-3, 2, 400)
+        w = np.exp(-z * z / 2)
+        w /= w.sum()
+        x = np.exp(mid[:, None] + np.where(z > 0, z * up, z * down))
+        mean = x @ w
+        usual = np.exp(r.usual.values)
+        lift = np.ones(len(r)) if "trend" in without else np.exp(TREND * r.trend.values)
+        o = pd.DataFrame(dict(usual=usual, expected=mean * lift * usual, risk=np.sqrt((x * x) @ w - mean ** 2) * usual,
+                              low=np.exp(low) * usual, high=np.exp(high) * usual, lift=lift), index=r.index)
+        o["blocked"] = False if "auditor" in without else r.trust < MIN_TRUST
+        for j in (1, 2, 3):
+            o[f"p{j}"] = self.publish[np.digitize(r.recent_posts, EDGES), j - 1]
+        return o
+
+    def values(self, o):
+        """Worth of buying 1, 2 or 3 posts: expected views, less a little for risk. A post never published earns zero."""
+        k = np.arange(1, 4)
+        v = o.expected.values[:, None] * o[["p1", "p2", "p3"]].values.cumsum(1)
+        v = v - RISK * o.risk.values[:, None] * k * np.sqrt((1 + (k - 1) * SAME_CREATOR) / k)
+        return np.where(o.blocked.values[:, None], -1.0, v)
+
+    # ---- the whole plan ----------------------------------------------------------------------------------------
+    def choose(self, r, value, budget, limits=LIMITS, must=None, banned=()):
+        """Best legal mix of creators and posts. Returns posts per creator, or None if no legal plan exists."""
+        n, size = len(r), 3 * len(r)
+        k = np.tile([1, 2, 3], n)
+        cost = np.repeat(r.price.values, 3) * k
+        allowed = (cost <= limits["max_share"] * budget) & (k <= limits["max_posts"]) & (value.ravel() > -1)
+        allowed &= ~np.repeat(r.index.isin(banned), 3)
+        one = np.kron(np.eye(n), np.ones(3))
+        rules = [LinearConstraint(one, 0, 1), LinearConstraint(cost[None], 0, budget),
+                 LinearConstraint(np.ones((1, size)), limits["min_creators"], np.inf),
+                 LinearConstraint(np.repeat(r.subscribers.values >= BIG, 3)[None].astype(float), 0, limits["max_big"])]
+        if must is not None:
+            rules.append(LinearConstraint(one[[r.index.get_loc(must)]], 1, 1))
+        s = milp(-value.ravel() / np.abs(value).max(), constraints=rules, integrality=np.ones(size),
+                 bounds=Bounds(0, allowed.astype(float)), options=dict(mip_rel_gap=1e-6, time_limit=20))
+        return None if s.x is None else pd.Series((s.x.round().reshape(n, 3) @ [1, 2, 3]).astype(int), r.index)
+
+    def simulate(self, o, posts, runs=10000, seed=2027):
+        """Total views of the plan, imagined 10,000 times."""
+        rng, total = np.random.default_rng(seed), np.zeros(runs)
+        for c, k in posts[posts > 0].items():
+            x = o.loc[c]
+            shared = rng.standard_normal(runs)
+            made = (rng.random(runs)[:, None] < [x.p1, x.p2, x.p3])[:, :k]
+            z = np.sqrt(SAME_CREATOR) * shared[:, None] + np.sqrt(1 - SAME_CREATOR) * rng.standard_normal((runs, k))
+            mid = x["mid"]
+            y = np.exp(mid + np.where(z > 0, z * x.up, z * x.down)) * x.usual * x.lift
+            total += (y * made).sum(1)
+        return total
+
+    def plan(self, r, budget=1_000_000, limits=LIMITS, without=(), banned=(), goal=None, explain=True):
+        o = self.outlook(r, without)
+        lo, hi = self.agents.simple_range
+        base = "intel" in without
+        o["mid"] = 0.0 if base else r.mid
+        o["up"], o["down"] = ((hi if base else r.high) - o.mid) / Z80, (o.mid - (lo if base else r.low)) / Z80
+        v = self.values(o)
+        posts = self.choose(r, v, budget, limits, banned=banned)
+        if posts is None:
+            return None
+        total = self.simulate(o, posts)
+        p = r.join(o[["expected", "low", "high", "risk", "blocked", "lift"]].rename(columns={"low": "low_views", "high": "high_views"}))
+        p["usual_views"], p["posts"] = o.usual, posts
+        p["spend"] = p.posts * p.price
+        res = dict(table=p, picks=p[p.posts > 0].sort_values("spend", ascending=False), spent=int(p.spend.sum()), budget=budget,
+                   expected=total.mean(), low=np.quantile(total, .1), high=np.quantile(total, .9),
+                   goal=goal, goal_chance=None if goal is None else float((total >= goal).mean()))
+        if explain:
+            res["rejected"] = self.rejected(r, o, v, posts, budget, limits, banned)
+            res["disagreements"] = self.disagreements(p, banned)
+        return res
+
+    # ---- explaining it -----------------------------------------------------------------------------------------
+    def rejected(self, r, o, v, posts, budget, limits, banned, top=5):
+        """The strongest creators left out, why, and what would bring them in."""
+        worth = lambda q: sum(v[i, k - 1] for i, k in enumerate(q.values) if k)
+        best, out = worth(posts), []
+        free = np.where(o.blocked, o.expected, v[:, 0])
+        order = r.index[np.argsort(-free)]
+        for c in [c for c in order if posts[c] == 0][:top]:
+            name, i = r.username[c], r.index.get_loc(c)
+            if c in banned:
+                why, change = "you removed this creator", "you allow them again"
+            elif o.blocked[c]:
+                why, change = f"the Auditor blocked them: {r.problem[c]} (trust {100 * r.trust[c]:.0f})", "a person checks the numbers and clears them"
+            else:
+                q = self.choose(r, v, budget, limits, must=c, banned=banned)
+                if q is None:
+                    why, change = "no legal plan includes them", "the limits or the budget change"
+                else:
+                    more = (best - worth(q)) / max(v[i, q[c] - 1], 1)
+                    why = f"the plan would lose about {100 * (best - worth(q)) / best:.1f}% of its value"
+                    change = f"their expected views were about {100 * more:.0f}% higher"
+                    big = (r.subscribers[posts > 0] >= BIG).sum()
+                    if r.subscribers[c] >= BIG and big >= limits["max_big"]:
+                        why = f"only {limits['max_big']} creators with 10 lakh+ followers are allowed, and stronger ones took those places"
+            out.append(dict(channel_id=c, username=name, expected=o.expected[c], price=int(r.price[c]), why=why, would_change_if=change))
+        return pd.DataFrame(out)
+
+    @staticmethod
+    def disagreements(p, banned=()):
+        """Where the agents pull in different directions, and how it was settled."""
+        out, strong = [], p.expected / p.price
+        strong = strong >= strong.quantile(.75)
+        for c, x in p.iterrows():
+            if c in banned:
+                continue
+            if x.blocked and (strong[c] or x.topic_growth > .15):
+                who = "Influencer Intel expects good value" if strong[c] else f"Trend Scout expects '{x.main_topic}' to grow"
+                out.append(dict(username=x.username, conflict=f"{who}, but the Auditor doubts the numbers ({x.problem}, trust {100 * x.trust:.0f})",
+                                settled="not bought: trust is below 10, so a person must check first"))
+            elif x.posts and x.topic_growth < -.15:
+                out.append(dict(username=x.username, conflict=f"Trend Scout expects '{x.main_topic}' to slow down, but Influencer Intel expects {x.expected:,.0f} views a post",
+                                settled=f"bought {x.posts}: expected views were changed by {100 * (x.lift - 1):+.0f}% for the trend and are still strong for the price"))
+            elif x.posts and x.trust < .5:
+                out.append(dict(username=x.username, conflict=f"Influencer Intel likes them, but the Auditor is unsure ({x.problem}, trust {100 * x.trust:.0f})",
+                                settled=f"bought {x.posts}, with a warning to check: trust is above the blocking line of 10"))
+        return pd.DataFrame(out)
+
+
+def most_followed(r, budget=1_000_000, limits=LIMITS):
+    """The rules' baseline: go down the list from most to least followed, one post each, up to three rounds."""
+    posts, left = pd.Series(0, r.index), budget
+    for _ in range(limits["max_posts"]):
+        for c in r.subscribers.sort_values(ascending=False, kind="stable").index:
+            price, big = r.price[c], r.subscribers >= BIG
+            if price > left or (posts[c] + 1) * price > limits["max_share"] * budget:
+                continue
+            if big[c] and posts[c] == 0 and (posts[big] > 0).sum() >= limits["max_big"]:
+                continue
+            posts[c] += 1
+            left -= price
+    return posts
+
+
+def show(p, title):
+    if p is None:
+        print("No plan fits these limits.")
+        return
+    f = lambda x: f"{x:,.0f}"
+    print(f"\n{title}\nSpend: Rs {f(p['spent'])} of {f(p['budget'])}\n")
+    for x in p["picks"].itertuples():
+        print(f"{x.username}: {x.posts} post(s), Rs {f(x.spend)}")
+        print(f"    expected {f(x.expected)} views a post, range {f(x.low_views)} to {f(x.high_views)} (usual {f(x.usual_views)})")
+        print(f"    main topic: {x.main_topic} | fits the brief: {100 * x.fit:.0f}% of posts | trust {100 * x.trust:.0f}")
+    print(f"\nWhole plan: about {f(p['expected'])} views, 80% range {f(p['low'])} to {f(p['high'])}")
+    if p["goal"]:
+        print(f"Chance of passing {f(p['goal'])} views: {100 * p['goal_chance']:.0f}%")
+    print("\nStrongest creators left out")
+    for x in p["rejected"].itertuples():
+        print(f"  {x.username}: {x.why}. Would change if {x.would_change_if}.")
+    print("\nWhere the agents disagreed")
+    for x in p["disagreements"].itertuples():
+        print(f"  {x.username}: {x.conflict}.\n      Settled: {x.settled}.")
+    print("\nThis is a recommendation. A person must approve it before any money is spent.")
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    a = argparse.ArgumentParser()
+    a.add_argument("--brief", default="headset", choices=list(BRIEFS))
+    a.add_argument("--budget", type=int, default=1_000_000)
+    a.add_argument("--goal", type=int)
+    a.add_argument("--date", default="2026-03-06")
+    a.add_argument("--without-creator", nargs="*", default=[])
+    a = a.parse_args()
+    if pd.Timestamp(a.date) > pd.Timestamp("2026-03-06"):
+        raise SystemExit("Dates after 6 March 2026 would use the final test weeks.")
+    pl = Planner()
+    r = pl.agents.report(a.date, pl.agents.who_fits(BRIEFS[a.brief], a.date))
+    banned = r.index[r.username.str.lower().isin(["@" + x.lower().lstrip("@") for x in a.without_creator])]
+    show(pl.plan(r, a.budget, goal=a.goal, banned=banned), f"{BRIEFS[a.brief]['brand']}, plan date {a.date}, {len(r)} creators considered")
