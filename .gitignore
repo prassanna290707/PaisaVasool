@@ -1,0 +1,15 @@
+# data we may not share, or that is too large
+Data/*.csv
+Data_Collection/extra_shorts.csv
+Data_Collection/done.txt
+*.pkl
+# names real creators next to trust scores
+Campaign_Auditor/trust_scores.csv
+# local files
+_to_delete/
+venv/
+__pycache__/
+*.pdf
+*.docx
+.env
+push_to_github.bat

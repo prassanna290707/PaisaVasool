@@ -1,0 +1,89 @@
+# PaisaVasool
+
+An AI system that helps a brand spend its creator budget well. Give it a campaign brief and a budget, and it will return
+which creators to back, how much each should get, and what result to expect.
+
+Built for the EnCode challenge "Spend It Right" (Live2.ai). It uses YouTube Shorts data.
+
+## Status
+
+| Part | Question it answers | Status |
+|---|---|---|
+| Influencer Intel | How will this creator's next Shorts do, compared with their usual? | First version |
+| Trend Scout | Which topics will grow in the next 4 weeks? | First version |
+| Campaign Auditor | Can we trust the numbers, and does the creator fit the brief? | First version |
+| Planner | Who gets how much? | Not built yet |
+| App and chat | Can the manager question and change the plan? | Not built yet |
+
+## Results so far
+
+These are from past dates used for tuning. The final test has not been run.
+
+| Part | Measure | Ours | Best simple baseline |
+|---|---|---|---|
+| Influencer Intel | Error on later posts (lower is better) | 0.868 | 0.929 |
+| Influencer Intel | Error on creators not seen in training | 0.877 | 0.929 |
+| Influencer Intel | Results inside the 80% range | 79.8% | 77.5%, with a wider range |
+| Trend Scout | Hits in its top 10, 5 dates in 2026 | 3.4 | 2.8 |
+| Campaign Auditor | Planted problems caught, out of 10 | 8.55 | 2.25 |
+
+## Folders
+
+- `Data_Collection` - scripts that collect and clean the data
+- `Data` - the date splits and unseen creators; the dataset itself is not shared
+- `Influencer_Intel`, `Trend_Scout`, `Campaign_Auditor` - one folder per agent, with its saved scores
+
+Read `DATA_NOTE.md` for sources, licences and known gaps.
+
+## Setup
+
+Python 3.12 (3.10 also works).
+
+```
+python -m pip install -r requirements.txt
+```
+
+**1. Get the data.** YouTube's terms do not let us share the data we collected, so it has to be downloaded again.
+
+- Download [YTShorts-92K](https://www.kaggle.com/datasets/cliancharrin/ytshorts-92k) from Kaggle and unzip it.
+- Get a free YouTube Data API v3 key.
+
+```
+cd Data_Collection
+python collect_shorts.py
+python build_dataset.py path/to/YTShorts-92K_raw_data.json
+```
+
+View counts change over time, so rebuilt data will not match ours exactly. If a channel has disappeared,
+`build_dataset.py` will also draw different unseen creators; our original draw is in the first version of `Data/splits.json`.
+
+**2. Run the agents.** Start from the main folder each time.
+
+```
+cd Influencer_Intel
+python features.py
+python influencer_intel.py
+python predict.py
+```
+```
+cd Trend_Scout
+python trend_scout.py
+```
+```
+cd Campaign_Auditor
+python campaign_auditor.py prepare
+python campaign_auditor.py test
+python brand_fit.py headset
+```
+
+## Tools used
+
+- **Libraries:** pandas, NumPy, LightGBM, scikit-learn
+- **Data:** YTShorts-92K (CC0 1.0), YouTube Data API v3
+- **AI tools:** Claude (planning, code and data checks), Gemini (some channel suggestions)
+
+## Limits
+
+- Past posts suggest what may work; they do not prove what will.
+- A low trust score means "check this", not "this creator cheated".
+- Results are for YouTube Shorts and may not apply to other formats.
