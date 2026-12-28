@@ -1,0 +1,91 @@
+{
+  "seed": 2027,
+  "splits": {
+    "train": [
+      "2025-01-01",
+      "2026-01-08"
+    ],
+    "tune": [
+      "2026-01-09",
+      "2026-03-05"
+    ],
+    "final_test": [
+      "2026-03-06",
+      "2026-04-30"
+    ]
+  },
+  "plan_dates": [
+    "2026-03-06",
+    "2026-03-13",
+    "2026-03-20",
+    "2026-03-27",
+    "2026-04-03"
+  ],
+  "excluded": {
+    "@rjmobile01": "shop or company, not a creator",
+    "@kalpgamingcomputers": "shop or company, not a creator",
+    "@kvrgamingsystem": "shop or company, not a creator",
+    "@microcenterind": "shop or company, not a creator",
+    "@nareshtelecomcenter": "shop or company, not a creator",
+    "@webixinfoway": "shop or company, not a creator",
+    "@thegadgets82": "shop or company, not a creator",
+    "@studyiqupsccse": "shop or company, not a creator",
+    "@hirondeyvlogs": "mostly reposts, clips, songs or edits of other people",
+    "@editaces01": "mostly reposts, clips, songs or edits of other people",
+    "@totaledit7707": "mostly reposts, clips, songs or edits of other people",
+    "@bong_cut": "mostly reposts, clips, songs or edits of other people",
+    "@thegoat28": "mostly reposts, clips, songs or edits of other people",
+    "@making_memories_click_17": "mostly reposts, clips, songs or edits of other people",
+    "@vetrivelmurugaa": "mostly reposts, clips, songs or edits of other people",
+    "@manyajod": "mostly reposts, clips, songs or edits of other people",
+    "@gdfunfacts": "mostly reposts, clips, songs or edits of other people",
+    "@palakdesai6395": "mostly reposts, clips, songs or edits of other people",
+    "@kklegends": "mostly reposts, clips, songs or edits of other people",
+    "@amazing_videos634": "mass uploads or repeated titles",
+    "@spstopffm": "mass uploads or repeated titles",
+    "@nockff-f9n": "mass uploads or repeated titles",
+    "@mastertechintelugu2": "news channel"
+  },
+  "unseen_creators": [
+    "UC0NkSnlCOhoODbykzZwpiDw",
+    "UC4PooiX37Pld1T8J5SYT-SQ",
+    "UC68VImYQ-DfXDT-j1wog5kg",
+    "UC6D1L2vxEAg_Vi0JSxMBDgA",
+    "UC8Vym8A6oGfC55nmgLFRgDw",
+    "UCDb9H8rO-LSSKCbMltHmWGA",
+    "UCDvlFgaKT0nM_78gPfKTscg",
+    "UCFXSwZ5gSw6-ZdV83SniKBA",
+    "UCFn2CWhGpkm7Y4D34-h4VSw",
+    "UCGGHnahMp7CkQNCS7wzkklw",
+    "UCJCy8K7DB6ehu5ez7Mq2vDg",
+    "UCJgZJZZbnLFPr5GJdCuIwpA",
+    "UCM4GJm2A0-u8baQKlsJrITA",
+    "UCOrE6g6E4HwdUWaZeITOAaQ",
+    "UCPD_bxCRGpmmeQcbe2kpPaA",
+    "UCQKPOUsFsQBS9cWlJ6gYcpw",
+    "UCRukXTSIZOw-9lT6ALTP8Zw",
+    "UCSxwww962vBzRz_3r9IhVsg",
+    "UCTEOhXeWWJKbn6gECB-irTQ",
+    "UCTwUZR5zpTxoO43m2OGHDtA",
+    "UCU8OIf07iKtysmsE0ecvaqA",
+    "UCWRRffjmbEb01EVV7JfJ7Yw",
+    "UCWsDFcIhY2DBi3GB5uykGXA",
+    "UCWtIJGGkenMOPqC31p1xKUA",
+    "UCXUOSiXlQRE-9NqSEEZgeZg",
+    "UCZ3VJ-7LcKSOgO-CvHfrPvw",
+    "UCaLquWPH3F_feiB6rlp_B3g",
+    "UCauAwaT_wSBmUiZZOb6_cwQ",
+    "UCb56KwsmsSS4myWKuY83mjQ",
+    "UCdTmJfixCw7AzloweWTmCIQ",
+    "UCl31nh9FGrKKGjKn8uaOasw",
+    "UCmbP0Q_L9NzAQDz8voa4ZTw",
+    "UCnVJHz7CwI50q7a4xzuFLVQ",
+    "UCoaI5is-bILT3XVctKl5hpA",
+    "UCpePibPtV2_lCWry4oYvFhA",
+    "UCphTF9wHwhCt-BzIq-s4V-g",
+    "UCq2-KQlAsDrJLGPFLXVXbGA",
+    "UCrmWkC3GFSG3Sx1KwoymtsQ",
+    "UCvTR2gs_KsiMzZ8JiJvX2GQ",
+    "UCxPwFvvoJ66Ug_ZHyd3ljHA"
+  ]
+}
