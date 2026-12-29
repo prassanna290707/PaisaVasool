@@ -10,7 +10,7 @@ import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-import type { Ask, Brief, Limits, Options } from "@/lib/api"
+import { type Ask, type Brief, type Language, type Limits, type Options, type ReadBrief, readBrief } from "@/lib/api"
 import { rupees } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
@@ -19,6 +19,9 @@ type Props = {
   ask: Ask
   own: Brief
   busy: boolean
+  language: Language | null
+  onCheck: () => void
+  onRead: (r: ReadBrief) => void
   onOwn: (b: Brief) => void
   onSample: (id: string | null) => void
   onBudget: (n: number) => void
@@ -26,7 +29,7 @@ type Props = {
   onSubmitOwn: () => void
 }
 
-export function BriefPanel({ options, ask, own, busy, onOwn, onSample, onBudget, onLimits, onSubmitOwn }: Props) {
+export function BriefPanel({ options, ask, own, busy, language, onCheck, onRead, onOwn, onSample, onBudget, onLimits, onSubmitOwn }: Props) {
   const [writing, setWriting] = useState(false)
   const sample = options.samples.find((s) => s.id === ask.brief.sample)
 
@@ -46,7 +49,7 @@ export function BriefPanel({ options, ask, own, busy, onOwn, onSample, onBudget,
         </FieldSet>
 
         {writing ? (
-          <OwnBrief options={options} own={own} busy={busy} onOwn={onOwn} onSubmit={onSubmitOwn} />
+          <OwnBrief language={language} onCheck={onCheck} onRead={onRead} options={options} own={own} busy={busy} onOwn={onOwn} onSubmit={onSubmitOwn} />
         ) : sample && (
           <dl className="grid grid-cols-[5.5rem_1fr] gap-y-1.5 text-[0.95rem]">
             <dt className="text-muted-foreground">Goal</dt><dd>{sample.goal}</dd>
@@ -126,12 +129,13 @@ function LimitsForm({ value, standard, onChange }: { value: Limits; standard: Li
   )
 }
 
-function OwnBrief({ options, own, busy, onOwn, onSubmit }: { options: Options; own: Brief; busy: boolean; onOwn: (b: Brief) => void; onSubmit: () => void }) {
+function OwnBrief({ language, onCheck, onRead, options, own, busy, onOwn, onSubmit }: Pick<Props, "language" | "onCheck" | "onRead"> & { options: Options; own: Brief; busy: boolean; onOwn: (b: Brief) => void; onSubmit: () => void }) {
   const set = (x: Partial<Brief>) => onOwn({ ...own, ...x })
   const ready = own.brand.trim() && own.categories.length > 0 && own.topics.length > 0
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (ready) onSubmit() }}>
       <FieldGroup className="gap-5">
+        <Describe language={language} onCheck={onCheck} onRead={onRead} />
         <Field><FieldLabel htmlFor="brand">Product</FieldLabel>
           <Input id="brand" value={own.brand} placeholder="Trail running shoes" onChange={(e) => set({ brand: e.target.value })} /></Field>
         <Field><FieldLabel htmlFor="goal">Goal</FieldLabel>
@@ -139,8 +143,8 @@ function OwnBrief({ options, own, busy, onOwn, onSubmit }: { options: Options; o
         <Field><FieldLabel htmlFor="audience">Audience</FieldLabel>
           <Input id="audience" value={own.audience} placeholder="Weekend runners" onChange={(e) => set({ audience: e.target.value })} />
           <FieldDescription>For your notes. The data has no audience details, so this does not change the plan.</FieldDescription></Field>
-        <Pick label="Channel categories" noun="category" plural="categories" all={options.categories} chosen={own.categories} onChange={(categories) => set({ categories })} />
-        <Pick label="Topics" noun="topic" plural="topics" all={options.topics} chosen={own.topics} onChange={(topics) => set({ topics })} />
+        <PickMany label="Channel categories" noun="category" plural="categories" all={options.categories} chosen={own.categories} onChange={(categories) => set({ categories })} />
+        <PickMany label="Topics" noun="topic" plural="topics" all={options.topics} chosen={own.topics} onChange={(topics) => set({ topics })} />
         <Field><FieldLabel htmlFor="avoid">Words to avoid</FieldLabel>
           <Textarea id="avoid" rows={2} value={own.avoid} placeholder="injury, steroid" onChange={(e) => set({ avoid: e.target.value })} />
           <FieldDescription>Creators who often use these words in titles are left out.</FieldDescription></Field>
@@ -150,7 +154,34 @@ function OwnBrief({ options, own, busy, onOwn, onSubmit }: { options: Options; o
   )
 }
 
-function Pick({ label, noun, plural, all, chosen, onChange }: { label: string; noun: string; plural: string; all: string[]; chosen: string[]; onChange: (x: string[]) => void }) {
+/** The brief in everyday words. The language model fills in the form below, and the manager checks it. */
+function Describe({ language, onCheck, onRead }: Pick<Props, "language" | "onCheck" | "onRead">) {
+  const [text, setText] = useState("")
+  const [reading, setReading] = useState(false)
+  const [note, setNote] = useState("")
+  const read = async () => {
+    setReading(true); setNote("")
+    try {
+      const r = await readBrief(text.trim())
+      onRead(r)
+      const gaps = [!r.categories.length && "channel categories", !r.topics.length && "topics"].filter(Boolean)
+      setNote(gaps.length ? `The form is filled in, but choose the ${gaps.join(" and ")} yourself.` : "The form is filled in. Check it, then make the plan.")
+    } catch (e) { setNote((e as Error).message); onCheck() } finally { setReading(false) }
+  }
+  return (
+    <Field>
+      <FieldLabel htmlFor="describe">Describe the campaign</FieldLabel>
+      <Textarea id="describe" rows={5} maxLength={2000} value={text} placeholder="We sell trail running shoes and want weekend runners to know about them. Budget 8 lakh, at least 5 creators. Avoid anything about injuries."
+        onChange={(e) => setText(e.target.value)} />
+      <Button type="button" variant="outline" className="bg-transparent" disabled={reading || text.trim().length < 10 || !language?.ready} onClick={read}>
+        {reading && <Spinner data-icon="inline-start" />}{reading ? "Reading your brief" : "Fill in the form"}
+      </Button>
+      <FieldDescription aria-live="polite">{note || (language && !language.ready ? "The language model is off, so fill in the form yourself." : "Or fill in the form yourself.")}</FieldDescription>
+    </Field>
+  )
+}
+
+function PickMany({ label, noun, plural, all, chosen, onChange }: { label: string; noun: string; plural: string; all: string[]; chosen: string[]; onChange: (x: string[]) => void }) {
   const flip = (x: string) => onChange(chosen.includes(x) ? chosen.filter((y) => y !== x) : [...chosen, x])
   return (
     <Field>

@@ -41,6 +41,12 @@ export function Outcome({ plan, goal, onGoal, ad, effect, onAd, children }: Prop
           {plan.brand}: most likely it lands between {views(plan.low)} and {views(plan.high)}: 8 of every 10 simulated campaigns did.
           {plan.budget - plan.spent > 0 && ` ${rupees(plan.budget - plan.spent)} of the budget is left over.`}
         </p>
+        {plan.close_matches !== null && (
+          <p className="max-w-[62ch] rounded-md bg-warning-soft px-4 py-3 text-warning">
+            {plan.close_matches === 0 ? "No creator in our data closely matches" : plan.close_matches === 1 ? "Only 1 creator in our data closely matches" : `Only ${plan.close_matches} creators in our data closely match`} this
+            brief, so the plan also considers others in the same channel categories. Check that each one suits your product.
+          </p>
+        )}
       </div>
 
       {children}

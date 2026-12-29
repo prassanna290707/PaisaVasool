@@ -12,7 +12,7 @@ ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / x) for x in ("Influencer_Intel", "Trend_Scout", "Campaign_Auditor")]
 from features import creator_clues  # noqa: E402
 from audit_features import NAMES, check  # noqa: E402
-from brand_fit import BRIEFS, brand_fit  # noqa: E402
+from brand_fit import BRIEFS, MAX_AVOID, brand_fit  # noqa: E402
 from topics import topics_of  # noqa: E402
 from trend_scout import TrendScout  # noqa: E402
 
@@ -89,9 +89,10 @@ class Agents:
         train = train[(train.split == "train") & ~train.old_view_count & ~train.unseen_creator]
         self.simple_range = train.target.quantile([.1, .9]).tolist()
 
-    def who_fits(self, brief, date):
+    def who_fits(self, brief, date, wider=False):
+        """Creators who fit the brief. wider: also those in the right channel categories whose Shorts are mostly about other things."""
         g = brand_fit(self.posts, brief, date)
-        return g[g.fits].fit
+        return g[g.category.isin(brief["categories"]) & (g.avoid <= MAX_AVOID) if wider else g.fits].fit
 
     def report(self, date, fits, altered=None):
         """One row per eligible creator. altered: {channel_id: seed} plants a problem in that creator's history."""
@@ -120,6 +121,8 @@ class Agents:
             kinds.append(kind)
         out = joblib.Parallel(-1)(jobs)
         r = pd.DataFrame([x for x in out if x], index=[i for i, x in zip(ids, out) if x])
+        if not len(r):
+            return r
         r["altered"] = [k for k, x in zip(kinds, out) if x]
 
         # Influencer Intel

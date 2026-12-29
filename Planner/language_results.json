@@ -1,0 +1,68 @@
+{
+  "model": "qwen3.5:4b",
+  "messages understood": "32 of 32",
+  "new messages understood": "9 of 10",
+  "briefs read": "5 of 6",
+  "answers with no invented number or name on the first try": "6 of 6",
+  "disagreements settled as expected": "4 of 4",
+  "seconds to read a message": 2.8,
+  "tokens used in this test": 35147,
+  "cost in Rs": 0,
+  "mistakes": [
+    {
+      "message": "Nobody should get above 20% of the budget",
+      "wanted": {
+        "limits": {
+          "max_share": 0.2
+        }
+      },
+      "got": {
+        "kind": "change",
+        "budget": 1200000,
+        "limits": {
+          "max_share": 0.2
+        },
+        "style": null,
+        "remove": [],
+        "bring_back": [],
+        "sponsored": null,
+        "about": [],
+        "lost": []
+      }
+    },
+    {
+      "brief": "We make budget smartphones for first-time buyers in small towns. 10 lakh, minimum 4 creators, nothing about gambling.",
+      "wanted": {
+        "budget": 1000000,
+        "min": 4,
+        "topic": "smartphones",
+        "category": "Tech / Gaming",
+        "avoid": "gambling"
+      },
+      "got": {
+        "brand": "budget smartphones",
+        "goal": "sell to first-time buyers",
+        "audience": "small towns",
+        "categories": [
+          "Tech / Gaming",
+          "Lifestyle / Vlog",
+          "Science / Education"
+        ],
+        "topics": [
+          "smartphones",
+          "shopping deals",
+          "unboxing",
+          "android tips",
+          "phone cameras",
+          "phone battery and charging"
+        ],
+        "avoid": "gambling",
+        "budget": null,
+        "limits": {
+          "min_creators": 4
+        },
+        "style": null
+      }
+    }
+  ]
+}

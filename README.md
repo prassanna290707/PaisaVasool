@@ -13,7 +13,7 @@ Built for the EnCode challenge "Spend It Right" (Live2.ai). It uses YouTube Shor
 | Trend Scout | Which topics will grow in the next 4 weeks? | First version |
 | Campaign Auditor | Can we trust the numbers, and does the creator fit the brief? | First version |
 | Planner | Who gets how much? | First version |
-| App | Can the manager question, change and approve the plan? | First version, without the language model |
+| App | Can the manager question, change and approve the plan? | First version, with an optional language model |
 
 ## Results so far
 
@@ -105,11 +105,19 @@ cd App
 python app.py
 ```
 
+**4. Turn on the language model (optional, free).** It reads typed briefs, weighs disagreements and answers questions. Install
+[Ollama](https://ollama.com), run `ollama pull qwen3.5:4b`, then open the app as above. If Ollama runs on another computer on the same
+Wi-Fi, give its address once: `python app.py --model-at 192.168.1.25`. To test the model: `cd Planner`, then `python language_test.py`.
+
+The language model never makes a number. It copies the manager's words and our code turns them into rupees. Every number and creator
+name in its answers must be in the facts it was given, or the plain figures are shown instead.
+
 ## Tools used
 
 - **Libraries:** pandas, NumPy, LightGBM, scikit-learn, SciPy, joblib, FastAPI, Uvicorn
 - **Page:** React, Vite, Tailwind CSS, shadcn/ui, Recharts (full list in `App/web/package.json`, design guides in `App/web/README.md`)
 - **Data:** YTShorts-92K (CC0 1.0), YouTube Data API v3
+- **Language model in the app:** Qwen3.5 4B, run locally with Ollama (prompts are in `Planner/language.py`)
 - **AI tools:** Claude (planning, code and data checks), Gemini (some channel suggestions)
 
 ## Limits

@@ -19,7 +19,7 @@ function download(plan: Plan) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export function ApproveBar({ plan, ask, goal, busy, approved, onApproved }: { plan: Plan; ask: Ask; goal: number; busy: boolean; approved: string | null; onApproved: (by: string) => void }) {
+export function ApproveBar({ plan, ask, goal, busy, approved, onApproved, decisions }: { decisions: object[]; plan: Plan; ask: Ask; goal: number; busy: boolean; approved: string | null; onApproved: (by: string) => void }) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
   const [note, setNote] = useState("")
@@ -28,7 +28,7 @@ export function ApproveBar({ plan, ask, goal, busy, approved, onApproved }: { pl
     e.preventDefault()
     setSaving(true)
     try {
-      const r = await approve(ask, name.trim(), note.trim())
+      const r = await approve(ask, name.trim(), note.trim(), decisions)
       onApproved(name.trim()); setOpen(false)
       toast.success("Plan approved", { description: `Saved as ${r.saved} in the approvals folder.` })
     } catch (x) { toast.error("Not approved", { description: (x as Error).message }) } finally { setSaving(false) }

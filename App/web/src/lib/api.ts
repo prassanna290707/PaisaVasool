@@ -17,7 +17,7 @@ export type View = "good" | "careful" | "block" | "no strong view"
 export type Disagreement = { username: string; posts: number; changed_plan: boolean; settled: string; opinions: { agent: string; view: View; evidence: string }[] }
 export type Plan = {
   brand: string; date: string; budget: number; spent: number; expected: number; low: number; high: number; middle: number
-  style: Style; styles: StyleCard[]; quantiles: number[]; fits: number; considered: number; seconds: number; language_model_cost: number
+  close_matches: number | null; style: Style; styles: StyleCard[]; quantiles: number[]; fits: number; considered: number; seconds: number; language_model_cost: number
   picks: Creator[]; left_out: { username: string; expected: number; price: number; why: string; would_change_if: string }[]
   disagreements: Disagreement[]; creators: string[]
 }
@@ -39,5 +39,17 @@ async function call<T>(path: string, body?: unknown, signal?: AbortSignal): Prom
 export const getOptions = () => call<Options>("/api/options")
 export const getPlan = (a: Ask, signal?: AbortSignal) => call<Plan>("/api/plan", a, signal)
 export const getWhy = (a: Ask, creator: string) => call<Why>("/api/why", { ...a, creator })
-export const approve = (a: Ask, approved_by: string, note: string) =>
-  call<{ saved: string; approved_at: string }>("/api/approve", { ...a, approved_by, note })
+export type Cost = { seconds: number; tokens: number }
+export type Language = { ready: boolean; name: string; problem: string }
+export type Change = Omit<Ask, "brief">
+export type Answer = Cost & { answer: string; by_model: boolean; facts: string[]; change: Change | null }
+export type Ruling = Cost & { username: string; decision: "buy" | "leave out" | "ask a person"; decided_by: string; reason: string; by_model: boolean }
+export type ReadBrief = Cost & Omit<Brief, "sample"> & { budget: number | null; limits: Partial<Limits>; style: Style | null }
+
+export const getLanguage = () => call<Language>("/api/language")
+export const readBrief = (text: string) => call<ReadBrief>("/api/brief", { text })
+export const askPlan = (a: Ask, message: string, last: { question: string; answer: string } | null) => call<Answer>("/api/ask", { ...a, message, last })
+export const settle = (a: Ask, creator: string) => call<Ruling>("/api/settle", { ...a, creator })
+
+export const approve = (a: Ask, approved_by: string, note: string, decisions: object[]) =>
+  call<{ saved: string; approved_at: string }>("/api/approve", { ...a, approved_by, note, decisions })

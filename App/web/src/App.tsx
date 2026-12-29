@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Toaster } from "sonner"
 import { ApproveBar } from "@/components/ApproveBar"
+import { AskPlan, type Turn } from "@/components/AskPlan"
 import { BriefPanel } from "@/components/BriefPanel"
 import { Creators } from "@/components/Creators"
 import { Debate } from "@/components/Debate"
@@ -11,7 +12,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
-import { type Ask, type Brief, getOptions, getPlan, type Options, type Plan } from "@/lib/api"
+import { type Ask, type Brief, type Cost, getLanguage, getOptions, getPlan, type Language, type Options, type Plan, type Ruling } from "@/lib/api"
 import { roundGoal, views } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
@@ -28,7 +29,14 @@ export default function App() {
   const [approved, setApproved] = useState<string | null>(null)
   const [round, setRound] = useState(0)
   const [ad, setAd] = useState(false)
+  const [language, setLanguage] = useState<Language | null>(null)
+  const [turns, setTurns] = useState<Turn[]>([])
+  const [rulings, setRulings] = useState<Record<string, Ruling>>({})
+  const [used, setUsed] = useState<Cost>({ seconds: 0, tokens: 0 })
   const shown = useRef("")
+  const check = useCallback(() => getLanguage().then(setLanguage).catch((e) => setLanguage({ ready: false, name: "", problem: e.message })), [])
+  const spend = useCallback((c: Cost) => setUsed((u) => ({ seconds: u.seconds + c.seconds, tokens: u.tokens + c.tokens })), [])
+  useEffect(() => { check() }, [check])
 
   useEffect(() => {
     getOptions().then((o) => {
@@ -53,6 +61,7 @@ export default function App() {
   }, [ask])
 
   const change = useCallback((x: Partial<Ask>) => setAsk((a) => a && { ...a, ...x }), [])
+  const startBrief = (brief: Brief) => { setTurns([]); setRulings({}); setUsed({ seconds: 0, tokens: 0 }); change({ brief, banned: [] }) }
   const newBrief = !!plan && !!ask && shown.current !== JSON.stringify(ask.brief)
 
   const effect = ad ? (options?.sponsored ?? null) : null
@@ -62,7 +71,8 @@ export default function App() {
     <div className="min-h-dvh lg:grid lg:grid-cols-[21rem_minmax(0,1fr)]">
       {options && ask ? (
         <BriefPanel options={options} ask={ask} own={own} busy={busy} onOwn={setOwn}
-          onSample={(id) => change({ brief: { ...blank, sample: id }, banned: [] })} onSubmitOwn={() => change({ brief: { ...own }, banned: [] })}
+          language={language} onCheck={check} onSample={(id) => startBrief({ ...blank, sample: id })} onSubmitOwn={() => startBrief({ ...own })}
+          onRead={(r) => { setOwn({ ...own, brand: r.brand, goal: r.goal, audience: r.audience, categories: r.categories, topics: r.topics, avoid: r.avoid }); change({ ...(r.budget ? { budget: r.budget } : {}), ...(r.style ? { style: r.style } : {}), limits: { ...ask.limits, ...r.limits } }) }}
           onBudget={(budget) => change({ budget })} onLimits={(limits) => change({ limits })} />
       ) : <div className="slip bg-background" />}
 
@@ -82,15 +92,18 @@ export default function App() {
               <Outcome plan={view} goal={goal} onGoal={setGoal} ad={ad} effect={options!.sponsored} onAd={(x) => { setAd(x); setApproved(null) }}>
                 <RiskChoice items={view.styles} value={ask.style} onChange={(style) => change({ style })} />
               </Outcome>
+              <AskPlan plan={plan} ask={{ ...ask, sponsored: ad }} language={language} turns={turns} onTurns={setTurns} onCheck={check} onCost={spend}
+                onChange={(c) => { setAd(c.sponsored); change({ budget: c.budget, limits: c.limits, banned: c.banned, style: c.style }) }} />
               <Creators key={plan.brand} plan={plan} onRemove={(u) => change({ banned: [...ask.banned, u] })} />
-              <Debate items={plan.disagreements} />
+              <Debate items={plan.disagreements} ask={ask} ready={!!language?.ready} rulings={rulings} onCheck={check}
+                onRuling={(k, r) => { setRulings((x) => ({ ...x, [k]: r })); spend(r) }} onRemove={(u) => change({ banned: [...ask.banned, u] })} />
               <LeftOut plan={plan} ask={ask} onAllow={(u) => change({ banned: ask.banned.filter((x) => x !== u) })} />
-              <Honest plan={plan} options={options!} />
+              <Honest plan={plan} options={options!} used={used} />
             </div>
           )}
         </div>
         {view && ask && goal !== null && !(busy && newBrief) && (
-          <div className="sticky bottom-0 mt-auto"><ApproveBar plan={view} ask={{ ...ask, sponsored: ad }} goal={goal} busy={busy || !!error} approved={approved} onApproved={setApproved} /></div>
+          <div className="sticky bottom-0 mt-auto"><ApproveBar plan={view} ask={{ ...ask, sponsored: ad }} goal={goal} busy={busy || !!error} decisions={Object.values(rulings).map((r) => ({ ...r, in_the_approved_plan: view.picks.some((c) => c.username === r.username) }))} approved={approved} onApproved={setApproved} /></div>
         )}
       </main>
       <Toaster position="top-right" toastOptions={{ className: "font-sans!" }} />
@@ -118,7 +131,7 @@ function Waiting() {
   )
 }
 
-function Honest({ plan, options }: { plan: Plan; options: Options }) {
+function Honest({ plan, options, used }: { plan: Plan; options: Options; used: Cost }) {
   const t = options.track, day = new Date(plan.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
   return (
     <section aria-labelledby="honest" className="flex flex-col gap-3 text-muted-foreground">
@@ -139,7 +152,9 @@ function Honest({ plan, options }: { plan: Plan; options: Options }) {
           Its width was corrected using those plans; when each date was tested without its own help, it was right {options.range.left_out} times.
         </p>
       )}
-      <p>This plan took {plan.seconds < 0.1 ? "under 0.1" : plan.seconds} seconds and ₹{plan.language_model_cost} of language model use.</p>
+      <p>This plan took {plan.seconds < 0.1 ? "under 0.1" : plan.seconds} seconds to calculate. {used.tokens
+        ? <>The language model has read and written {used.tokens.toLocaleString("en-IN")} word pieces for it in {Math.round(used.seconds)} seconds. That cost ₹0, because it runs on our own computer.</>
+        : "The language model has not been used for it yet."}</p>
     </section>
   )
 }
