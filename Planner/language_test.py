@@ -1,7 +1,7 @@
 """Tests the real language model on messages, briefs and facts written for this test.
 
 Run:  python language_test.py                       uses the address the app remembers (App/settings.json)
-      python language_test.py --model-at 172.19.9.55
+      python language_test.py --model-at 192.168.1.25
 Makes: language_results.json (about 2 to 5 minutes)
 
 Reading: did it understand? Writing: how often was its first wording free of invented numbers and names?
@@ -65,10 +65,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--model-at")
     a = a.parse_args()
-    memory = ROOT / "App" / "settings.json"
-    known = json.loads(memory.read_text(encoding="utf-8")) if memory.exists() else {}
-    lm = lang.LanguageModel(a.model_at or known.get("model_at", "127.0.0.1"), known.get("model", lang.MODEL))
-    lm.ready()
+    lm = lang.connect(a.model_at)
     print(f"{lm.name} at {lm.at}\n\n1. Understanding messages", flush=True)
     names = pd.read_csv(ROOT / "Data" / "creators.csv", encoding="utf-8-sig").username.tolist()
     right, costs, wrong = [0, 0], [], []

@@ -1,0 +1,78 @@
+{
+  "posts": 200,
+  "creators": 96,
+  "language model": "qwen3.5:4b",
+  "answers it could not give (counted as the usual result)": 0,
+  "answers within 1% of the middle value": 183,
+  "seconds a post": 0.8,
+  "cost in Rs": 0,
+  "all 200": {
+    "usual result": 0.8806,
+    "language model": 0.925,
+    "influencer intel": 0.8216,
+    "ours against the language model": {
+      "better_by": 0.1034,
+      "low": 0.0029,
+      "high": 0.2011,
+      "clear_win": true
+    },
+    "ours against the usual result": {
+      "better_by": 0.0589,
+      "low": -0.0094,
+      "high": 0.1158,
+      "clear_win": false
+    },
+    "language model against the usual result": {
+      "better_by": -0.0445,
+      "low": -0.1414,
+      "high": 0.025,
+      "clear_win": false
+    }
+  },
+  "known creators": {
+    "usual result": 0.776,
+    "language model": 0.8804,
+    "influencer intel": 0.7767,
+    "ours against the language model": {
+      "better_by": 0.1037,
+      "low": -0.0319,
+      "high": 0.273,
+      "clear_win": false
+    },
+    "ours against the usual result": {
+      "better_by": -0.0006,
+      "low": -0.0788,
+      "high": 0.0704,
+      "clear_win": false
+    },
+    "language model against the usual result": {
+      "better_by": -0.1044,
+      "low": -0.2677,
+      "high": 0.0048,
+      "clear_win": false
+    }
+  },
+  "new creators": {
+    "usual result": 0.9851,
+    "language model": 0.9697,
+    "influencer intel": 0.8666,
+    "ours against the language model": {
+      "better_by": 0.1031,
+      "low": -0.0525,
+      "high": 0.2121,
+      "clear_win": false
+    },
+    "ours against the usual result": {
+      "better_by": 0.1185,
+      "low": 0.0165,
+      "high": 0.1958,
+      "clear_win": true
+    },
+    "language model against the usual result": {
+      "better_by": 0.0154,
+      "low": -0.0697,
+      "high": 0.1132,
+      "clear_win": false
+    }
+  }
+}

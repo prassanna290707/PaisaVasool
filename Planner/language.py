@@ -13,6 +13,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 import numpy as np
 
@@ -69,6 +70,15 @@ class LanguageModel:
         except ValueError:
             found = {}
         return found if isinstance(found, dict) else {}, cost
+
+
+def connect(at=None):
+    """The language model at this address, or at the one the app remembers."""
+    memory = Path(__file__).resolve().parent.parent / "App" / "settings.json"
+    known = json.loads(memory.read_text(encoding="utf-8")) if memory.exists() else {}
+    lm = LanguageModel(at or known.get("model_at", "127.0.0.1"), known.get("model", MODEL))
+    lm.ready()
+    return lm
 
 
 def add(*costs):
