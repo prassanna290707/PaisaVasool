@@ -61,12 +61,23 @@ Dates where the real total fell inside the plan's 80% range: 5 of 5.
 
 | Range | Real total inside | Typical high divided by low |
 | --- | --- | --- |
-| Ours | 20 | 4.4 |
+| Ours | 20 | 4.5 |
 | Ours, width chosen without the tested date | 19 |  |
-| Before the width was corrected | 23 | 6.4 |
+| Before the width was corrected | 23 | 6.5 |
 | Adding up each creator's low and high | 24 | 16.9 |
 
 The width was chosen after seeing these plans, so the second row is the fairer number.
+
+## Safe, Balanced and Bold
+
+Safe is the plan with the best bad case, Bold the one with the best great case. Checked on the same 24 past plans. If no clearly better plan is found, the choice stays the same as Balanced.
+
+| Choice | Different from Balanced | Promised bad case | Promised great case | Different plans that earned more real views |
+| --- | --- | --- | --- | --- |
+| Safe | 2 of 24 | 1.06 times Balanced | 0.91 times Balanced | 1 of 2 |
+| Bold | 7 of 24 | 0.97 times Balanced | 1.02 times Balanced | 4 of 7 |
+
+So few plans differ that this shows how the choice behaves, not that one choice earns more.
 
 ## Labelled ads
 

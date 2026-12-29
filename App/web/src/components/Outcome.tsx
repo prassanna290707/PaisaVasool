@@ -6,7 +6,7 @@ import { Switch } from "@/components/ui/switch"
 import type { AdEffect, Plan } from "@/lib/api"
 import { chance, rupees, views } from "@/lib/format"
 
-/** How often each total came up in the 10,000 simulated runs, rebuilt from their quantiles. */
+/** How often each total came up in the 40,000 simulated runs, rebuilt from their quantiles. */
 function shape(q: number[], top: number) {
   const bins = 72, w = top / bins
   const share = (a: number, b: number) => chance(q, a) - chance(q, b)
@@ -16,9 +16,9 @@ function shape(q: number[], top: number) {
   return [{ x: 0, y: 0 }, ...smooth.map((y, i) => ({ x: (i + 0.5) * w, y })), { x: top, y: smooth[bins - 1] }]
 }
 
-type Props = { plan: Plan; goal: number; onGoal: (n: number) => void; ad: boolean; effect: AdEffect; onAd: (x: boolean) => void }
+type Props = { plan: Plan; goal: number; onGoal: (n: number) => void; ad: boolean; effect: AdEffect; onAd: (x: boolean) => void; children?: React.ReactNode }
 
-export function Outcome({ plan, goal, onGoal, ad, effect, onAd }: Props) {
+export function Outcome({ plan, goal, onGoal, ad, effect, onAd, children }: Props) {
   const fewer = (x: number) => Math.round(100 * (1 - x))
   const top = useMemo(() => Math.max(plan.quantiles[188], goal * 1.02), [plan, goal])
   const data = useMemo(() => shape(plan.quantiles, top), [plan, top])
@@ -42,6 +42,8 @@ export function Outcome({ plan, goal, onGoal, ad, effect, onAd }: Props) {
           {plan.budget - plan.spent > 0 && ` ${rupees(plan.budget - plan.spent)} of the budget is left over.`}
         </p>
       </div>
+
+      {children}
 
       <div className="rounded-xl bg-card px-4 pt-6 pb-7 sm:px-7">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

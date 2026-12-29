@@ -3,12 +3,14 @@
 Run:  python planner.py                                  plan for the gaming headset brief, 10 lakh, 6 March 2026
       python planner.py --budget 600000 --goal 3000000   other budget, and the chance of passing a goal
       python planner.py --brief protein --without-creator @name
+      python planner.py --style safe                     safe: best bad case. bold: best great case
 Briefs: headset, sunscreen, protein
 """
 import argparse
 import json
 import sys
 import time
+import zlib
 import numpy as np
 import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
@@ -19,6 +21,8 @@ from reasons import explain as explain_creators, short
 LIMITS = dict(min_creators=4, max_big=2, max_posts=3, max_share=.35)
 BIG = 1_000_000
 RISK = .10          # how much a wide range counts against a creator
+STYLES = {"safe": .10, "balanced": None, "bold": .90}      # safe makes the bad case (1 in 10) as good as it can, bold the great case
+CASE = {"safe": "bad case", "bold": "great case"}
 TREND = .30         # how much topic growth moves the expected views
 MIN_TRUST = .10     # below this the Auditor blocks the creator
 SAME_CREATOR = .25  # how strongly one creator's posts rise and fall together (0.23 in past data)
@@ -66,6 +70,7 @@ class Planner:
         lift = np.ones(len(r)) if "trend" in without else np.exp(TREND * r.trend.values)
         o = pd.DataFrame(dict(usual=usual, expected=mean * lift * usual, risk=np.sqrt((x * x) @ w - mean ** 2) * usual,
                               low=np.exp(low) * usual, high=np.exp(high) * usual, lift=lift), index=r.index)
+        o["mid"], o["up"], o["down"] = mid, up[:, 0], down[:, 0]
         o["blocked"] = False if "auditor" in without else r.trust < MIN_TRUST
         for j in (1, 2, 3):
             o[f"p{j}"] = self.publish[np.digitize(r.recent_posts, EDGES), j - 1]
@@ -96,51 +101,104 @@ class Planner:
                  bounds=Bounds(0, allowed.astype(float)), options=dict(mip_rel_gap=1e-6, time_limit=20))
         return None if s.x is None else pd.Series((s.x.round().reshape(n, 3) @ [1, 2, 3]).astype(int), r.index)
 
-    def simulate(self, o, posts, runs=10000, seed=2027, width=WIDTH):
-        """Total views of the plan, imagined 10,000 times. width below 1 pulls every total towards the middle one."""
-        rng, total = np.random.default_rng(seed), np.zeros(runs)
+    def luck(self, x, name, runs, seed):
+        """Imagined views of a creator's next three posts. Each creator has the same luck in every plan, so plans compare fairly."""
+        rng = np.random.default_rng([seed, zlib.crc32(str(name).encode())])
+        shared = rng.standard_normal(runs)
+        made = rng.random(runs)[:, None] < [x.p1, x.p2, x.p3]
+        z = np.sqrt(SAME_CREATOR) * shared[:, None] + np.sqrt(1 - SAME_CREATOR) * rng.standard_normal((runs, 3))
+        return np.exp(x["mid"] + np.where(z > 0, z * x.up, z * x.down)) * x.usual * x.lift * made
+
+    def simulate(self, o, posts, runs=40000, seed=2027, width=WIDTH):
+        """Total views of the plan, imagined 40,000 times. width below 1 pulls every total towards the middle one."""
+        total = np.zeros(runs)
         for c, k in posts[posts > 0].items():
-            x = o.loc[c]
-            shared = rng.standard_normal(runs)
-            made = (rng.random(runs)[:, None] < [x.p1, x.p2, x.p3])[:, :k]
-            z = np.sqrt(SAME_CREATOR) * shared[:, None] + np.sqrt(1 - SAME_CREATOR) * rng.standard_normal((runs, k))
-            mid = x["mid"]
-            y = np.exp(mid + np.where(z > 0, z * x.up, z * x.down)) * x.usual * x.lift
-            total += (y * made).sum(1)
+            total += self.luck(o.loc[c], c, runs, seed)[:, :k].sum(1)
         middle = max(np.median(total), 1)
         return middle * (np.maximum(total, 1) / middle) ** width
 
-    def plan(self, r, budget=1_000_000, limits=LIMITS, without=(), banned=(), goal=None, explain=True, width=WIDTH):
+    def improve(self, r, o, posts, end, budget, limits, banned=(), must=None, runs=8000, seed=1):
+        """Change one or two creators at a time while that raises one end of the plan's range (end .10 = bad case, .90 = great case).
+        Steady creators alone do not make a safe plan: a steady small creator can be worse on a bad day than a jumpy big one."""
+        price, big = r.price.to_numpy(), (r.subscribers >= BIG).to_numpy()
+        most = np.where(o.blocked | r.index.isin(banned), 0, np.minimum(limits["max_posts"], limits["max_share"] * budget // price)).astype(int)
+        S = np.zeros((len(r), 4, runs), np.float32)
+        for i in np.flatnonzero(most):
+            S[i, 1:] = self.luck(o.iloc[i], r.index[i], runs, seed).cumsum(1).T
+        keep = -1 if must is None else r.index.get_loc(must)
+        x = posts.to_numpy().astype(int).copy()
+
+        def case(t):
+            mid, tail = np.quantile(t, [.5, end])
+            return max(mid, 1) * (max(tail, 1) / max(mid, 1)) ** WIDTH
+        total = sum(S[i, k] for i, k in enumerate(x))
+        best = case(total)
+        for _ in range(12):
+            used, bought = np.flatnonzero(x), np.arange(len(r))
+            low = lambda i: 1 if i == keep else 0
+            moves = [((i, a),) for i in bought for a in range(low(i), most[i] + 1) if a != x[i]]
+            if len(used) <= 15:
+                moves += [((i, a), (j, b)) for i in used for a in range(low(i), x[i]) for j in bought if j != i for b in range(x[j] + 1, most[j] + 1)]
+            spent, count, giants, top = (x * price).sum(), len(used), big[used].sum(), None
+            for m in moves:
+                if spent + sum((n - x[i]) * price[i] for i, n in m) > budget:
+                    continue
+                if count + sum(int(n > 0) - int(x[i] > 0) for i, n in m) < limits["min_creators"]:
+                    continue
+                if giants + sum(big[i] * (int(n > 0) - int(x[i] > 0)) for i, n in m) > limits["max_big"]:
+                    continue
+                value = case(total + sum(S[i, n] - S[i, x[i]] for i, n in m))
+                if top is None or value > top[0]:
+                    top = value, m
+            if top is None or top[0] <= best * 1.001:
+                break
+            for i, n in top[1]:
+                total = total + S[i, n] - S[i, x[i]]
+                x[i] = n
+            best = top[0]
+        return pd.Series(x, r.index)
+
+    def plan(self, r, budget=1_000_000, limits=LIMITS, without=(), banned=(), goal=None, explain=True, width=WIDTH, style="balanced"):
+        end = STYLES[style]
         o = self.outlook(r, without)
-        lo, hi = self.agents.simple_range
-        base = "intel" in without
-        o["mid"] = 0.0 if base else r.mid
-        o["up"], o["down"] = ((hi if base else r.high) - o.mid) / Z80, (o.mid - (lo if base else r.low)) / Z80
         v = self.values(o)
         posts = self.choose(r, v, budget, limits, banned=banned)
         if posts is None:
             return None
         total = self.simulate(o, posts, width=width)
+        if end is not None:
+            other = self.improve(r, o, posts, end, budget, limits, banned)
+            new = self.simulate(o, other, width=width)          # checked again with different luck
+            if np.quantile(new, end) > 1.005 * np.quantile(total, end):
+                posts, total = other, new
+            else:
+                style, end = "balanced", None                   # not clearly better, so it is the balanced plan
         p = r.join(o[["expected", "low", "high", "risk", "blocked", "lift"]].rename(columns={"low": "low_views", "high": "high_views"}))
         p["usual_views"], p["posts"] = o.usual, posts
         p["spend"] = p.posts * p.price
-        res = dict(state=(r, o, v, posts, budget, limits, banned), total=total, table=p, picks=p[p.posts > 0].sort_values("spend", ascending=False), spent=int(p.spend.sum()), budget=budget,
+        res = dict(state=(r, o, v, posts, budget, limits, banned, style), style=style, total=total, table=p, picks=p[p.posts > 0].sort_values("spend", ascending=False), spent=int(p.spend.sum()), budget=budget,
                    expected=total.mean(), low=np.quantile(total, .1), high=np.quantile(total, .9),
                    goal=goal, goal_chance=None if goal is None else float((total >= goal).mean()))
         if explain:
             res["reasons"] = explain_creators(p, self.agents.intel)
-            res["rejected"] = self.rejected(r, o, v, posts, budget, limits, banned)
+            res["rejected"] = self.rejected(r, o, v, posts, budget, limits, banned, style)
             others = {}
             for name, off in (("Influencer Intel", "intel"), ("Trend Scout", "trend"), ("Campaign Auditor", "auditor")):
                 if off not in without:
                     o2 = self.outlook(r, (*without, off))
-                    others[name] = self.choose(r, self.values(o2), budget, limits, banned=banned)
+                    q = self.choose(r, self.values(o2), budget, limits, banned=banned)
+                    others[name] = q if q is None or end is None else self.improve(r, o2, q, end, budget, limits, banned)
             why = dict(zip(res["rejected"].channel_id, res["rejected"].why))
             res["disagreements"] = disagreements.find(p.drop(index=list(banned)), others, why)
         return res
 
+    def styles(self, r, budget=1_000_000, limits=LIMITS, banned=()):
+        """The safe, balanced and bold plans, without their explanations."""
+        out = {k: self.plan(r, budget, limits, banned=banned, explain=False, style=k) for k in STYLES}
+        return None if out["balanced"] is None else out
+
     # ---- explaining it -----------------------------------------------------------------------------------------
-    def why_not(self, c, r, o, v, posts, budget, limits, banned):
+    def why_not(self, c, r, o, v, posts, budget, limits, banned, style="balanced"):
         """Why one creator was left out, and what would bring them in."""
         worth = lambda q: sum(v[i, k - 1] for i, k in enumerate(q.values) if k)
         best, i = worth(posts), r.index.get_loc(c)
@@ -154,18 +212,26 @@ class Planner:
                 one = r.price[c] > limits["max_share"] * budget
                 why = "one post costs more than the share of the budget allowed for one creator" if one else "no legal plan includes them"
                 change = "the budget or the share limit goes up" if one else "the limits or the budget change"
+            elif style != "balanced":
+                end = STYLES[style]
+                q = self.improve(r, o, q, end, budget, limits, banned, must=c, runs=2000)
+                now, then = (np.quantile(self.simulate(o, z), end) for z in (posts, q))
+                loss = 100 * (now - then) / now
+                why = f"adding them would lower the plan's {CASE[style]} by about {loss:.1f}%" if loss >= .1 else f"adding them would not improve the plan's {CASE[style]}"
+                change = "their views became higher or steadier" if style == "safe" else "their views became higher, or their big hits bigger"
             else:
                 more = (best - worth(q)) / max(v[i, q[c] - 1], 1)
                 why = f"adding them would cost the plan about {100 * (best - worth(q)) / best:.1f}% of its value"
                 change = f"their expected views were about {100 * more:.0f}% higher"
+            if q is not None:
                 if r.subscribers[c] >= BIG and (r.subscribers[posts > 0] >= BIG).sum() >= limits["max_big"]:
                     why = f"only {limits['max_big']} creators with 10 lakh+ followers are allowed, and stronger ones took those places"
         return dict(channel_id=c, username=r.username[c], expected=o.expected[c], price=int(r.price[c]), why=why, would_change_if=change)
 
-    def rejected(self, r, o, v, posts, budget, limits, banned, top=5):
+    def rejected(self, r, o, v, posts, budget, limits, banned, style="balanced", top=5):
         """The strongest creators left out."""
         order = r.index[np.argsort(-np.where(o.blocked, o.expected, v[:, 0]))]
-        out = [self.why_not(c, r, o, v, posts, budget, limits, banned) for c in [c for c in order if posts[c] == 0][:top]]
+        out = [self.why_not(c, r, o, v, posts, budget, limits, banned, style) for c in [c for c in order if posts[c] == 0][:top]]
         return pd.DataFrame(out, columns=["channel_id", "username", "expected", "price", "why", "would_change_if"])
 
 
@@ -219,6 +285,7 @@ if __name__ == "__main__":
     a.add_argument("--budget", type=int, default=1_000_000)
     a.add_argument("--goal", type=int)
     a.add_argument("--date", default="2026-03-06")
+    a.add_argument("--style", default="balanced", choices=list(STYLES))
     a.add_argument("--without-creator", nargs="*", default=[])
     a = a.parse_args()
     if pd.Timestamp(a.date) > pd.Timestamp("2026-03-06"):
@@ -228,9 +295,9 @@ if __name__ == "__main__":
     t1 = time.time()
     r = pl.agents.report(a.date, pl.agents.who_fits(BRIEFS[a.brief], a.date))
     banned = r.index[r.username.str.lower().isin(["@" + x.lower().lstrip("@") for x in a.without_creator])]
-    result = pl.plan(r, a.budget, goal=a.goal, banned=banned)
+    result = pl.plan(r, a.budget, goal=a.goal, banned=banned, style=a.style)
     t2 = time.time()
-    pl.plan(r, a.budget - 100_000, goal=a.goal, banned=banned)
+    pl.plan(r, a.budget - 100_000, goal=a.goal, banned=banned, style=a.style)
     t3 = time.time()
     show(result, f"{BRIEFS[a.brief]['brand']}, plan date {a.date}, {len(r)} creators considered")
     speed = {"start-up seconds": round(t1 - t0, 1), "first plan seconds": round(t2 - t1, 1),

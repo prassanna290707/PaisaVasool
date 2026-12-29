@@ -1,0 +1,743 @@
+{
+  "plans": 24,
+  "safe": {
+    "different from balanced": 2,
+    "promised bad case against balanced": 1.06,
+    "promised great case against balanced": 0.91,
+    "real views against balanced, total": 1.005,
+    "real views higher than balanced": 1,
+    "real below its own bad case": 3,
+    "real above its own great case": 1
+  },
+  "bold": {
+    "different from balanced": 7,
+    "promised bad case against balanced": 0.97,
+    "promised great case against balanced": 1.02,
+    "real views against balanced, total": 1.153,
+    "real views higher than balanced": 4,
+    "real below its own bad case": 3,
+    "real above its own great case": 2
+  },
+  "by plan": [
+    {
+      "date": "2025-07-18",
+      "brief": "headset",
+      "style": "safe",
+      "real": 60256914,
+      "bad": 21688221,
+      "typical": 43993979,
+      "great": 118046873,
+      "same": true
+    },
+    {
+      "date": "2025-07-18",
+      "brief": "headset",
+      "style": "balanced",
+      "real": 60256914,
+      "bad": 21688221,
+      "typical": 43993979,
+      "great": 118046873,
+      "same": true
+    },
+    {
+      "date": "2025-07-18",
+      "brief": "headset",
+      "style": "bold",
+      "real": 190408691,
+      "bad": 17407300,
+      "typical": 42562981,
+      "great": 125659403,
+      "same": false
+    },
+    {
+      "date": "2025-07-18",
+      "brief": "sunscreen",
+      "style": "safe",
+      "real": 3641426,
+      "bad": 2435391,
+      "typical": 3649267,
+      "great": 5991062,
+      "same": true
+    },
+    {
+      "date": "2025-07-18",
+      "brief": "sunscreen",
+      "style": "balanced",
+      "real": 3641426,
+      "bad": 2435391,
+      "typical": 3649267,
+      "great": 5991062,
+      "same": true
+    },
+    {
+      "date": "2025-07-18",
+      "brief": "sunscreen",
+      "style": "bold",
+      "real": 3641426,
+      "bad": 2435391,
+      "typical": 3649267,
+      "great": 5991062,
+      "same": true
+    },
+    {
+      "date": "2025-07-18",
+      "brief": "protein",
+      "style": "safe",
+      "real": 117439422,
+      "bad": 28910298,
+      "typical": 68196306,
+      "great": 232458273,
+      "same": true
+    },
+    {
+      "date": "2025-07-18",
+      "brief": "protein",
+      "style": "balanced",
+      "real": 117439422,
+      "bad": 28910298,
+      "typical": 68196306,
+      "great": 232458273,
+      "same": true
+    },
+    {
+      "date": "2025-07-18",
+      "brief": "protein",
+      "style": "bold",
+      "real": 117439422,
+      "bad": 28910298,
+      "typical": 68196306,
+      "great": 232458273,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "headset",
+      "style": "safe",
+      "real": 14363474,
+      "bad": 16707269,
+      "typical": 42782482,
+      "great": 146792622,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "headset",
+      "style": "balanced",
+      "real": 14363474,
+      "bad": 16707269,
+      "typical": 42782482,
+      "great": 146792622,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "headset",
+      "style": "bold",
+      "real": 14363474,
+      "bad": 16707269,
+      "typical": 42782482,
+      "great": 146792622,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "sunscreen",
+      "style": "safe",
+      "real": 7672438,
+      "bad": 2315028,
+      "typical": 3713716,
+      "great": 8569574,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "sunscreen",
+      "style": "balanced",
+      "real": 7672438,
+      "bad": 2315028,
+      "typical": 3713716,
+      "great": 8569574,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "sunscreen",
+      "style": "bold",
+      "real": 7672438,
+      "bad": 2315028,
+      "typical": 3713716,
+      "great": 8569574,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "protein",
+      "style": "safe",
+      "real": 98549875,
+      "bad": 26643966,
+      "typical": 65228911,
+      "great": 233021873,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "protein",
+      "style": "balanced",
+      "real": 98549875,
+      "bad": 26643966,
+      "typical": 65228911,
+      "great": 233021873,
+      "same": true
+    },
+    {
+      "date": "2025-08-15",
+      "brief": "protein",
+      "style": "bold",
+      "real": 98549875,
+      "bad": 26643966,
+      "typical": 65228911,
+      "great": 233021873,
+      "same": true
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "headset",
+      "style": "safe",
+      "real": 131901462,
+      "bad": 15864166,
+      "typical": 40008475,
+      "great": 137081769,
+      "same": true
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "headset",
+      "style": "balanced",
+      "real": 131901462,
+      "bad": 15864166,
+      "typical": 40008475,
+      "great": 137081769,
+      "same": true
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "headset",
+      "style": "bold",
+      "real": 131533445,
+      "bad": 15720628,
+      "typical": 40200396,
+      "great": 137776106,
+      "same": false
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "sunscreen",
+      "style": "safe",
+      "real": 17229490,
+      "bad": 17782302,
+      "typical": 37777620,
+      "great": 117850795,
+      "same": true
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "sunscreen",
+      "style": "balanced",
+      "real": 17229490,
+      "bad": 17782302,
+      "typical": 37777620,
+      "great": 117850795,
+      "same": true
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "sunscreen",
+      "style": "bold",
+      "real": 17229490,
+      "bad": 17782302,
+      "typical": 37777620,
+      "great": 117850795,
+      "same": true
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "protein",
+      "style": "safe",
+      "real": 54032687,
+      "bad": 39555730,
+      "typical": 73874428,
+      "great": 156938746,
+      "same": true
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "protein",
+      "style": "balanced",
+      "real": 54032687,
+      "bad": 39555730,
+      "typical": 73874428,
+      "great": 156938746,
+      "same": true
+    },
+    {
+      "date": "2025-09-12",
+      "brief": "protein",
+      "style": "bold",
+      "real": 54032687,
+      "bad": 39555730,
+      "typical": 73874428,
+      "great": 156938746,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "headset",
+      "style": "safe",
+      "real": 9550795,
+      "bad": 18647808,
+      "typical": 42802166,
+      "great": 117284109,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "headset",
+      "style": "balanced",
+      "real": 9550795,
+      "bad": 18647808,
+      "typical": 42802166,
+      "great": 117284109,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "headset",
+      "style": "bold",
+      "real": 9550795,
+      "bad": 18647808,
+      "typical": 42802166,
+      "great": 117284109,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "sunscreen",
+      "style": "safe",
+      "real": 4407734,
+      "bad": 3832395,
+      "typical": 6793522,
+      "great": 14911750,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "sunscreen",
+      "style": "balanced",
+      "real": 4407734,
+      "bad": 3832395,
+      "typical": 6793522,
+      "great": 14911750,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "sunscreen",
+      "style": "bold",
+      "real": 4407734,
+      "bad": 3832395,
+      "typical": 6793522,
+      "great": 14911750,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "protein",
+      "style": "safe",
+      "real": 51105323,
+      "bad": 37969499,
+      "typical": 71875693,
+      "great": 139076446,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "protein",
+      "style": "balanced",
+      "real": 51105323,
+      "bad": 37969499,
+      "typical": 71875693,
+      "great": 139076446,
+      "same": true
+    },
+    {
+      "date": "2025-10-10",
+      "brief": "protein",
+      "style": "bold",
+      "real": 51105323,
+      "bad": 37969499,
+      "typical": 71875693,
+      "great": 139076446,
+      "same": true
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "headset",
+      "style": "safe",
+      "real": 44788737,
+      "bad": 21342074,
+      "typical": 44056631,
+      "great": 122907690,
+      "same": true
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "headset",
+      "style": "balanced",
+      "real": 44788737,
+      "bad": 21342074,
+      "typical": 44056631,
+      "great": 122907690,
+      "same": true
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "headset",
+      "style": "bold",
+      "real": 44788737,
+      "bad": 21342074,
+      "typical": 44056631,
+      "great": 122907690,
+      "same": true
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "sunscreen",
+      "style": "safe",
+      "real": 6606607,
+      "bad": 5699859,
+      "typical": 10874169,
+      "great": 26844993,
+      "same": true
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "sunscreen",
+      "style": "balanced",
+      "real": 6606607,
+      "bad": 5699859,
+      "typical": 10874169,
+      "great": 26844993,
+      "same": true
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "sunscreen",
+      "style": "bold",
+      "real": 6606607,
+      "bad": 5699859,
+      "typical": 10874169,
+      "great": 26844993,
+      "same": true
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "protein",
+      "style": "safe",
+      "real": 35017726,
+      "bad": 14303191,
+      "typical": 27158414,
+      "great": 57344121,
+      "same": false
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "protein",
+      "style": "balanced",
+      "real": 28863820,
+      "bad": 14010208,
+      "typical": 27786708,
+      "great": 59133311,
+      "same": true
+    },
+    {
+      "date": "2025-11-07",
+      "brief": "protein",
+      "style": "bold",
+      "real": 29743767,
+      "bad": 13707742,
+      "typical": 27677584,
+      "great": 60139547,
+      "same": false
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "headset",
+      "style": "safe",
+      "real": 45690992,
+      "bad": 16355745,
+      "typical": 36025611,
+      "great": 97067513,
+      "same": true
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "headset",
+      "style": "balanced",
+      "real": 45690992,
+      "bad": 16355745,
+      "typical": 36025611,
+      "great": 97067513,
+      "same": true
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "headset",
+      "style": "bold",
+      "real": 46238918,
+      "bad": 15046201,
+      "typical": 36180493,
+      "great": 100959884,
+      "same": false
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "sunscreen",
+      "style": "safe",
+      "real": 4802595,
+      "bad": 1932931,
+      "typical": 3100042,
+      "great": 5917294,
+      "same": true
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "sunscreen",
+      "style": "balanced",
+      "real": 4802595,
+      "bad": 1932931,
+      "typical": 3100042,
+      "great": 5917294,
+      "same": true
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "sunscreen",
+      "style": "bold",
+      "real": 4802595,
+      "bad": 1932931,
+      "typical": 3100042,
+      "great": 5917294,
+      "same": true
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "protein",
+      "style": "safe",
+      "real": 47123171,
+      "bad": 33221411,
+      "typical": 59007709,
+      "great": 116380530,
+      "same": true
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "protein",
+      "style": "balanced",
+      "real": 47123171,
+      "bad": 33221411,
+      "typical": 59007709,
+      "great": 116380530,
+      "same": true
+    },
+    {
+      "date": "2025-12-05",
+      "brief": "protein",
+      "style": "bold",
+      "real": 47123171,
+      "bad": 33221411,
+      "typical": 59007709,
+      "great": 116380530,
+      "same": true
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "headset",
+      "style": "safe",
+      "real": 41962505,
+      "bad": 16546403,
+      "typical": 33286333,
+      "great": 83394990,
+      "same": true
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "headset",
+      "style": "balanced",
+      "real": 41962505,
+      "bad": 16546403,
+      "typical": 33286333,
+      "great": 83394990,
+      "same": true
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "headset",
+      "style": "bold",
+      "real": 41496512,
+      "bad": 11938543,
+      "typical": 29469759,
+      "great": 84557836,
+      "same": false
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "sunscreen",
+      "style": "safe",
+      "real": 3876153,
+      "bad": 1630655,
+      "typical": 2302852,
+      "great": 3648637,
+      "same": true
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "sunscreen",
+      "style": "balanced",
+      "real": 3876153,
+      "bad": 1630655,
+      "typical": 2302852,
+      "great": 3648637,
+      "same": true
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "sunscreen",
+      "style": "bold",
+      "real": 3876153,
+      "bad": 1630655,
+      "typical": 2302852,
+      "great": 3648637,
+      "same": true
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "protein",
+      "style": "safe",
+      "real": 42855338,
+      "bad": 36098141,
+      "typical": 62107603,
+      "great": 149301352,
+      "same": true
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "protein",
+      "style": "balanced",
+      "real": 42855338,
+      "bad": 36098141,
+      "typical": 62107603,
+      "great": 149301352,
+      "same": true
+    },
+    {
+      "date": "2026-01-09",
+      "brief": "protein",
+      "style": "bold",
+      "real": 50517747,
+      "bad": 36165859,
+      "typical": 63245348,
+      "great": 154875218,
+      "same": false
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "headset",
+      "style": "safe",
+      "real": 23876189,
+      "bad": 15858878,
+      "typical": 29791758,
+      "great": 67455771,
+      "same": false
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "headset",
+      "style": "balanced",
+      "real": 25521580,
+      "bad": 14357769,
+      "typical": 31205487,
+      "great": 79203344,
+      "same": true
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "headset",
+      "style": "bold",
+      "real": 24927753,
+      "bad": 13996173,
+      "typical": 31407192,
+      "great": 80159607,
+      "same": false
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "sunscreen",
+      "style": "safe",
+      "real": 1922419,
+      "bad": 1133737,
+      "typical": 1880052,
+      "great": 3750473,
+      "same": true
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "sunscreen",
+      "style": "balanced",
+      "real": 1922419,
+      "bad": 1133737,
+      "typical": 1880052,
+      "great": 3750473,
+      "same": true
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "sunscreen",
+      "style": "bold",
+      "real": 1922419,
+      "bad": 1133737,
+      "typical": 1880052,
+      "great": 3750473,
+      "same": true
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "protein",
+      "style": "safe",
+      "real": 38098826,
+      "bad": 18507668,
+      "typical": 32919683,
+      "great": 70441578,
+      "same": true
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "protein",
+      "style": "balanced",
+      "real": 38098826,
+      "bad": 18507668,
+      "typical": 32919683,
+      "great": 70441578,
+      "same": true
+    },
+    {
+      "date": "2026-02-06",
+      "brief": "protein",
+      "style": "bold",
+      "real": 38098826,
+      "bad": 18507668,
+      "typical": 32919683,
+      "great": 70441578,
+      "same": true
+    }
+  ]
+}

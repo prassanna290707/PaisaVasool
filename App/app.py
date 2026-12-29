@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "Planner"))
-from planner import BIG, LIMITS, Planner  # noqa: E402
+from planner import BIG, LIMITS, STYLES, Planner  # noqa: E402
 from agents import BRIEFS  # noqa: E402
 from topics import TOPICS  # noqa: E402
 
@@ -55,6 +55,7 @@ class Ask(BaseModel):
     budget: int = Field(1_000_000, ge=5_000, le=100_000_000)
     limits: Limits = Limits()
     banned: list[str] = []
+    style: Literal["safe", "balanced", "bold"] = "balanced"
     sponsored: bool = False          # the posts will be labelled ads: a warning only, it never changes the picks
 
 
@@ -71,6 +72,7 @@ class Desk:
     """Keeps the planner in memory, and remembers what the agents said about each brief."""
     def __init__(self):
         self.lock, self.planner, self.reports = threading.Lock(), None, {}
+        self.compared = {}
 
     def warm_up(self):
         with self.lock:
@@ -108,10 +110,22 @@ class Desk:
         if left < limits["min_creators"]:
             raise HTTPException(422, f"Only {left} creators fit this brief and posted 3 or more Shorts in the last 28 days, but the plan "
                                      f"needs {limits['min_creators']}. Add topics or lower the minimum.")
-        p = self.planner.plan(r, a.budget, limits=limits, banned=banned)
+        p = self.planner.plan(r, a.budget, limits=limits, banned=banned, style=a.style)
         if p is None:
             raise HTTPException(422, "No plan fits these limits. Raise the budget, lower the minimum number of creators, or allow a bigger share for one creator.")
+        p["styles"] = self.compare(r, a, limits, banned)
         return brief, fits, p
+
+    def compare(self, r, a, limits, banned):
+        """The three risk choices in short, for the cards that sit side by side."""
+        key = json.dumps([a.brief.model_dump(), a.budget, limits, sorted(banned)], sort_keys=True)
+        if key not in self.compared:
+            if len(self.compared) > 200:
+                self.compared.clear()
+            s = self.planner.styles(r, a.budget, limits, banned)
+            self.compared[key] = [dict(id=k, low=num(q["low"]), middle=num(np.median(q["total"])), high=num(q["high"]), spent=q["spent"],
+                                       same=k != "balanced" and q["style"] == "balanced") for k, q in ((k, s[k]) for k in STYLES)]
+        return self.compared[key]
 
 
 desk, app = Desk(), FastAPI(title="PaisaVasool")
@@ -132,7 +146,7 @@ def to_json(brief, fits, p, seconds):
     return dict(
         brand=brief["brand"], date=DATE, budget=p["budget"], spent=p["spent"], expected=num(p["expected"]), low=num(p["low"]),
         high=num(p["high"]), middle=num(np.median(p["total"])), quantiles=[num(x) for x in q],
-        fits=len(fits), considered=len(t), seconds=round(seconds, 1), language_model_cost=0,
+        style=p["style"], styles=p["styles"], fits=len(fits), considered=len(t), seconds=round(seconds, 1), language_model_cost=0,
         picks=[dict(creator(x, rank[c]), reasons=p["reasons"][c]) for c, x in p["picks"].iterrows()],
         left_out=[dict(username=x.username, expected=num(x.expected), price=int(x.price), why=x.why, would_change_if=x.would_change_if)
                   for x in p["rejected"].itertuples()],
@@ -201,7 +215,7 @@ def approve(a: Approval):
     now = dt.datetime.now()
     path = folder / f"plan_{now:%Y%m%d_%H%M%S}.json"
     record = dict(approved_by=a.approved_by, approved_at=now.isoformat(timespec="seconds"), note=a.note, limits=a.limits.model_dump(),
-                  removed_creators=a.banned, posts_are_labelled_ads=a.sponsored,
+                  removed_creators=a.banned, risk_choice=a.style, posts_are_labelled_ads=a.sponsored,
                   labelled_ad_effect=saved("sponsored_effect.json") if a.sponsored else None, plan=to_json(brief, fits, p, 0))
     path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
     return dict(saved=path.name, approved_at=record["approved_at"])

@@ -5,7 +5,9 @@ export type AdEffect = { times_normal: number; low: number; high: number; creato
 export type RangeProof = { plans: number; inside: number; left_out: number } | null
 export type Options = { samples: Sample[]; topics: string[]; categories: string[]; limits: Limits; date: string; track: Track; sponsored: AdEffect; range: RangeProof }
 export type Brief = { sample: string | null; brand: string; goal: string; audience: string; categories: string[]; topics: string[]; avoid: string }
-export type Ask = { brief: Brief; budget: number; limits: Limits; banned: string[]; sponsored: boolean }
+export type Ask = { brief: Brief; budget: number; limits: Limits; banned: string[]; sponsored: boolean; style: Style }
+export type Style = "safe" | "balanced" | "bold"
+export type StyleCard = { id: Style; low: number; middle: number; high: number; spent: number; same: boolean }
 export type Creator = {
   username: string; url: string; category: string; subscribers: number; price: number; posts: number; spend: number
   usual: number; expected: number; typical: number; low: number; high: number; trust: number; problem: string
@@ -15,7 +17,7 @@ export type View = "good" | "careful" | "block" | "no strong view"
 export type Disagreement = { username: string; posts: number; changed_plan: boolean; settled: string; opinions: { agent: string; view: View; evidence: string }[] }
 export type Plan = {
   brand: string; date: string; budget: number; spent: number; expected: number; low: number; high: number; middle: number
-  quantiles: number[]; fits: number; considered: number; seconds: number; language_model_cost: number
+  style: Style; styles: StyleCard[]; quantiles: number[]; fits: number; considered: number; seconds: number; language_model_cost: number
   picks: Creator[]; left_out: { username: string; expected: number; price: number; why: string; would_change_if: string }[]
   disagreements: Disagreement[]; creators: string[]
 }

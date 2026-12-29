@@ -94,6 +94,7 @@ python brand_fit.py headset
 ```
 cd Planner
 python planner.py --budget 1000000 --goal 20000000
+python planner.py --budget 400000 --style safe
 python backtest.py headset
 ```
 

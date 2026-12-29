@@ -23,6 +23,7 @@ STEPS = [("Make the clues", "Influencer_Intel", ["features.py"]),
          ("Train and test Campaign Auditor", "Campaign_Auditor", ["campaign_auditor.py", "test"]),
          ("Test the spending plans", "Planner", ["backtest.py", "headset"]),
          ("Test the range of the whole plan", "Planner", ["range_test.py"]),
+         ("Test the safe and bold plans", "Planner", ["style_test.py"]),
          ("Measure the drop for labelled ads", "Planner", ["sponsored.py"]),
          ("Make one plan and time it", "Planner", ["planner.py"])]
 
@@ -37,8 +38,9 @@ def summary():
     t, a = read("Trend_Scout", "trend_results.json"), read("Campaign_Auditor", "audit_results.json")
     p, s = read("Planner", "plan_results_headset.json"), read("Planner", "speed.json")
     w, ad = read("Planner", "range_results.json"), read("Planner", "sponsored_effect.json")
-    missing = [n for n, x in zip(("Influencer Intel", "three posts", "Trend Scout", "Campaign Auditor", "plans", "speed", "plan range", "labelled ads"),
-                                 (i, t3, t, a, p, s, w, ad)) if x is None]
+    y = read("Planner", "style_results.json")
+    missing = [n for n, x in zip(("Influencer Intel", "three posts", "Trend Scout", "Campaign Auditor", "plans", "speed", "plan range", "labelled ads", "safe and bold plans"),
+                                 (i, t3, t, a, p, s, w, ad, y)) if x is None]
     if missing:
         sys.exit("Scores missing for: " + ", ".join(missing) + ". Run python run_all.py first.")
     row = lambda *c: "| " + " | ".join(str(x) for x in c) + " |"
@@ -82,6 +84,15 @@ def summary():
             row("Before the width was corrected", w["raw simulation, inside"], w["typical high divided by low"]["raw simulation"]),
             row("Adding up each creator's low and high", w["adding up creator ranges, inside"], w["typical high divided by low"]["added up"]), "",
             "The width was chosen after seeing these plans, so the second row is the fairer number.", "",
+            "## Safe, Balanced and Bold", "",
+            f"Safe is the plan with the best bad case, Bold the one with the best great case. Checked on the same {y['plans']} past plans. "
+            "If no clearly better plan is found, the choice stays the same as Balanced.", "",
+            row("Choice", "Different from Balanced", "Promised bad case", "Promised great case", "Different plans that earned more real views"), row(*["---"] * 5)]
+    for k in ("safe", "bold"):
+        v = y[k]
+        out.append(row(k.capitalize(), f"{v['different from balanced']} of {y['plans']}", f"{v['promised bad case against balanced']} times Balanced",
+                       f"{v['promised great case against balanced']} times Balanced", f"{v['real views higher than balanced']} of {v['different from balanced']}"))
+    out += ["", "So few plans differ that this shows how the choice behaves, not that one choice earns more.", "",
             "## Labelled ads", "",
             f"Labelled ads got {ad['times_normal']} times the views the planner expects for a normal Short (95% interval {ad['low']} to {ad['high']}; "
             f"{ad['ads']} ads, {ad['creators']} creators). On {c['ads']} later ads, using a drop learned earlier cut the error from "

@@ -6,6 +6,7 @@ import { Creators } from "@/components/Creators"
 import { Debate } from "@/components/Debate"
 import { LeftOut } from "@/components/LeftOut"
 import { Outcome } from "@/components/Outcome"
+import { RiskChoice } from "@/components/RiskChoice"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -32,7 +33,7 @@ export default function App() {
   useEffect(() => {
     getOptions().then((o) => {
       setOptions(o)
-      setAsk((a) => a ?? { brief: { ...blank, sample: "headset" }, budget: 1_000_000, limits: o.limits, banned: [], sponsored: false })
+      setAsk((a) => a ?? { brief: { ...blank, sample: "headset" }, budget: 1_000_000, limits: o.limits, banned: [], sponsored: false, style: "balanced" })
       setError("")
     }).catch((e) => { setError(e.message); setBusy(false) })
   }, [round])
@@ -78,7 +79,9 @@ export default function App() {
           )}
           {!plan || !view || (busy && newBrief) ? busy && <Waiting /> : ask && goal !== null && (
             <div className={cn("flex flex-col gap-16 transition-opacity", busy && "opacity-55")}>
-              <Outcome plan={view} goal={goal} onGoal={setGoal} ad={ad} effect={options!.sponsored} onAd={(x) => { setAd(x); setApproved(null) }} />
+              <Outcome plan={view} goal={goal} onGoal={setGoal} ad={ad} effect={options!.sponsored} onAd={(x) => { setAd(x); setApproved(null) }}>
+                <RiskChoice items={view.styles} value={ask.style} onChange={(style) => change({ style })} />
+              </Outcome>
               <Creators key={plan.brand} plan={plan} onRemove={(u) => change({ banned: [...ask.banned, u] })} />
               <Debate items={plan.disagreements} />
               <LeftOut plan={plan} ask={ask} onAllow={(u) => change({ banned: ask.banned.filter((x) => x !== u) })} />
@@ -98,7 +101,8 @@ export default function App() {
 /** The same plan if every post is a labelled ad. The creators stay the same, because one average applies to all. */
 function asAd(p: Plan, times: number): Plan {
   const x = (n: number) => Math.round(n * times)
-  return { ...p, expected: x(p.expected), low: x(p.low), high: x(p.high), middle: x(p.middle), quantiles: p.quantiles.map(x) }
+  return { ...p, expected: x(p.expected), low: x(p.low), high: x(p.high), middle: x(p.middle), quantiles: p.quantiles.map(x),
+    styles: p.styles.map((s) => ({ ...s, low: x(s.low), middle: x(s.middle), high: x(s.high) })) }
 }
 
 function Waiting() {
