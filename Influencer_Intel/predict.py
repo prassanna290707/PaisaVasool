@@ -59,13 +59,16 @@ def new_short(model, handle, title, seconds):
     if q.unseen_creator.iloc[0]:
         sys.exit(f"{handle} is one of the 40 unseen creators. Keep it for the final test.")
     q = q.sort_values(["publishedAt", "video_id"])
-    new = q.iloc[[-1]].assign(title=title, duration=seconds, publishedAt=TODAY, views=0, likes=np.nan, comments=np.nan)
+    new = q.iloc[[-1]].assign(title=title, tags="", description="", duration=seconds, publishedAt=TODAY, views=0, likes=np.nan, comments=np.nan)
     q = pd.concat([q, new], ignore_index=True)
     q["title"] = q.title.fillna("")
-    rows = [r for r in creator_clues(q) if r["row"] == len(q) - 1]
-    if not rows:
+    old = pd.DataFrame(creator_clues(q)).set_index("row") if len(q) > 10 else pd.DataFrame()
+    if len(q) - 1 not in old.index:
         sys.exit(f"{handle} has fewer than 10 earlier Shorts to learn from.")
-    r = pd.DataFrame([{**rows[0], **title_clues(title), "hour": TODAY.hour, "weekday": TODAY.dayofweek,
+    q["usual"], q["target"] = old.usual, old.target
+    q.loc[len(q) - 1, "target"] = np.nan                       # not known yet
+    like = pickle.loads((HERE / "similar.pkl").read_bytes()).clues(q).iloc[-1]
+    r = pd.DataFrame([{**old.iloc[-1], **like, **title_clues(title), "hour": TODAY.hour, "weekday": TODAY.dayofweek,
                        "month_day": TODAY.day, "topics": q.topics.iloc[0]}])
     p = predict(r, model).iloc[0]
     print(f"\n{q.username.iloc[0]}: {title} ({seconds} seconds)")

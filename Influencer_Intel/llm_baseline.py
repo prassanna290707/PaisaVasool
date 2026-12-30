@@ -2,15 +2,20 @@
 
 Run:  python llm_baseline.py                          uses the address the app remembers
       python llm_baseline.py --model-at 192.168.1.25
-Makes: llm_practice_answers.json (model name, prompt, every answer) and llm_practice_results.json
-If it stops, run it again: it carries on where it was. It asks about 200 posts, so expect 5 to 15 minutes.
+Makes: llm_practice_answers_(prompt).json (model name, prompt, every answer) and llm_practice_results.json
+If it stops, run it again: it carries on where it was. Three prompts of 200 posts each, so expect 10 to 25 minutes.
+
+Three prompts are tried here, and the one that does best for the language model is the one it gets in the final test:
+  start    says that the middle value is a reasonable start
+  plain    gives no hint and no middle value
+  reason   asks it to write down its reason before the number
 
 The set-up copies the final test: 100 later posts from creators used in training, and 100 posts from creators left out of
 training. Here the left-out creators are 40 picked from the training creators. The final test weeks and the real 40
 unseen creators are not touched.
 
 The language model gets what the rules say: the caption, the date and the same 10 earlier results used for the usual result,
-but not the creator's name. It is also told their middle value and how it is scored, so that the comparison is fair.
+but not the creator's name.
 """
 import argparse
 import json
@@ -32,13 +37,21 @@ SYSTEM = """You predict how many views a new YouTube Short will get in the end.
 You see its caption, its publishing date and the final views of 10 earlier Shorts by the same creator, oldest first.
 Your score is the average distance between the logarithm of your number and the logarithm of the real views, so being 2 times too high is as bad as being 2 times too low. Always answering the middle value of the 10 is a reasonable start. Move away from it only if the caption, the date or the pattern of the 10 gives a reason.
 Reply only as JSON with one key, views: a whole number."""
-SHAPE = {"type": "object", "properties": {"views": {"type": "integer", "minimum": 0}}, "required": ["views"]}
+PLAIN = """You predict how many views a new YouTube Short will get in the end.
+You see its caption, its publishing date and the final views of 10 earlier Shorts by the same creator, oldest first.
+Your score is the average distance between the logarithm of your number and the logarithm of the real views, so being 2 times too high is as bad as being 2 times too low.
+Reply only as JSON with one key, views: a whole number."""
+REASON = PLAIN.replace("Reply only as JSON with one key, views: a whole number.", """Think about what this creator normally gets, whether the 10 results are rising or falling, whether one of them was a rare hit, and whether this caption should do better or worse than the others.
+Reply only as JSON with two keys: reason, one short sentence, and then views, a whole number.""")
+VIEWS = {"type": "integer", "minimum": 0}
+SHAPE = {"type": "object", "properties": {"views": VIEWS}, "required": ["views"]}
+WHY = {"type": "object", "properties": {"reason": {"type": "string"}, "views": VIEWS}, "required": ["reason", "views"]}
+PROMPTS = {"start": (SYSTEM, SHAPE, 40, True), "plain": (PLAIN, SHAPE, 40, False), "reason": (REASON, WHY, 160, False)}      # last: show the middle value
 
 
-def question(caption, date, earlier):
-    middle = int(np.median(earlier))
-    return (f"Caption: {caption}\nPublished: {pd.Timestamp(date):%A %d %B %Y}\n10 earlier results, oldest first: {', '.join(f'{int(v)}' for v in earlier)}\n"
-            f"Middle value: {middle}")
+def question(caption, date, earlier, middle=True):
+    return (f"Caption: {caption}\nPublished: {pd.Timestamp(date):%A %d %B %Y}\n10 earlier results, oldest first: {', '.join(f'{int(v)}' for v in earlier)}"
+            + (f"\nMiddle value: {int(np.median(earlier))}" if middle else ""))
 
 
 def without_name(title, username):
@@ -75,24 +88,37 @@ def gain(d, worse, better):
     return dict(better_by=round(float((d[worse] - d[better]).mean()), 4), low=round(float(lo), 4), high=round(float(hi), 4), clear_win=bool(lo > 0))
 
 
-def ask_all(lm, pick, posts, path):
+def patient(lm, *what, tries=12):
+    """Ask, and if the connection drops wait 10 seconds and ask again, for about two minutes."""
+    for n in range(tries):
+        try:
+            return lm.ask(*what)
+        except lang.ModelAway:
+            if n == tries - 1:
+                raise
+            print("  no answer, trying again in 10 seconds", flush=True)
+            time.sleep(10)
+
+
+def ask_all(lm, pick, posts, path, name="start"):
     """Ask about every post, saving as it goes."""
+    system, form, longest, middle = PROMPTS[name]
     done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if done.get("model") != lm.name or done.get("prompt") != SYSTEM:
-        done = {"model": lm.name, "settings": "Ollama, thinking off, temperature 0", "prompt": SYSTEM, "answers": {}}
+    if done.get("model") != lm.name or done.get("prompt") != system:
+        done = {"model": lm.name, "settings": "Ollama, thinking off, temperature 0", "prompt": system, "answers": {}}
     facts, ans, t = earlier_results(posts, set(pick.video_id)), done["answers"], time.time()
-    done["example of a question"] = question("(caption)", "2026-01-09", [1000, 1200, 900, 1500, 800, 1100, 2000, 950, 1300, 1050])
+    done["example of a question"] = question("(caption)", "2026-01-09", [1000, 1200, 900, 1500, 800, 1100, 2000, 950, 1300, 1050], middle)
     todo = [v for v in pick.video_id if v not in ans]
-    print(f"{lm.name} at {lm.at}: {len(todo)} posts to ask about, {len(pick) - len(todo)} already answered", flush=True)
+    print(f"\nPrompt '{name}', {lm.name} at {lm.at}: {len(todo)} posts to ask about, {len(pick) - len(todo)} already answered", flush=True)
     for n, v in enumerate(todo, 1):
         caption, date, earlier = facts[v]
         for _ in range(2):
-            r, cost = lm.ask(SYSTEM, question(caption, date, earlier), SHAPE, 40)
+            r, cost = patient(lm, system, question(caption, date, earlier, middle), form, longest)
             views = r.get("views")
             if isinstance(views, (int, float)) and not isinstance(views, bool) and 0 <= views < 1e11:
                 break
             views = None
-        ans[v] = {"views": views, "seconds": cost["seconds"], "tokens": cost["tokens"]}
+        ans[v] = {"views": views, "seconds": cost["seconds"], "tokens": cost["tokens"], **({"reason": r["reason"][:300]} if isinstance(r.get("reason"), str) else {})}
         if n % 10 == 0 or n == len(todo):
             path.write_text(json.dumps(done, indent=1, ensure_ascii=False), encoding="utf-8")
             left = (time.time() - t) / n * (len(todo) - n)
@@ -133,13 +159,19 @@ def main():
     pick = choose(f[f.split == "tune"], left_out)
     clues = [x for x in f.columns if x not in INFO]
     print("Training Influencer Intel without the 40 left-out creators", flush=True)
-    pick["ours_says"] = fit(train, clues).predict(pick[clues])
+    pick["ours_says"] = fit(train, clues, copies=3).predict(pick[clues])
     posts = pd.read_csv(DATA / "shorts_combined.csv", encoding="utf-8-sig", low_memory=False, usecols=["video_id", "channel_id", "username", "title", "publishedAt", "views", "split", "unseen_creator"])
     posts = posts[(posts.split != "final_test") & ~posts.unseen_creator]
     posts["publishedAt"], posts["title"] = pd.to_datetime(posts.publishedAt, format="ISO8601"), posts.title.fillna("")
     posts = posts.sort_values(["channel_id", "publishedAt", "video_id"])
-    done = ask_all(lm, pick, posts, HERE / "llm_practice_answers.json")
-    res = report(pick, done, "Practice on the tuning weeks")
+    every = {}
+    for name in PROMPTS:
+        done = ask_all(lm, pick, posts, HERE / f"llm_practice_answers_{name}.json", name)
+        every[name] = report(pick, done, f"Practice on the tuning weeks, prompt '{name}'")
+    best = min(every, key=lambda n: every[n]["all 200"]["language model"])
+    print("\nThe language model's average error with each prompt: " + ", ".join(f"{n} {x['all 200']['language model']:.3f}" for n, x in every.items())
+          + f"\nIt gets its best prompt, '{best}', in the final test.")
+    res = {"best prompt for the language model": best, **every}
     (HERE / "llm_practice_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
 
 

@@ -1,0 +1,1208 @@
+{
+ "model": "qwen3.5:4b",
+ "settings": "Ollama, thinking off, temperature 0",
+ "prompt": "You predict how many views a new YouTube Short will get in the end.\nYou see its caption, its publishing date and the final views of 10 earlier Shorts by the same creator, oldest first.\nYour score is the average distance between the logarithm of your number and the logarithm of the real views, so being 2 times too high is as bad as being 2 times too low.\nThink about what this creator normally gets, whether the 10 results are rising or falling, whether one of them was a rare hit, and whether this caption should do better or worse than the others.\nReply only as JSON with two keys: reason, one short sentence, and then views, a whole number.",
+ "answers": {
+  "VsrY8QwWQuI": {
+   "views": 285000,
+   "seconds": 2.3,
+   "tokens": 328,
+   "reason": "The creator's views are generally rising with a recent spike to over 200k, and this sports highlight caption fits that high-engagement pattern."
+  },
+  "jYTl7s4tqyw": {
+   "views": 65000,
+   "seconds": 2.3,
+   "tokens": 323,
+   "reason": "The creator's views are consistently high (27k-86k) with no recent decline, and the catchy caption suggests strong performance."
+  },
+  "oSeThF9fe7c": {
+   "views": 350000,
+   "seconds": 2.5,
+   "tokens": 328,
+   "reason": "The creator has a strong history of high-performing Shorts (hundreds of thousands of views), and this caption uses popular meme names which typically drives engagement."
+  },
+  "lqg_fzzeh_k": {
+   "views": 250000,
+   "seconds": 1.6,
+   "tokens": 336,
+   "reason": "The creator has a massive outlier hit (3.6M views) but otherwise averages around 200k, and this caption suggests a follow-up to that viral topic."
+  },
+  "u3_RVGO4JIo": {
+   "views": 38000,
+   "seconds": 1.8,
+   "tokens": 309,
+   "reason": "The creator's views are generally high with a few outliers, and this caption uses popular 'VS' formatting which likely performs well."
+  },
+  "nhAaO6gpsP0": {
+   "views": 150000,
+   "seconds": 1.7,
+   "tokens": 356,
+   "reason": "The creator's views are highly volatile with a rare outlier of ~2M views, and this new caption lacks the viral potential of that previous hit."
+  },
+  "S0ME-0CuoS8": {
+   "views": 42000,
+   "seconds": 1.7,
+   "tokens": 311,
+   "reason": "The creator's views are generally rising with occasional spikes, and this caption targets a common relatable frustration likely to perform well."
+  },
+  "fEDOx4Oj2uk": {
+   "views": 450000,
+   "seconds": 1.7,
+   "tokens": 313,
+   "reason": "The creator's views are generally high with a few massive outliers, and this topic likely appeals to their existing audience."
+  },
+  "nweFzKsC9ik": {
+   "views": 45000,
+   "seconds": 2.1,
+   "tokens": 312,
+   "reason": "The creator's views are generally high with a few outliers, and this new caption uses popular emojis suggesting a similar viral potential."
+  },
+  "thL4jxNFwRg": {
+   "views": 150000,
+   "seconds": 2.3,
+   "tokens": 322,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of over 4 million views, while most other videos range from tens of thousands to low hundreds of thousands."
+  },
+  "9yF7Gr0_4_Y": {
+   "views": 150000,
+   "seconds": 2.1,
+   "tokens": 325,
+   "reason": "The creator's recent performance is highly volatile with a rare massive hit of nearly 700k views, suggesting this new video could be an outlier."
+  },
+  "R01bHTfqOzU": {
+   "views": 4500000,
+   "seconds": 2.1,
+   "tokens": 338,
+   "reason": "The creator's views are highly volatile with occasional massive spikes (up to ~60M), and this caption is a common clickbait trope that rarely drives new viral hits."
+  },
+  "Jz588chqdh8": {
+   "views": 145000,
+   "seconds": 2.9,
+   "tokens": 329,
+   "reason": "The creator has a massive outlier hit (6.8M views) but otherwise performs poorly with averages around 100k, and this caption targets a high-engagement niche."
+  },
+  "UQRgjsBO6I4": {
+   "views": 15000,
+   "seconds": 1.6,
+   "tokens": 323,
+   "reason": "The creator has a massive outlier hit (8.5M views) but otherwise performs poorly on Shorts, so this new video is likely to underperform relative to that peak."
+  },
+  "PaOl_u5lI78": {
+   "views": 420000,
+   "seconds": 1.9,
+   "tokens": 347,
+   "reason": "The creator has a highly volatile history with one massive outlier (5.5M views), and this new caption uses high-urgency keywords typical of viral tech shorts."
+  },
+  "6sH3oGEczYI": {
+   "views": 480000,
+   "seconds": 2.0,
+   "tokens": 337,
+   "reason": "The creator's views are generally high and trending upward, but this specific caption about a large expense typically performs poorly compared to their usual viral content."
+  },
+  "cvFp2nosJ94": {
+   "views": 8500000,
+   "seconds": 2.5,
+   "tokens": 350,
+   "reason": "The creator has a highly volatile history with one massive outlier (11M), but recent performance suggests a strong upward trend from the low of 500k to over 6M."
+  },
+  "eKUGTpXLi5M": {
+   "views": 400000,
+   "seconds": 2.2,
+   "tokens": 359,
+   "reason": "The creator's recent performance is highly volatile with a rare hit of over 1 million views, suggesting this new video will likely fall within their typical mid-range range."
+  },
+  "RNYkGkeuIbo": {
+   "views": 42000000,
+   "seconds": 2.0,
+   "tokens": 347,
+   "reason": "The creator has a highly volatile history with one massive outlier (197M), but recent performance suggests a strong upward trend from the low end to the high end."
+  },
+  "S4ENYZQBOLM": {
+   "views": 350000,
+   "seconds": 2.3,
+   "tokens": 346,
+   "reason": "The creator has a highly volatile history with one massive hit (7.5M) and several low performers, so this new video is likely to be an average performer around 100k-500k views."
+  },
+  "1NUi6MwtmAA": {
+   "views": 4500000,
+   "seconds": 2.1,
+   "tokens": 329,
+   "reason": "The creator's views are generally high with one massive outlier, and this tech-related caption likely performs similarly."
+  },
+  "FKlEA70Zqtw": {
+   "views": 400000,
+   "seconds": 2.1,
+   "tokens": 326,
+   "reason": "The creator's views are generally high and stable with occasional spikes, so this moderate caption likely yields an average result around 400k."
+  },
+  "_yRr5BCGVmA": {
+   "views": 35000000,
+   "seconds": 2.0,
+   "tokens": 345,
+   "reason": "The creator's recent Shorts show a strong upward trend with views reaching over 32 million, suggesting this new video will likely perform similarly."
+  },
+  "ItUchs8d2n8": {
+   "views": 30000,
+   "seconds": 2.4,
+   "tokens": 326,
+   "reason": "The creator has a very consistent performance with views hovering around 30k, so I predict this new Short will also get approximately 30,000 views."
+  },
+  "ak1K7ADYwBw": {
+   "views": 28000,
+   "seconds": 1.8,
+   "tokens": 323,
+   "reason": "The creator has a massive outlier hit (38M views) but otherwise performs poorly on Shorts, and this caption is generic."
+  },
+  "N-TTcfRI9ms": {
+   "views": 28500000,
+   "seconds": 1.6,
+   "tokens": 344,
+   "reason": "The creator's views are highly volatile with occasional massive spikes (over 40M), and this record-breaking caption suggests a similar viral event."
+  },
+  "tLzbgAyhBRc": {
+   "views": 75000,
+   "seconds": 2.2,
+   "tokens": 338,
+   "reason": "The creator's views are volatile with no clear trend, and this caption uses a popular 'versus' format which typically performs well."
+  },
+  "N9hw6szVcMo": {
+   "views": 125000,
+   "seconds": 2.3,
+   "tokens": 329,
+   "reason": "The creator has a highly volatile history with one massive hit (880k) and several low performers, so this mid-range prediction accounts for the likely return to average."
+  },
+  "RKda_uQC3Ho": {
+   "views": 6800000,
+   "seconds": 2.3,
+   "tokens": 336,
+   "reason": "The creator has a massive and consistent view count in the millions, and this new Short's title suggests a high-engagement event."
+  },
+  "zzDSIAzNlAA": {
+   "views": 2000000,
+   "seconds": 2.3,
+   "tokens": 336,
+   "reason": "The creator's recent Shorts have been consistently performing at 1.5 to 3 million views, suggesting a stable high-performing channel."
+  },
+  "4gOLTwMLSqc": {
+   "views": 105000,
+   "seconds": 2.0,
+   "tokens": 334,
+   "reason": "The creator's views are generally stable around 100k with no recent trend, and this tutorial caption fits their usual content style."
+  },
+  "5laoYVYVw4k": {
+   "views": 28000,
+   "seconds": 2.7,
+   "tokens": 343,
+   "reason": "The creator has a history of mostly low views with one massive outlier (375k), and this caption uses popular but generic FIFA tags."
+  },
+  "6J-k5sWuFvY": {
+   "views": 1800000,
+   "seconds": 2.3,
+   "tokens": 329,
+   "reason": "The creator's views are highly volatile with no clear trend, and this specific question-based caption likely performs similarly to their average."
+  },
+  "-1O8gbak83E": {
+   "views": 3800000,
+   "seconds": 2.4,
+   "tokens": 324,
+   "reason": "The creator's views are generally high and trending upward, so this new video is likely to perform similarly."
+  },
+  "_0T61XgFUY4": {
+   "views": 9000,
+   "seconds": 1.6,
+   "tokens": 331,
+   "reason": "The creator's views are generally stable around 8k-16k with no recent trend, and this caption is a standard engagement question likely to perform similarly."
+  },
+  "fMTk3gAf_Sg": {
+   "views": 185000,
+   "seconds": 3.0,
+   "tokens": 333,
+   "reason": "The creator's views are generally trending upward with a recent massive hit of 249k, suggesting this new listicle will perform similarly."
+  },
+  "ofsu9JkmXNY": {
+   "views": 145000,
+   "seconds": 2.6,
+   "tokens": 334,
+   "reason": "The creator's views are highly volatile with one massive outlier (5.8M), suggesting this new Short will likely perform modestly compared to their peak."
+  },
+  "7c-h8igTp48": {
+   "views": 450000,
+   "seconds": 2.7,
+   "tokens": 343,
+   "reason": "The creator has a strong recent history of high-performing Shorts (hundreds of thousands to nearly a million views), and this caption features trending beauty products which typically boosts engagement."
+  },
+  "r9ytYy8Tuho": {
+   "views": 950000,
+   "seconds": 2.1,
+   "tokens": 335,
+   "reason": "The creator's views are generally stable around 200k-300k with occasional spikes up to nearly 1M, and this caption about a major news event likely triggers another spike."
+  },
+  "Yu04cmc-xvo": {
+   "views": 643890,
+   "seconds": 1.8,
+   "tokens": 334,
+   "reason": "The creator's views are highly volatile with no clear trend, and the caption suggests a controversial or niche topic that likely won't outperform their recent average."
+  },
+  "Q_sw5Knvi_Q": {
+   "views": 150000,
+   "seconds": 1.8,
+   "tokens": 338,
+   "reason": "The creator's views are highly volatile with occasional massive spikes (over 2.6M), and this caption lacks viral keywords compared to typical high-performing Shorts."
+  },
+  "EnrHJ6x16tU": {
+   "views": 185000,
+   "seconds": 1.8,
+   "tokens": 321,
+   "reason": "The creator's views are highly volatile with no clear trend, and the caption is vague which typically performs poorly compared to specific hooks."
+  },
+  "PaiwVEa61J4": {
+   "views": 185000,
+   "seconds": 1.6,
+   "tokens": 317,
+   "reason": "The creator's views are generally trending upward with a recent peak of 140k, and this AI-related caption likely performs well."
+  },
+  "2bmBWTfCRaY": {
+   "views": 350000,
+   "seconds": 2.1,
+   "tokens": 356,
+   "reason": "The creator's recent Shorts have been trending upward with a final average of roughly 350k views, and this affectionate birthday caption fits that positive momentum."
+  },
+  "iEDq6PBnrwA": {
+   "views": 1500000,
+   "seconds": 2.0,
+   "tokens": 331,
+   "reason": "The creator's view count has been generally rising with occasional massive spikes, suggesting this new tutorial will likely follow that upward trend."
+  },
+  "YkDjl3qPGcU": {
+   "views": 1000000,
+   "seconds": 1.6,
+   "tokens": 330,
+   "reason": "The creator's views are highly volatile with a massive outlier of ~7M, suggesting this new Short will likely underperform relative to the peak."
+  },
+  "5_jLAbRmW3U": {
+   "views": 1500000,
+   "seconds": 1.9,
+   "tokens": 340,
+   "reason": "The creator has a history of massive viral hits (over 1.3 million views) mixed with smaller posts, and this caption uses high-engagement keywords like 'LeBron' and 'MJ', suggesting another viral hit."
+  },
+  "tYQnpB9OkFQ": {
+   "views": 4200000,
+   "seconds": 2.5,
+   "tokens": 342,
+   "reason": "The creator's recent performance is highly volatile with a rare massive hit of nearly 6 million views, suggesting this historical fact-based Short could achieve similarly high numbers."
+  },
+  "oz-pGw2k43U": {
+   "views": 85000,
+   "seconds": 1.8,
+   "tokens": 340,
+   "reason": "The creator has a massive outlier hit (3.9M) but otherwise performs modestly around 50k-100k, and this caption leverages the popular Game of Thrones/Dragon Age crossover trend."
+  },
+  "kYqETSBIqdI": {
+   "views": 150000,
+   "seconds": 1.9,
+   "tokens": 317,
+   "reason": "The creator's views are generally trending upward with a recent peak of over 160k, suggesting this new video will likely perform similarly."
+  },
+  "FFtr2vNwDNU": {
+   "views": 3000000,
+   "seconds": 2.8,
+   "tokens": 341,
+   "reason": "The creator has a massive outlier hit of ~22M views but otherwise averages around 1-2M, and this high-stakes prize caption likely triggers the same viral algorithm."
+  },
+  "xQzkblSF1Co": {
+   "views": 2500000,
+   "seconds": 1.6,
+   "tokens": 345,
+   "reason": "The creator's views are generally high (millions) with a slight downward trend recently, and this caption targets a broad tech audience likely to perform well."
+  },
+  "p_M7m4wVglg": {
+   "views": 850000,
+   "seconds": 1.7,
+   "tokens": 329,
+   "reason": "The creator's views are generally high with a recent spike to nearly 1 million, suggesting this new video will likely perform similarly."
+  },
+  "arTPeX5Szxw": {
+   "views": 150000,
+   "seconds": 1.8,
+   "tokens": 321,
+   "reason": "The creator's views are generally rising with a recent massive hit of 207k, and the new caption uses high-engagement emojis suggesting a similar viral potential."
+  },
+  "muooWG0o7bc": {
+   "views": 48000,
+   "seconds": 2.0,
+   "tokens": 324,
+   "reason": "The creator's recent performance is highly volatile with a rare hit of over 200k views, suggesting this new video could be an outlier."
+  },
+  "L8crOFClkWE": {
+   "views": 145000,
+   "seconds": 2.1,
+   "tokens": 324,
+   "reason": "The creator's views are highly volatile with occasional massive spikes (over 600k), and this emotional caption about a sports mistake fits that erratic pattern."
+  },
+  "5Y6rB5WuHbs": {
+   "views": 1800000,
+   "seconds": 2.5,
+   "tokens": 331,
+   "reason": "The creator has two massive viral hits (nearly 5 million views) but mostly mid-range performance, and this caption's absurd premise suggests a high-viral potential similar to their best content."
+  },
+  "ApP2UsnJE3w": {
+   "views": 150000,
+   "seconds": 1.6,
+   "tokens": 314,
+   "reason": "The creator's views are generally rising with occasional spikes, and this caption uses popular trending tags."
+  },
+  "yQC2Z6CfPJY": {
+   "views": 750000,
+   "seconds": 2.1,
+   "tokens": 350,
+   "reason": "The creator's recent Shorts have been trending upward with high view counts, and this caption uses popular gaming hashtags likely to attract a similar audience."
+  },
+  "8__JzZ9noOU": {
+   "views": 1500000,
+   "seconds": 1.8,
+   "tokens": 344,
+   "reason": "The creator's views are generally trending upward with a recent massive hit of over 1.2 million, suggesting this new video will likely perform similarly."
+  },
+  "Df438If6To0": {
+   "views": 25000,
+   "seconds": 1.9,
+   "tokens": 335,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of over 350k views, suggesting this new short will likely underperform relative to that peak."
+  },
+  "t5BqFmvHRtc": {
+   "views": 40000,
+   "seconds": 1.6,
+   "tokens": 313,
+   "reason": "The creator has a consistent performance around 40k views with no recent trend or outliers."
+  },
+  "rosUcOEHirs": {
+   "views": 8500000,
+   "seconds": 1.7,
+   "tokens": 331,
+   "reason": "The creator's views are generally high and trending upward, so this new video is likely to perform similarly."
+  },
+  "uUf4q08BG98": {
+   "views": 85000,
+   "seconds": 2.5,
+   "tokens": 308,
+   "reason": "The creator's views are generally rising with a recent massive spike to 165k, suggesting this new tutorial video will likely follow that upward trend."
+  },
+  "Dr-7iyFySgk": {
+   "views": 320000,
+   "seconds": 2.0,
+   "tokens": 347,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of over 270k views, suggesting this new tech-focused Short could reach similar heights."
+  },
+  "J1SMkAKqmaE": {
+   "views": 135000,
+   "seconds": 2.5,
+   "tokens": 349,
+   "reason": "The creator's views are generally trending upward with a recent massive spike to 255k, suggesting this new video will likely exceed their historical average."
+  },
+  "vnJjhUouzkU": {
+   "views": 25000,
+   "seconds": 2.1,
+   "tokens": 340,
+   "reason": "The creator's recent Shorts have been consistently performing well with views ranging from roughly 14k to 32k, and the new caption uses a high-engagement hook about 'voluntary tasered' work."
+  },
+  "OsTjT9TJLwA": {
+   "views": 3500,
+   "seconds": 2.9,
+   "tokens": 337,
+   "reason": "The creator's views are generally low with one rare outlier of 11k, so this detailed product review is likely to perform better than average but not reach that peak."
+  },
+  "XY-bako2ezw": {
+   "views": 45000,
+   "seconds": 1.9,
+   "tokens": 339,
+   "reason": "The creator's recent performance is highly volatile with a rare massive hit (209k) and several low-performing videos, suggesting this new vlog will likely average out to their typical mid-range output."
+  },
+  "eRVXLyTo2l8": {
+   "views": 285000,
+   "seconds": 2.5,
+   "tokens": 336,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of 733k views, suggesting this new video could be an average or slightly above-average performer relative to their median."
+  },
+  "vcHrMKGUI2I": {
+   "views": 45000,
+   "seconds": 2.0,
+   "tokens": 329,
+   "reason": "The creator's views are highly volatile with no clear trend, and this caption uses broad, generic keywords unlikely to drive significant engagement."
+  },
+  "LGtqu10y3OI": {
+   "views": 485000,
+   "seconds": 2.4,
+   "tokens": 330,
+   "reason": "The creator's views are generally rising with a recent massive hit of over half a million, suggesting this new topic about viral 90s references will likely perform similarly."
+  },
+  "rj2P62qlMiE": {
+   "views": 1650,
+   "seconds": 1.8,
+   "tokens": 303,
+   "reason": "The creator's views are consistently low (under 3k) and stable without rare hits, so this educational animation likely performs similarly."
+  },
+  "vWI54OyP7WI": {
+   "views": 52000,
+   "seconds": 2.1,
+   "tokens": 322,
+   "reason": "The creator's recent performance is highly volatile with no clear upward or downward trend, and the caption uses a broad historical hook that likely performs similarly to their average."
+  },
+  "HiYkv8mw5Is": {
+   "views": 850,
+   "seconds": 2.4,
+   "tokens": 311,
+   "reason": "The creator's views are generally stable around 700-900 with no recent trend or outliers suggesting a massive spike."
+  },
+  "RU35MkORli4": {
+   "views": 2800000,
+   "seconds": 2.4,
+   "tokens": 342,
+   "reason": "The creator has a history of massive viral hits (over 15 million views) mixed with lower-performing videos, and this new caption uses popular trending keywords like 'Tanjiro' and 'motivation'."
+  },
+  "YX6N6BEax4o": {
+   "views": 45000,
+   "seconds": 1.7,
+   "tokens": 334,
+   "reason": "The creator's views are highly volatile with a rare massive hit of over 600k, suggesting this new video will likely underperform relative to that peak."
+  },
+  "6lvoQtKvD7k": {
+   "views": 12000000,
+   "seconds": 2.1,
+   "tokens": 339,
+   "reason": "The creator has a highly volatile history with occasional massive hits (over 11M views), and this simple 'Boys VS Girls' caption likely triggers another viral spike."
+  },
+  "2bCOZ8uzokw": {
+   "views": 105000,
+   "seconds": 1.5,
+   "tokens": 312,
+   "reason": "The creator's views are highly volatile with no clear trend, and this technical caption likely performs worse than their recent average."
+  },
+  "EK_2lPlHSfo": {
+   "views": 1000000,
+   "seconds": 1.7,
+   "tokens": 342,
+   "reason": "The creator's views are generally high and trending upward, but this sponsored caption lacks a typical viral hook."
+  },
+  "5xWji-gxs-c": {
+   "views": 850000,
+   "seconds": 1.8,
+   "tokens": 347,
+   "reason": "The creator's recent performance is highly volatile with views ranging from ~130k to ~1.4M, and this caption uses popular trending tags."
+  },
+  "JX05KtVM8tM": {
+   "views": 1500000,
+   "seconds": 1.8,
+   "tokens": 340,
+   "reason": "The creator has a highly volatile history with one massive outlier (7.6M views), suggesting this new video is likely an average performer around 1-2 million."
+  },
+  "j97NMLOFMZ8": {
+   "views": 145000,
+   "seconds": 2.4,
+   "tokens": 312,
+   "reason": "The creator's views are generally trending upward with a recent massive spike to 169k, suggesting this new video will likely perform similarly."
+  },
+  "OU36JDGzXb0": {
+   "views": 4000000,
+   "seconds": 2.7,
+   "tokens": 331,
+   "reason": "The creator's recent Shorts show a strong upward trend with views reaching over 4 million, suggesting this new topic will likely perform similarly."
+  },
+  "xBwbwSJLrxQ": {
+   "views": 27000,
+   "seconds": 1.5,
+   "tokens": 323,
+   "reason": "The creator's recent Shorts have been consistently performing well with views ranging from roughly 8k to 38k, suggesting a stable high-performing channel."
+  },
+  "U0b5oknCNLk": {
+   "views": 48500,
+   "seconds": 1.7,
+   "tokens": 318,
+   "reason": "The creator's views are generally rising with occasional dips, and this historical WWII topic fits their established cinematic niche."
+  },
+  "8ZVlYzc0b8I": {
+   "views": 2800000,
+   "seconds": 3.3,
+   "tokens": 327,
+   "reason": "The creator's views are generally trending upward with a recent massive hit of over 2.7 million, suggesting this new video about GTA costs will likely perform similarly."
+  },
+  "azArm1jCxGE": {
+   "views": 68000,
+   "seconds": 1.9,
+   "tokens": 322,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of 94,773 views, suggesting this new tech update video could replicate that rare success."
+  },
+  "-pbvjuPaz_I": {
+   "views": 450000,
+   "seconds": 1.9,
+   "tokens": 338,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of nearly 2 million views, while most other videos range from under 200k to 600k."
+  },
+  "D4sIsWPlRts": {
+   "views": 185000,
+   "seconds": 3.8,
+   "tokens": 341,
+   "reason": "The creator has a massive outlier hit (4.4M views) but otherwise performs consistently in the 50k-200k range, and this caption implies a significant milestone that should drive strong engagement."
+  },
+  "yzf5mK0OXFM": {
+   "views": 42000,
+   "seconds": 3.7,
+   "tokens": 329,
+   "reason": "The creator's views have been relatively stable around 30k-60k with no recent spikes, so this video is likely to perform similarly."
+  },
+  "nswKa6WtSO0": {
+   "views": 28000,
+   "seconds": 1.7,
+   "tokens": 313,
+   "reason": "The creator's views have been consistently rising with a recent outlier of 54k, and this ranking topic typically performs well."
+  },
+  "wWUl64fqNi4": {
+   "views": 28000,
+   "seconds": 3.6,
+   "tokens": 334,
+   "reason": "The creator has a highly volatile history with one massive outlier (1.5M views) and mostly low-performing videos, so this new Short is likely to underperform relative to its hype."
+  },
+  "hofAtnGTh9I": {
+   "views": 53000,
+   "seconds": 2.2,
+   "tokens": 336,
+   "reason": "The creator has a massive outlier hit (471k) but otherwise averages around 50k, and this caption targets a broad tech audience similar to their recent content."
+  },
+  "EfpMwWPXjMg": {
+   "views": 145000,
+   "seconds": 2.3,
+   "tokens": 337,
+   "reason": "The creator has a highly volatile history with one massive hit (over 3 million views), but this new caption lacks the viral keywords or unique hook of that rare hit."
+  },
+  "Rdl0bS5eLTw": {
+   "views": 14000,
+   "seconds": 1.5,
+   "tokens": 331,
+   "reason": "The creator has a massive outlier hit (nearly 2 million views) that skews the average up significantly compared to their usual ~10k range."
+  },
+  "d7k0ySq9GXs": {
+   "views": 385000,
+   "seconds": 2.5,
+   "tokens": 324,
+   "reason": "The creator has a strong recent upward trend with one massive hit (602k), suggesting this new topic about GTA 5 will likely perform similarly."
+  },
+  "NsAlpxNQwO4": {
+   "views": 142000,
+   "seconds": 6.2,
+   "tokens": 330,
+   "reason": "The creator's recent performance is highly volatile with no clear upward or downward trend, and the caption promises a common comparison format that likely won't break through."
+  },
+  "5z1FjI-r3hI": {
+   "views": 650000,
+   "seconds": 2.6,
+   "tokens": 328,
+   "reason": "The creator's recent Shorts show high volatility with a rare massive hit of over 700k views, suggesting this sensational caption about Netflix prices will likely perform similarly."
+  },
+  "FV7NXYd3MRg": {
+   "views": 4500000,
+   "seconds": 4.6,
+   "tokens": 346,
+   "reason": "The creator has a highly volatile history with one massive outlier (20M views), but this new caption is generic and lacks the specific hook of their previous hits."
+  },
+  "-8kjRGMjWjU": {
+   "views": 1050000,
+   "seconds": 3.1,
+   "tokens": 335,
+   "reason": "The creator has a highly volatile history with one massive outlier (8.6M views), and this new caption is generic compared to their previous viral content."
+  },
+  "0NlbuwpWL3M": {
+   "views": 450000,
+   "seconds": 2.5,
+   "tokens": 330,
+   "reason": "The creator has a highly volatile history with one massive outlier (5.9M), but the new caption is generic and lacks specific hooks."
+  },
+  "Z3lBtBDWj-w": {
+   "views": 145000,
+   "seconds": 1.9,
+   "tokens": 314,
+   "reason": "The creator's views are generally high with occasional spikes, and this dramatic caption about a late-night TSA encounter fits their viral style."
+  },
+  "pCp1J4qEixk": {
+   "views": 8500000,
+   "seconds": 1.7,
+   "tokens": 333,
+   "reason": "The creator has a history of massive viral hits (over 9 million views) mixed with lower performers, suggesting high variance and potential for another big hit."
+  },
+  "HBdLxZvEyfQ": {
+   "views": 2100000,
+   "seconds": 2.1,
+   "tokens": 336,
+   "reason": "The creator's views are generally high and trending upward with a recent massive hit of over 2 million, suggesting this new video will likely perform similarly."
+  },
+  "8xarxgkwaj8": {
+   "views": 1250000,
+   "seconds": 2.5,
+   "tokens": 351,
+   "reason": "The creator has a highly volatile history with occasional massive hits (millions) mixed with low-performing videos, and this new caption uses popular Hindi keywords likely to attract more than their recent average."
+  },
+  "PXIoxrnrBmA": {
+   "views": 14500,
+   "seconds": 1.9,
+   "tokens": 328,
+   "reason": "The creator's recent performance is highly volatile with a few massive hits (up to 35k) mixed with low performers, suggesting this Short will likely land in the mid-range of their history."
+  },
+  "MalSHds3swI": {
+   "views": 21500,
+   "seconds": 1.9,
+   "tokens": 328,
+   "reason": "The creator's recent performance is trending upward with a high average of around 20k views, and this tutorial-style caption likely continues that momentum."
+  },
+  "Z5bjmAOBK68": {
+   "views": 15000,
+   "seconds": 2.6,
+   "tokens": 331,
+   "reason": "The creator's recent performance is highly volatile with a mix of massive hits and rare failures, but this specific caption targets the popular ASMR/DIY niche which typically performs well."
+  },
+  "i6eUAsTcF2U": {
+   "views": 31000,
+   "seconds": 2.4,
+   "tokens": 324,
+   "reason": "The creator has a consistent high-performing history with recent videos averaging around 30k views, and this DIY caption fits their successful niche."
+  },
+  "51MTIRvX1Es": {
+   "views": 3500,
+   "seconds": 2.8,
+   "tokens": 297,
+   "reason": "The creator's views are highly volatile with a rare outlier of 20k, and this caption is generic compared to their recent activity."
+  },
+  "SRroMf22qSs": {
+   "views": 24000,
+   "seconds": 2.5,
+   "tokens": 324,
+   "reason": "The creator's views are generally stable around 18k-22k with one recent spike to 50k, and this 'hacks' caption suggests a similar viral potential."
+  },
+  "GaUNjw6m9yo": {
+   "views": 85000,
+   "seconds": 2.0,
+   "tokens": 343,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of over 1.4 million views, suggesting this new video will likely underperform relative to that peak."
+  },
+  "8Nd5gKicHMg": {
+   "views": 1200000,
+   "seconds": 2.3,
+   "tokens": 329,
+   "reason": "The creator's views are generally rising with occasional spikes, and this caption uses trending challenge tags which typically boost performance."
+  },
+  "AED0FgbVYv4": {
+   "views": 4100,
+   "seconds": 1.7,
+   "tokens": 347,
+   "reason": "The creator's views are consistently high and stable around 3,500-4,800, suggesting this recipe will perform similarly."
+  },
+  "2D8OFYpei9A": {
+   "views": 14000,
+   "seconds": 2.8,
+   "tokens": 326,
+   "reason": "The creator's views are highly volatile with a rare massive hit of 22,665, and this caption uses strong trending hashtags likely to trigger similar viral performance."
+  },
+  "DiZC4MLcX7w": {
+   "views": 1200000,
+   "seconds": 2.5,
+   "tokens": 349,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of ~21M views, suggesting this new video will likely underperform relative to that peak."
+  },
+  "q9bioYeJNaY": {
+   "views": 450000,
+   "seconds": 1.9,
+   "tokens": 340,
+   "reason": "The creator's views are highly volatile with a massive outlier at the top, suggesting this new video will likely underperform relative to their peak."
+  },
+  "02Dqx5shWIA": {
+   "views": 350,
+   "seconds": 2.0,
+   "tokens": 306,
+   "reason": "The creator's views are highly volatile with occasional massive spikes (up to 4k), and this casual caption likely performs better than the average but not as well as a rare hit."
+  },
+  "1W6LlKiY8Mk": {
+   "views": 4500,
+   "seconds": 1.8,
+   "tokens": 325,
+   "reason": "The creator's views are generally low with a single outlier hit, and this tech-focused caption likely performs similarly to their recent average."
+  },
+  "CX8YNcZ6y6g": {
+   "views": 1500000,
+   "seconds": 2.9,
+   "tokens": 333,
+   "reason": "The creator's views are generally high with a few outliers, and this funny couple caption suggests strong performance."
+  },
+  "70LZKb8Z9Cs": {
+   "views": 950000,
+   "seconds": 2.2,
+   "tokens": 344,
+   "reason": "The creator's views are generally high and trending upward with occasional massive spikes, suggesting this Valentine's Day themed caption will likely perform similarly to their recent hits."
+  },
+  "QNItPpkjg20": {
+   "views": 4200,
+   "seconds": 2.3,
+   "tokens": 341,
+   "reason": "The creator's views are generally stable around 3,500-4,500 with one recent outlier at 11k, and this caption uses popular food tags likely to perform similarly."
+  },
+  "fgh0BnBKZ0A": {
+   "views": 1200000,
+   "seconds": 1.6,
+   "tokens": 332,
+   "reason": "The creator has a massive outlier hit of nearly 4 million views recently, suggesting high viral potential for food content."
+  },
+  "-3JpzG00IWM": {
+   "views": 150000,
+   "seconds": 2.0,
+   "tokens": 341,
+   "reason": "The creator's recent performance is highly volatile with a mix of low and very high views, suggesting this new video will likely fall within that same unpredictable range."
+  },
+  "ql1CG62pCNM": {
+   "views": 8500,
+   "seconds": 2.0,
+   "tokens": 312,
+   "reason": "The creator's views are generally rising with occasional spikes, and this caption uses trending ASMR/home hack tags which should perform well."
+  },
+  "780eacUOTHE": {
+   "views": 250000,
+   "seconds": 1.8,
+   "tokens": 345,
+   "reason": "The creator's views are highly volatile with a rare massive hit of over 6 million, suggesting this new video will likely underperform relative to that peak."
+  },
+  "8FBv7Q4S_ZI": {
+   "views": 100000,
+   "seconds": 1.9,
+   "tokens": 331,
+   "reason": "The creator's views are highly volatile with a massive outlier of 7.5M, and this caption is extremely minimal compared to their usual content."
+  },
+  "SGchD_vFvbs": {
+   "views": 45000,
+   "seconds": 1.9,
+   "tokens": 331,
+   "reason": "The creator's views are generally low with one rare outlier, and this new video targets a specific trending sale which should perform better than their recent average."
+  },
+  "SeT0wmZftRw": {
+   "views": 15000,
+   "seconds": 1.9,
+   "tokens": 316,
+   "reason": "The creator's views are generally high with a few outliers, and this ASMR DIY caption suggests strong engagement potential."
+  },
+  "cJZm9HR5x9w": {
+   "views": 450000,
+   "seconds": 2.4,
+   "tokens": 337,
+   "reason": "The creator has one massive viral hit (12.8M) but mostly low-performing Shorts, and this caption targets a specific historical niche which usually performs better than general entertainment."
+  },
+  "UCJNz968ypc": {
+   "views": 450000,
+   "seconds": 1.6,
+   "tokens": 346,
+   "reason": "The creator's views are highly volatile with a rare massive hit of over 3.5 million, suggesting this new Short will likely perform better than the recent average."
+  },
+  "8e2pwOhZLFo": {
+   "views": 2500,
+   "seconds": 2.3,
+   "tokens": 320,
+   "reason": "The creator has a highly volatile history with one massive hit (73k) and several low performers, so this new video is likely to average out near the median of their recent activity rather than following the trend."
+  },
+  "qYa-PXsLLo8": {
+   "views": 165000,
+   "seconds": 1.7,
+   "tokens": 328,
+   "reason": "The creator's views are generally rising with occasional spikes, and this descriptive caption fits the typical high-engagement nature of their recent content."
+  },
+  "UnibRZl2A_g": {
+   "views": 185000,
+   "seconds": 2.5,
+   "tokens": 329,
+   "reason": "The creator's views are generally low with one massive outlier (174k), and this new caption uses high-engagement food emojis suggesting a similar viral potential."
+  },
+  "uepR6gIuzy0": {
+   "views": 450000,
+   "seconds": 2.7,
+   "tokens": 349,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of over 3.5 million views, suggesting this new video will likely underperform relative to that peak."
+  },
+  "WFtr1ERYtkY": {
+   "views": 150000,
+   "seconds": 2.6,
+   "tokens": 331,
+   "reason": "The creator's recent performance is highly volatile with no clear upward or downward trend, and the new caption uses a standard question format similar to their previous content."
+  },
+  "mlMjcjsW36s": {
+   "views": 245000,
+   "seconds": 2.2,
+   "tokens": 336,
+   "reason": "The creator has a strong, consistent history of high-performing Shorts (mostly 100k+ views), and this caption's use of 'RANDOMIZER' suggests an engaging trend format likely to perform similarly."
+  },
+  "NboknwFG9Io": {
+   "views": 450000,
+   "seconds": 2.2,
+   "tokens": 341,
+   "reason": "The creator's views are generally high with one massive outlier (6.3M), suggesting this new video will likely perform well but probably not reach that extreme level."
+  },
+  "FdMM-T8h0Wk": {
+   "views": 18500,
+   "seconds": 2.0,
+   "tokens": 330,
+   "reason": "The creator's views are generally stable around 17k-21k with one recent outlier at 32k, suggesting this new video will likely perform similarly to the median."
+  },
+  "eegmOsXfoGE": {
+   "views": 28000,
+   "seconds": 2.4,
+   "tokens": 318,
+   "reason": "The creator has a consistent high-performing history with recent videos averaging around 24k views, and this caption's absurd premise fits their successful style."
+  },
+  "B_Hmrh3krO8": {
+   "views": 5000,
+   "seconds": 1.9,
+   "tokens": 338,
+   "reason": "The creator has a massive outlier hit (642k) followed by mostly low-performing videos, suggesting this new emotional family video will likely underperform compared to their peak."
+  },
+  "Hlk-6rG73sw": {
+   "views": 18500,
+   "seconds": 1.8,
+   "tokens": 329,
+   "reason": "The creator's views are generally stable around 17k-21k with one recent outlier at 32k, suggesting this new video will likely perform similarly to their average."
+  },
+  "l-vWRpwRUe0": {
+   "views": 14500,
+   "seconds": 2.2,
+   "tokens": 323,
+   "reason": "The creator's views are generally trending upward from ~2k to ~12k, and this caption uses high-engagement keywords like 'OG' and specific gear names suggesting a viral potential."
+  },
+  "Rj8vupTRMx4": {
+   "views": 850,
+   "seconds": 2.3,
+   "tokens": 321,
+   "reason": "The creator's views are highly volatile with a few massive outliers (2364, 2122) mixed in with very low ones (64, 50), suggesting this specific caption will likely perform better than the recent lows but worse than the peak hits."
+  },
+  "Oii3TmIP8E8": {
+   "views": 150000,
+   "seconds": 2.1,
+   "tokens": 332,
+   "reason": "The creator's views are highly volatile with a massive outlier of 1.4M, suggesting this new product-focused Short will likely perform modestly compared to their peak."
+  },
+  "TMlIpUvjC6E": {
+   "views": 240000,
+   "seconds": 1.8,
+   "tokens": 331,
+   "reason": "The creator has a highly volatile history with one massive outlier (8.9M), but recent performance is trending downward from that peak to the low 100k range."
+  },
+  "awdW008qDwA": {
+   "views": 25000,
+   "seconds": 2.6,
+   "tokens": 319,
+   "reason": "The creator's views are generally stable around 20k with one recent spike to 71k, and this caption suggests a high-engagement 'hack' topic."
+  },
+  "DRpYJfeV0gI": {
+   "views": 48000,
+   "seconds": 1.8,
+   "tokens": 335,
+   "reason": "The creator's recent performance is trending upward with a peak of 55k views, and this caption uses high-engagement tags like #ASMR which typically boost visibility."
+  },
+  "VrEJuPsBWSc": {
+   "views": 450000,
+   "seconds": 1.8,
+   "tokens": 336,
+   "reason": "The creator's views are highly volatile with a massive outlier of ~18M views, and this new caption is generic compared to their recent history."
+  },
+  "YYHQYlZvZPU": {
+   "views": 1200000,
+   "seconds": 2.1,
+   "tokens": 342,
+   "reason": "The creator's views are highly volatile with a rare outlier of ~21M, and this caption is generic compared to their recent high-performing videos."
+  },
+  "RsfDAUkGzDQ": {
+   "views": 45000,
+   "seconds": 2.4,
+   "tokens": 327,
+   "reason": "The creator's views are generally low with one massive outlier (223k), suggesting this new video will likely be a modest hit rather than a viral explosion."
+  },
+  "Gzuect1m4MI": {
+   "views": 15000000,
+   "seconds": 2.2,
+   "tokens": 345,
+   "reason": "The creator's recent performance is highly volatile with a mix of millions and tens of millions of views, suggesting this new Short will likely fall within that same wide range."
+  },
+  "KwzC4QYK6Wc": {
+   "views": 45000,
+   "seconds": 2.0,
+   "tokens": 326,
+   "reason": "The creator's views are generally rising with a massive outlier at the end, suggesting this new video will likely underperform compared to their recent peak."
+  },
+  "VTlAlyXrxZA": {
+   "views": 24000,
+   "seconds": 1.9,
+   "tokens": 328,
+   "reason": "The creator's views are generally stable around 20k-30k with no recent trend, and the caption targets a common engagement topic likely to perform similarly."
+  },
+  "qnaFdB9evTI": {
+   "views": 3500000,
+   "seconds": 2.2,
+   "tokens": 340,
+   "reason": "The creator's views are generally high (millions) with occasional dips, and this caption uses popular trending tags suggesting a strong performance."
+  },
+  "UqLoAf6lYYk": {
+   "views": 2800,
+   "seconds": 1.6,
+   "tokens": 317,
+   "reason": "The creator's views are generally low with one rare outlier of 17,919, suggesting this new video will likely perform similarly to the recent average."
+  },
+  "lJbXcB6k474": {
+   "views": 850000,
+   "seconds": 1.5,
+   "tokens": 340,
+   "reason": "The creator's views are generally rising with a massive outlier at the end, suggesting this new video will likely perform better than their recent average."
+  },
+  "hB4aE1luqow": {
+   "views": 2500,
+   "seconds": 1.6,
+   "tokens": 313,
+   "reason": "The creator has a highly volatile history with one massive hit (73k) and several low performers, so this new video is likely to average out near the median of their recent activity rather than matching the peak."
+  },
+  "V1pYH62XQwk": {
+   "views": 87000,
+   "seconds": 1.7,
+   "tokens": 329,
+   "reason": "The creator's views are highly volatile with one massive outlier (223k), and this caption uses a popular 'Life hack' format which typically performs well."
+  },
+  "sgAlHJy4dCw": {
+   "views": 250000,
+   "seconds": 2.4,
+   "tokens": 351,
+   "reason": "The creator has a highly volatile history with one massive outlier (10M) and several mid-range videos, suggesting this new Short will likely land in the lower-mid range."
+  },
+  "juGiFtn-PBM": {
+   "views": 5200000,
+   "seconds": 1.6,
+   "tokens": 343,
+   "reason": "The creator's views are generally trending upward with a recent massive spike, suggesting this new video will likely perform similarly to their best recent work."
+  },
+  "CDFoe55Gdko": {
+   "views": 150000,
+   "seconds": 2.1,
+   "tokens": 348,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of nearly 2 million views, suggesting this new Short will likely perform better than the average but not reach that peak."
+  },
+  "rRjSz9nsIG0": {
+   "views": 450000,
+   "seconds": 1.8,
+   "tokens": 333,
+   "reason": "The creator's views are highly volatile with a massive outlier hit of over 6 million, suggesting this specific video is unlikely to match that peak."
+  },
+  "5C-rC65eB5Y": {
+   "views": 35000,
+   "seconds": 2.2,
+   "tokens": 324,
+   "reason": "The creator's views are generally high (averaging around 30k) with occasional low outliers, and this caption uses popular trending hashtags likely to boost performance."
+  },
+  "3nGEM3C2c88": {
+   "views": 48000000,
+   "seconds": 2.9,
+   "tokens": 364,
+   "reason": "The creator's recent performance is highly volatile with a mix of very low and massive viral hits, suggesting this new video will likely follow that erratic pattern rather than a steady trend."
+  },
+  "0vfeL-LF3V4": {
+   "views": 1500000,
+   "seconds": 1.8,
+   "tokens": 333,
+   "reason": "The creator's views are generally rising with a recent peak around 3.8 million, and this caption is a generic relatable phrase unlikely to trigger a viral spike."
+  },
+  "dNtb5XuJhQY": {
+   "views": 450000,
+   "seconds": 2.0,
+   "tokens": 325,
+   "reason": "The creator's views are generally high and trending upward with a recent massive hit of over 800k, suggesting this new video will perform similarly."
+  },
+  "weigiAMAX1E": {
+   "views": 15000,
+   "seconds": 1.9,
+   "tokens": 338,
+   "reason": "The creator has a highly volatile history with one massive outlier (8.4M) and mostly low views, so this new video is likely to perform poorly compared to the peak."
+  },
+  "-2X9nFioTis": {
+   "views": 150000,
+   "seconds": 2.5,
+   "tokens": 331,
+   "reason": "The creator's views are highly volatile with a massive outlier of ~8.9M, suggesting this Short will likely perform as an average recent video rather than a hit."
+  },
+  "3e-8Dr5n6xw": {
+   "views": 18500,
+   "seconds": 2.3,
+   "tokens": 323,
+   "reason": "The creator's views are generally rising with a recent massive spike to 25k-40k, suggesting this new Short will likely follow that upward trend."
+  },
+  "y6bscrPNT-M": {
+   "views": 18500,
+   "seconds": 2.8,
+   "tokens": 350,
+   "reason": "The creator's recent performance is highly volatile with a rare hit of nearly 20k views, suggesting this new video targeting a popular Indian recipe could perform similarly."
+  },
+  "lmmdLLc14uI": {
+   "views": 12500,
+   "seconds": 2.1,
+   "tokens": 316,
+   "reason": "The creator's views are generally low with one rare outlier of 42k, so this unboxing likely performs modestly above the average."
+  },
+  "Fai80X641aM": {
+   "views": 200000,
+   "seconds": 2.3,
+   "tokens": 345,
+   "reason": "The creator's views are highly volatile with a massive outlier hit of over 5 million, suggesting this new video will likely underperform relative to that peak."
+  },
+  "xmDTDPkFi-A": {
+   "views": 30000,
+   "seconds": 2.2,
+   "tokens": 354,
+   "reason": "The creator has one massive outlier hit (18M views) but otherwise performs poorly with captions under 60k views, so this average-performing caption likely yields around 30k views."
+  },
+  "CnZyecj6tHo": {
+   "views": 4800,
+   "seconds": 1.5,
+   "tokens": 345,
+   "reason": "The creator's views are generally stable around 4k-5k with no recent outliers, so this new video is expected to follow that same average."
+  },
+  "c-OH_eRx4v4": {
+   "views": 4800000,
+   "seconds": 2.0,
+   "tokens": 356,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of over 5 million views, suggesting this Short will likely underperform relative to that peak."
+  },
+  "vK5LW3dOPm8": {
+   "views": 18500,
+   "seconds": 1.7,
+   "tokens": 323,
+   "reason": "The creator's views are generally trending upward with a recent peak of over 30k, and this caption uses strong, relevant hashtags likely to perform well."
+  },
+  "MpOfe3o8BWs": {
+   "views": 28500,
+   "seconds": 1.8,
+   "tokens": 311,
+   "reason": "The creator's views are generally trending upward with a recent peak at 30k, suggesting this new drawing video will likely perform similarly."
+  },
+  "UXNLXt0QIvk": {
+   "views": 22000,
+   "seconds": 2.5,
+   "tokens": 323,
+   "reason": "The creator has a very consistent performance with views hovering around 20k-24k, and the DIY soap caption fits this niche perfectly."
+  },
+  "5NfHvcaRu6k": {
+   "views": 41000,
+   "seconds": 2.7,
+   "tokens": 333,
+   "reason": "The creator's views are generally low with one massive outlier (5.9M), suggesting this new Short will likely perform similarly to the recent average of ~40k."
+  },
+  "0Mb_8NF9ows": {
+   "views": 41000,
+   "seconds": 1.8,
+   "tokens": 318,
+   "reason": "The creator's recent performance is trending upward with a new high of over 40k views, and this DIY tool caption likely performs similarly."
+  },
+  "yucCGi3v22A": {
+   "views": 3500000,
+   "seconds": 1.7,
+   "tokens": 340,
+   "reason": "The creator's views are generally high (millions) with occasional dips, and this caption uses popular trending tags suggesting a strong performance."
+  },
+  "6Ut1Mvpb23w": {
+   "views": 27000,
+   "seconds": 1.9,
+   "tokens": 322,
+   "reason": "The creator's views are consistently stable around 25k-30k with no recent trend or outliers, so this new Short is predicted to perform similarly."
+  },
+  "4rUc4jjDx9k": {
+   "views": 85000,
+   "seconds": 1.9,
+   "tokens": 327,
+   "reason": "The creator has a massive outlier hit (5.5M) but otherwise performs poorly with hundreds of thousands or fewer, suggesting this new video will likely average out to their typical low performance."
+  },
+  "WdY61fOtmXo": {
+   "views": 85000,
+   "seconds": 1.8,
+   "tokens": 352,
+   "reason": "The creator has a massive outlier hit of ~50M views but otherwise averages around 100k, and this caption's specific train topic likely won't match the viral hook that drove the previous record."
+  },
+  "Rk_TeQuloqw": {
+   "views": 23500,
+   "seconds": 2.1,
+   "tokens": 329,
+   "reason": "The creator's views are generally stable around 20k with a recent peak at 26k, and this heartwarming caption about family memories fits their content style well."
+  },
+  "0hFoYuvk-Ik": {
+   "views": 17500,
+   "seconds": 1.8,
+   "tokens": 320,
+   "reason": "The creator's views are consistently high and stable around 15k-20k, so this new video is predicted to perform similarly."
+  },
+  "P3S6SiRHs7c": {
+   "views": 45000,
+   "seconds": 2.6,
+   "tokens": 354,
+   "reason": "The creator has a highly volatile history with one massive outlier (3.8M), but recent performance is trending downward from that peak to the low 20k-80k range, suggesting this new video will likely underperform relative to its viral potential."
+  },
+  "rHGaiTKF5Vk": {
+   "views": 950,
+   "seconds": 1.9,
+   "tokens": 306,
+   "reason": "The creator's views are highly volatile with one massive outlier (26,880), suggesting this new Short will likely perform closer to their recent average of around 1,000 views."
+  },
+  "bVCzwLGC5Zg": {
+   "views": 1500000,
+   "seconds": 1.9,
+   "tokens": 353,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of over 21 million views, suggesting this new video will likely fall within their normal range rather than matching the peak."
+  },
+  "sm0efE8NSr0": {
+   "views": 750000,
+   "seconds": 2.7,
+   "tokens": 340,
+   "reason": "The creator's recent performance is highly volatile with a mix of low and very high views, suggesting this new video will likely fall within that same unpredictable range rather than trending upward."
+  },
+  "6Q1Rj-c9NMo": {
+   "views": 150000,
+   "seconds": 3.1,
+   "tokens": 347,
+   "reason": "The creator's recent performance is highly volatile with a massive outlier hit of over 1.8 million views, suggesting this new video will likely underperform relative to that peak."
+  },
+  "JzIRpPY28jU": {
+   "views": 175000,
+   "seconds": 2.4,
+   "tokens": 336,
+   "reason": "The creator has a highly volatile history with one massive outlier (859k) and mostly mid-range results, so this new video is likely to follow the average trend rather than the peak."
+  },
+  "opo5f_iOw18": {
+   "views": 850000,
+   "seconds": 1.8,
+   "tokens": 326,
+   "reason": "The creator has a highly volatile history with one massive outlier (5.9M), and this new caption suggests a dramatic reveal that typically performs well."
+  },
+  "yQnC6GK62OE": {
+   "views": 480000,
+   "seconds": 2.0,
+   "tokens": 354,
+   "reason": "The creator has a highly volatile history with one massive outlier (2.7M), suggesting this new video is likely to perform better than their recent average but worse than the peak."
+  },
+  "5uBmVbqhu_8": {
+   "views": 50000000,
+   "seconds": 2.1,
+   "tokens": 373,
+   "reason": "The creator's recent performance is highly volatile with a mix of massive hits and low performers, suggesting this new video will likely fall into the mid-range rather than matching the extremes."
+  },
+  "h3PNb9-1fFE": {
+   "views": 480000,
+   "seconds": 2.0,
+   "tokens": 347,
+   "reason": "The creator's recent performance is trending upward with a rare high of over half a million views, and this caption targets a broad beginner audience which typically performs well."
+  },
+  "apRncR6kmvo": {
+   "views": 28500,
+   "seconds": 2.0,
+   "tokens": 322,
+   "reason": "The creator's views are highly volatile with occasional massive spikes (33k), and this ASMR home hack caption likely triggers another rare hit."
+  },
+  "3fFm2JwH_P8": {
+   "views": 850,
+   "seconds": 2.5,
+   "tokens": 305,
+   "reason": "The creator's views are generally low with one rare outlier (4139), and this caption uses a trending holiday hook which should boost performance above their recent average."
+  }
+ },
+ "example of a question": "Caption: (caption)\nPublished: Friday 09 January 2026\n10 earlier results, oldest first: 1000, 1200, 900, 1500, 800, 1100, 2000, 950, 1300, 1050"
+}

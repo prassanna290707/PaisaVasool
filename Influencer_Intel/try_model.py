@@ -4,6 +4,7 @@ import re
 import numpy as np
 import pandas as pd
 from features import creator_clues, title_clues
+from similar import SIMILAR
 from predict import HERE, TODAY, new_short, predict
 
 
@@ -43,7 +44,7 @@ def own_creator(model):
     r = {**creator_clues(q)[-1], **title_clues(title), "hour": TODAY.hour, "weekday": TODAY.dayofweek,
          "month_day": TODAY.day, "topics": topic}
     # clues we cannot know from what was typed are left blank
-    r.update(dict.fromkeys(["duration_vs_usual", "same_length", "similar_titles", "gap_days", "posts_7d"], np.nan))
+    r.update(dict.fromkeys(["duration_vs_usual", "same_length", "gap_days", "posts_7d", *SIMILAR], np.nan))
     r["posts_28d"] = per_week * 4
     p = predict(pd.DataFrame([r]), model).iloc[0]
     print(f"\n   Usual views:    {p.usual:,.0f}\n   Expected views: {p.expected:,.0f}  ({p.expected / p.usual:.2f} times usual)")

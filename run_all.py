@@ -1,6 +1,6 @@
 """Run everything and write RESULTS.md. This is the one command that reproduces the results.
 
-Run:  python run_all.py              about 8 to 18 minutes
+Run:  python run_all.py              about 10 to 25 minutes
       python run_all.py --steps 4 5  only some steps
       python run_all.py --summary    only rewrite RESULTS.md from the saved scores
 
@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 STEPS = [("Make the clues", "Influencer_Intel", ["features.py"]),
          ("Train and test Influencer Intel", "Influencer_Intel", ["influencer_intel.py"]),
+         ("Find where Influencer Intel fails", "Influencer_Intel", ["error_analysis.py"]),
          ("Test with only three earlier posts", "Influencer_Intel", ["three_posts.py"]),
          ("Test Trend Scout", "Trend_Scout", ["trend_scout.py"]),
          ("Check every creator, real and altered", "Campaign_Auditor", ["campaign_auditor.py", "prepare"]),
@@ -39,8 +40,9 @@ def summary():
     p, s = read("Planner", "plan_results_headset.json"), read("Planner", "speed.json")
     w, ad = read("Planner", "range_results.json"), read("Planner", "sponsored_effect.json")
     y = read("Planner", "style_results.json")
-    missing = [n for n, x in zip(("Influencer Intel", "three posts", "Trend Scout", "Campaign Auditor", "plans", "speed", "plan range", "labelled ads", "safe and bold plans"),
-                                 (i, t3, t, a, p, s, w, ad, y)) if x is None]
+    e = read("Influencer_Intel", "error_results.json")
+    missing = [n for n, x in zip(("Influencer Intel", "three posts", "Trend Scout", "Campaign Auditor", "plans", "speed", "plan range", "labelled ads", "safe and bold plans", "error analysis"),
+                                 (i, t3, t, a, p, s, w, ad, y, e)) if x is None]
     if missing:
         sys.exit("Scores missing for: " + ", ".join(missing) + ". Run python run_all.py first.")
     row = lambda *c: "| " + " | ".join(str(x) for x in c) + " |"
@@ -57,6 +59,15 @@ def summary():
     g = i["80% range"]
     out += ["", f"80% range: {g['inside_percent']}% of results inside, average width {g['width']}. "
                 f"Baseline range: {g['baseline_inside_percent']}% inside, width {g['baseline_width']}.", "",
+            "## Where Influencer Intel fails", "", "Later posts on the tuning weeks. Lower error is better.", ""]
+    for name in ("How the post really did", "Posts in the last 28 days", "How jumpy the last 30 results were", "Creator size (price of a post)"):
+        out += [row(name, "Posts", "Usual result", "Ours", "Share of all error", "Inside the 80% range"), row(*["---"] * 6)]
+        out += [row(k, f"{v['posts']:,}", v["usual result"], v["ours"], f"{v['share of all error']}%", f"{v['inside the 80% range']}%") for k, v in e[name].items()] + [""]
+    h, v = e["short answers"], e["How the post really did"]["viral (over 2.7 times usual)"]
+    out += [f"- Viral posts are {v['share of posts']}% of posts and {v['share of all error']}% of the error. For {h['viral posts whose real result was above the range']}% of them the real result was above our range.",
+            f"- When it says a post will do over 1.5 times the usual, it is right {h['of these, really were']}% of the time, against {h['hits among all posts']}% for posts in general. It finds {h['hits it called']}% of such posts.",
+            f"- It beats the usual result for {h['of these, better than the usual result']} of {h['creators with 10 or more posts']} creators with 10 or more posts.",
+            "- For posts that did about as usual it is worse than the baseline, which is close to right for them by definition.", "",
             "## Trend Scout", "", f"Topics: {t['topics']}. Hits among the top 10 picks, average of five dates.", "",
             row("Ours", "Last month's fastest", "Random"), row(*["---"] * 3),
             row(*(t["tuning average"][k] for k in ("trend_scout", "last_month_fastest", "random"))), "",

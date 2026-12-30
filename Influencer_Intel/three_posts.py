@@ -19,8 +19,11 @@ HERE = Path(__file__).resolve().parent
 
 def three_post_clues(d, full):
     """Clues from three posts, for the same rows as features.pkl. `gap` turns a prediction into the scored target."""
+    d = d.copy()
     rows = [r for _, q in d.groupby("channel_id", sort=False) for r in creator_clues(q, keep=3)]
     f = pd.DataFrame(rows).set_index("row").join(pd.DataFrame([title_clues(t) for t in d.title], index=d.index))
+    d["usual"], d["target"] = f.usual, f.target
+    f = f.join(pickle.loads((HERE / "similar.pkl").read_bytes()).clues(d, keep=3))
     f["hour"], f["weekday"], f["month_day"] = d.publishedAt.dt.hour, d.publishedAt.dt.dayofweek, d.publishedAt.dt.day
     f = f.join(d[["video_id", "channel_id", "topics", "publishedAt", "split", "unseen_creator", "old_view_count", "views"]])
     real = full.set_index("video_id")

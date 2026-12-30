@@ -21,10 +21,11 @@ These are from past dates used for tuning. The final test has not been run.
 
 | Part | Measure | Ours | Best simple baseline |
 |---|---|---|---|
-| Influencer Intel | Error on later posts (lower is better) | 0.868 | 0.929 |
-| Influencer Intel | Error on creators not seen in training | 0.877 | 0.929 |
-| Influencer Intel | Error on new creators with only 3 earlier posts | 0.970 (worse) | 0.929 |
-| Influencer Intel | Results inside the 80% range | 79.8% | 77.5%, with a wider range |
+| Influencer Intel | Error on later posts (lower is better) | 0.851 | 0.929 |
+| Influencer Intel | Error on creators not seen in training | 0.860 | 0.929 |
+| Influencer Intel | Error on new creators with only 3 earlier posts | 0.930 (no better) | 0.929 |
+| Influencer Intel | Error on 200 posts that a language model also predicted | 0.813 | 0.881, language model 0.925 |
+| Influencer Intel | Results inside the 80% range | 79.4% | 77.5%, with a wider range |
 | Trend Scout | Hits in its top 10, 5 dates in 2026 | 3.4 | 2.8 |
 | Campaign Auditor | Planted problems caught, out of 10 | 8.6 | 2.35 |
 | Planner | Views earned over 5 dates, headset brief | 167.3 million | 155.6 million (planner without agents), 128.5 million (most followed) |
@@ -32,6 +33,9 @@ These are from past dates used for tuning. The final test has not been run.
 
 The range for a whole plan was right on 20 of 24 past plans (19 when tested on dates it was not adjusted on); the target is 80%.
 Labelled ads got about 35% fewer views than normal Shorts, which the app can show as a warning.
+
+The language model (Qwen3.5 4B) was tried with three prompts and gets its best one in the final test. That prompt tells it that the middle of the
+10 earlier results is a reasonable start; without this it did much worse (1.325). `RESULTS.md` shows where Influencer Intel fails.
 
 Removing Trend Scout did not change the total, so it does not help the plan yet.
 
@@ -111,6 +115,9 @@ Wi-Fi, give its address once: `python app.py --model-at 192.168.1.25`. To test t
 
 The language model never makes a number. It copies the manager's words and our code turns them into rupees. Every number and creator
 name in its answers must be in the facts it was given, or the plain figures are shown instead.
+
+**5. The final test.** Practise with `python final_test.py --practice --model-at 192.168.1.25`. The real one, `--final`, runs only once, after
+everything is committed, and writes down the commit ID.
 
 ## Tools used
 

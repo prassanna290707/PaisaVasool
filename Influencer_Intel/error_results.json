@@ -1,0 +1,363 @@
+{
+ "How the post really did": {
+  "flop (under 0.37 times usual)": {
+   "posts": 2045,
+   "creators": 243,
+   "usual result": 1.673,
+   "ours": 1.275,
+   "better by percent": 23.8,
+   "share of posts": 14.9,
+   "share of all error": 22.3,
+   "inside the 80% range": 48.9
+  },
+  "below usual": {
+   "posts": 3074,
+   "creators": 300,
+   "usual result": 0.593,
+   "ours": 0.583,
+   "better by percent": 1.7,
+   "share of posts": 22.4,
+   "share of all error": 15.3,
+   "inside the 80% range": 87.4
+  },
+  "about usual": {
+   "posts": 3485,
+   "creators": 293,
+   "usual result": 0.142,
+   "ours": 0.283,
+   "better by percent": -99.2,
+   "share of posts": 25.4,
+   "share of all error": 8.4,
+   "inside the 80% range": 99.6
+  },
+  "above usual": {
+   "posts": 2523,
+   "creators": 282,
+   "usual result": 0.598,
+   "ours": 0.549,
+   "better by percent": 8.2,
+   "share of posts": 18.4,
+   "share of all error": 11.9,
+   "inside the 80% range": 96.5
+  },
+  "viral (over 2.7 times usual)": {
+   "posts": 2609,
+   "creators": 270,
+   "usual result": 2.113,
+   "ours": 1.886,
+   "better by percent": 10.7,
+   "share of posts": 19.0,
+   "share of all error": 42.1,
+   "inside the 80% range": 51.9
+  }
+ },
+ "Creator size (price of a post)": {
+  "Rs 5,000": {
+   "posts": 431,
+   "creators": 16,
+   "usual result": 0.995,
+   "ours": 0.901,
+   "better by percent": 9.5,
+   "share of posts": 3.1,
+   "share of all error": 3.3,
+   "inside the 80% range": 76.3
+  },
+  "Rs 12,000": {
+   "posts": 758,
+   "creators": 32,
+   "usual result": 1.003,
+   "ours": 0.937,
+   "better by percent": 6.6,
+   "share of posts": 5.5,
+   "share of all error": 6.1,
+   "inside the 80% range": 77.8
+  },
+  "Rs 40,000": {
+   "posts": 3976,
+   "creators": 83,
+   "usual result": 1.014,
+   "ours": 0.946,
+   "better by percent": 6.7,
+   "share of posts": 28.9,
+   "share of all error": 32.2,
+   "inside the 80% range": 79.8
+  },
+  "Rs 120,000": {
+   "posts": 2447,
+   "creators": 66,
+   "usual result": 0.953,
+   "ours": 0.871,
+   "better by percent": 8.6,
+   "share of posts": 17.8,
+   "share of all error": 18.2,
+   "inside the 80% range": 79.9
+  },
+  "Rs 300,000": {
+   "posts": 6124,
+   "creators": 134,
+   "usual result": 0.85,
+   "ours": 0.768,
+   "better by percent": 9.7,
+   "share of posts": 44.6,
+   "share of all error": 40.2,
+   "inside the 80% range": 80.0
+  }
+ },
+ "Channel category": {
+  "Animals": {
+   "posts": 268,
+   "creators": 5,
+   "usual result": 0.884,
+   "ours": 0.72,
+   "better by percent": 18.6,
+   "share of posts": 2.0,
+   "share of all error": 1.6,
+   "inside the 80% range": 79.1
+  },
+  "Animation": {
+   "posts": 512,
+   "creators": 19,
+   "usual result": 1.005,
+   "ours": 0.948,
+   "better by percent": 5.7,
+   "share of posts": 3.7,
+   "share of all error": 4.2,
+   "inside the 80% range": 77.3
+  },
+  "Beauty / Fashion": {
+   "posts": 907,
+   "creators": 18,
+   "usual result": 0.796,
+   "ours": 0.738,
+   "better by percent": 7.3,
+   "share of posts": 6.6,
+   "share of all error": 5.7,
+   "inside the 80% range": 81.0
+  },
+  "Challenges / Pranks / Family": {
+   "posts": 908,
+   "creators": 14,
+   "usual result": 1.036,
+   "ours": 0.944,
+   "better by percent": 8.9,
+   "share of posts": 6.6,
+   "share of all error": 7.3,
+   "inside the 80% range": 76.1
+  },
+  "Comedy / Entertainment": {
+   "posts": 1777,
+   "creators": 49,
+   "usual result": 1.001,
+   "ours": 0.935,
+   "better by percent": 6.6,
+   "share of posts": 12.9,
+   "share of all error": 14.2,
+   "inside the 80% range": 79.0
+  },
+  "DIY / Art / Craft": {
+   "posts": 1116,
+   "creators": 22,
+   "usual result": 0.809,
+   "ours": 0.732,
+   "better by percent": 9.5,
+   "share of posts": 8.1,
+   "share of all error": 7.0,
+   "inside the 80% range": 83.0
+  },
+  "Fitness / Health / Medical": {
+   "posts": 407,
+   "creators": 9,
+   "usual result": 0.701,
+   "ours": 0.669,
+   "better by percent": 4.5,
+   "share of posts": 3.0,
+   "share of all error": 2.3,
+   "inside the 80% range": 79.9
+  },
+  "Food / Cooking": {
+   "posts": 542,
+   "creators": 22,
+   "usual result": 0.809,
+   "ours": 0.745,
+   "better by percent": 8.0,
+   "share of posts": 3.9,
+   "share of all error": 3.5,
+   "inside the 80% range": 79.9
+  },
+  "Lifestyle / Vlog": {
+   "posts": 970,
+   "creators": 27,
+   "usual result": 0.797,
+   "ours": 0.721,
+   "better by percent": 9.5,
+   "share of posts": 7.1,
+   "share of all error": 6.0,
+   "inside the 80% range": 80.9
+  },
+  "Science / Education": {
+   "posts": 823,
+   "creators": 31,
+   "usual result": 0.958,
+   "ours": 0.869,
+   "better by percent": 9.2,
+   "share of posts": 6.0,
+   "share of all error": 6.1,
+   "inside the 80% range": 78.7
+  },
+  "Sports": {
+   "posts": 2136,
+   "creators": 17,
+   "usual result": 1.086,
+   "ours": 0.982,
+   "better by percent": 9.6,
+   "share of posts": 15.6,
+   "share of all error": 17.9,
+   "inside the 80% range": 77.9
+  },
+  "Tech / Gaming": {
+   "posts": 3370,
+   "creators": 98,
+   "usual result": 0.908,
+   "ours": 0.837,
+   "better by percent": 7.8,
+   "share of posts": 24.5,
+   "share of all error": 24.1,
+   "inside the 80% range": 81.0
+  }
+ },
+ "Posts in the last 28 days": {
+  "0 to 4": {
+   "posts": 472,
+   "creators": 124,
+   "usual result": 1.047,
+   "ours": 0.999,
+   "better by percent": 4.6,
+   "share of posts": 3.4,
+   "share of all error": 4.0,
+   "inside the 80% range": 72.7
+  },
+  "5 to 12": {
+   "posts": 1573,
+   "creators": 182,
+   "usual result": 0.857,
+   "ours": 0.81,
+   "better by percent": 5.5,
+   "share of posts": 11.5,
+   "share of all error": 10.9,
+   "inside the 80% range": 79.7
+  },
+  "13 to 30": {
+   "posts": 4148,
+   "creators": 170,
+   "usual result": 0.895,
+   "ours": 0.835,
+   "better by percent": 6.7,
+   "share of posts": 30.2,
+   "share of all error": 29.6,
+   "inside the 80% range": 80.7
+  },
+  "over 30": {
+   "posts": 7543,
+   "creators": 78,
+   "usual result": 0.955,
+   "ours": 0.859,
+   "better by percent": 10.0,
+   "share of posts": 54.9,
+   "share of all error": 55.5,
+   "inside the 80% range": 79.6
+  }
+ },
+ "How jumpy the last 30 results were": {
+  "steadiest quarter": {
+   "posts": 3438,
+   "creators": 158,
+   "usual result": 0.596,
+   "ours": 0.563,
+   "better by percent": 5.5,
+   "share of posts": 25.0,
+   "share of all error": 16.6,
+   "inside the 80% range": 83.3
+  },
+  "second": {
+   "posts": 3430,
+   "creators": 178,
+   "usual result": 0.874,
+   "ours": 0.81,
+   "better by percent": 7.3,
+   "share of posts": 25.0,
+   "share of all error": 23.8,
+   "inside the 80% range": 79.9
+  },
+  "third": {
+   "posts": 3435,
+   "creators": 155,
+   "usual result": 1.029,
+   "ours": 0.945,
+   "better by percent": 8.2,
+   "share of posts": 25.0,
+   "share of all error": 27.8,
+   "inside the 80% range": 77.5
+  },
+  "jumpiest quarter": {
+   "posts": 3433,
+   "creators": 123,
+   "usual result": 1.217,
+   "ours": 1.087,
+   "better by percent": 10.7,
+   "share of posts": 25.0,
+   "share of all error": 31.9,
+   "inside the 80% range": 78.2
+  }
+ },
+ "Closest earlier title": {
+  "nothing alike": {
+   "posts": 820,
+   "creators": 176,
+   "usual result": 0.888,
+   "ours": 0.84,
+   "better by percent": 5.4,
+   "share of posts": 6.0,
+   "share of all error": 5.9,
+   "inside the 80% range": 81.6
+  },
+  "a little alike": {
+   "posts": 2935,
+   "creators": 257,
+   "usual result": 0.904,
+   "ours": 0.818,
+   "better by percent": 9.5,
+   "share of posts": 21.4,
+   "share of all error": 20.5,
+   "inside the 80% range": 79.1
+  },
+  "alike": {
+   "posts": 5601,
+   "creators": 302,
+   "usual result": 0.905,
+   "ours": 0.836,
+   "better by percent": 7.7,
+   "share of posts": 40.8,
+   "share of all error": 40.0,
+   "inside the 80% range": 79.5
+  },
+  "nearly the same": {
+   "posts": 4380,
+   "creators": 246,
+   "usual result": 0.984,
+   "ours": 0.895,
+   "better by percent": 9.0,
+   "share of posts": 31.9,
+   "share of all error": 33.5,
+   "inside the 80% range": 80.0
+  }
+ },
+ "short answers": {
+  "creators with 10 or more posts": 252,
+  "of these, better than the usual result": 188,
+  "posts it called a hit (over 1.5 times usual)": 2006,
+  "of these, really were": 60.2,
+  "hits among all posts": 33.2,
+  "hits it called": 26.5,
+  "viral posts whose real result was above the range": 48.1
+ }
+}

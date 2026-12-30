@@ -9,20 +9,22 @@ import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from agents import Agents
 from planner import BRIEFS, Planner, most_followed
 
 DATES = ["2026-01-09", "2026-01-16", "2026-01-23", "2026-01-30", "2026-02-06"]
 MIXES, SEED = 40, 2027          # how many times 20% of the creators are altered at random
 
 
-def main(brief):
-    pl = Planner()
+def main(brief, dates=DATES, before="2026-03-06", save=None):
+    """before: posts from this day on are not loaded. The final test passes its own dates."""
+    pl = Planner(Agents(before))
     ag = pl.agents
-    fits = ag.who_fits(BRIEFS[brief], DATES[0])          # one list, the same for every plan and baseline
+    fits = ag.who_fits(BRIEFS[brief], dates[0])          # one list, the same for every plan and baseline
     versions = {"our plan": (), "without Influencer Intel": ("intel",), "without Trend Scout": ("trend",),
                 "without Campaign Auditor": ("auditor",), "planner baseline": ("intel", "trend", "auditor")}
     rows, inside, altered = [], [], []
-    for date in DATES:
+    for date in dates:
         r = ag.report(date, fits)
         real = {c: ag.next_views(c, date) for c in r.index}
         earn = lambda q, bad=(): sum(sum(real[c][:k]) for c, k in q.items() if k and c not in bad)
@@ -55,10 +57,11 @@ def main(brief):
            "dates inside the 80% range": f"{sum(inside)} of {len(inside)}",
            "20% of creators altered": {"total views": a_views.astype(int).to_dict(),
                                        "budget wasted on altered creators": {k: f"{x / 1e4:.1f}%" for k, x in a.groupby("plan").wasted.mean().items()}}}
-    (Path(__file__).resolve().parent / f"plan_results_{brief}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    (save or Path(__file__).resolve().parent / f"plan_results_{brief}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print((t / 1e6).round(1).assign(creators=t.creators).to_string())
     for k in list(res)[2:]:
         print(k, res[k])
+    return res
 
 
 if __name__ == "__main__":

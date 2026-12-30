@@ -1,24 +1,21 @@
 """Turn Data/shorts_combined.csv into clues (features) for Influencer Intel.
 
-Run:  python features.py        Needs: pip install pandas numpy
-Makes: features.pkl, one row per Short that has at least 10 allowed earlier posts.
+Run:  python features.py        Needs: pip install pandas numpy scikit-learn        (about two minutes)
+Makes: features.pkl, one row per Short that has at least 10 allowed earlier posts, and similar.pkl (see similar.py).
 
 Rule: views, likes and comments are used only from posts published at least 7 days before
 the prediction day. Follower counts are never used, because they were counted later.
 """
+import pickle
 import re
-from collections import defaultdict
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from similar import USUAL, WAIT, Similar
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "Data"
-WAIT, USUAL = 7, 10
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
-WORD = re.compile(r"[^\W\d_]{3,}")
-STOP = {"shorts", "short", "viral", "trending", "youtubeshorts", "ytshorts", "shortsfeed", "shortvideo",
-        "youtube", "video", "fyp", "viralshorts", "the", "and", "for", "you", "this", "with", "that"}
 
 
 def title_clues(t):
@@ -39,21 +36,15 @@ def creator_clues(q, first=0, keep=None):
     v = np.log1p(views)
     like, com = np.log1p(q.likes.values) - v, np.log1p(q.comments.values) - v
     dur, old = q.duration.values.astype(float), q.old_view_count.values
-    words = [set(WORD.findall(t.lower())) - STOP for t in q.title]
-    out, seen, added = [], defaultdict(list), 0
+    out = []
     for i in range(first, len(q)):
         k = np.searchsorted(day, day[i] - WAIT, side="right")     # posts 0..k-1 are allowed
-        while added < k:
-            for w in words[added]:
-                seen[w].append(added)
-            added += 1
         if k < USUAL:
             continue
         s = 0 if keep is None else k - keep                        # first post the model may look at
         usual = np.log(np.median(views[max(s, k - USUAL):k]) + 1)
         h10, h30, h90 = v[max(s, k - 10):k] - usual, v[max(s, k - 30):k] - usual, v[max(s, k - 90):k] - usual
         d10 = dur[max(s, k - 10):k]
-        similar = np.array(sorted({j for w in words[i] for j in seen.get(w, ()) if j >= s})[-20:], dtype=int)
         close = np.abs(np.log((dur[max(s, k - 60):k] + 5) / (dur[i] + 5))) < .25
         base60 = v[max(s, k - 60):k]
         r = dict(row=q.index[i], target=v[i] - usual, usual=usual,
@@ -67,9 +58,7 @@ def creator_clues(q, first=0, keep=None):
                  gap_days=(hours[i] - hours[i - 1]) / 24,
                  posts_28d=i - np.searchsorted(day, day[i] - 28), posts_7d=i - np.searchsorted(day, day[i] - 7),
                  duration=dur[i], duration_vs_usual=np.log((dur[i] + 5) / (np.median(d10) + 5)),
-                 same_length=(base60[close].mean() - usual) if close.sum() >= 3 else np.nan,
-                 similar_titles=(v[similar].mean() - usual) if len(similar) else np.nan,
-                 similar_count=len(similar))
+                 same_length=(base60[close].mean() - usual) if close.sum() >= 3 else np.nan)
         for name, x in (("like_rate", like), ("comment_rate", com)):
             x = x[max(s, k - 30):k]
             if np.isfinite(x).any():
@@ -89,6 +78,11 @@ def main():
     f = pd.DataFrame(rows).set_index("row")
     f = f.join(pd.DataFrame([title_clues(t) for t in d.title.loc[f.index]], index=f.index))
     f["hour"], f["weekday"], f["month_day"] = (d.publishedAt.dt.hour, d.publishedAt.dt.dayofweek, d.publishedAt.dt.day)
+    d["usual"], d["target"] = f.usual, f.target
+    similar = Similar().learn(d, (d.split == "train") & ~d.old_view_count & ~d.unseen_creator)
+    (HERE / "similar.pkl").write_bytes(pickle.dumps(similar))
+    print("How much each kind of likeness counts:", {k: round(float(w), 2) for k, w in similar.weights.items()})
+    f = f.join(similar.clues(d))
     f = f.join(d[["video_id", "channel_id", "topics", "publishedAt", "split", "unseen_creator", "old_view_count", "views"]])
     f.to_pickle(HERE / "features.pkl")
     print("Rows:", len(f), f.split.value_counts().to_dict(), "| creators:", f.channel_id.nunique())

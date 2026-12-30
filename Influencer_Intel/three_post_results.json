@@ -3,10 +3,10 @@
     "posts": 13736,
     "creators": 331,
     "baseline": 0.9289,
-    "model": 0.9699,
-    "better_by_percent": -4.41,
-    "gain_low": -0.0533,
-    "gain_high": -0.0294,
+    "model": 0.9299,
+    "better_by_percent": -0.1,
+    "gain_low": -0.0116,
+    "gain_high": 0.0112,
     "clear_win": false
   },
   "for comparison: guess the middle of those 3 posts": {

@@ -3,20 +3,20 @@
     "posts": 13736,
     "creators": 331,
     "baseline": 0.9289,
-    "model": 0.8681,
-    "better_by_percent": 6.55,
-    "gain_low": 0.0446,
-    "gain_high": 0.077,
+    "model": 0.8511,
+    "better_by_percent": 8.38,
+    "gain_low": 0.0596,
+    "gain_high": 0.0968,
     "clear_win": true
   },
   "new creators, all clues": {
     "posts": 13736,
     "creators": 331,
     "baseline": 0.9289,
-    "model": 0.8771,
-    "better_by_percent": 5.58,
-    "gain_low": 0.0381,
-    "gain_high": 0.0653,
+    "model": 0.8596,
+    "better_by_percent": 7.47,
+    "gain_low": 0.0522,
+    "gain_high": 0.0864,
     "clear_win": true
   },
   "later posts, planner version": {
@@ -41,20 +41,20 @@
   },
   "80% range": {
     "posts": 6719,
-    "inside_percent": 79.8,
-    "width": 2.708,
-    "adjustment": 0.115,
+    "inside_percent": 79.4,
+    "width": 2.654,
+    "adjustment": 0.103,
     "baseline_inside_percent": 77.5,
     "baseline_width": 2.836
   },
   "most useful clues": {
-    "same_length": 10.6,
-    "similar_titles": 7.9,
-    "topics": 5.7,
-    "med90": 4.2,
-    "history": 4.0,
-    "like_rate": 3.9,
-    "comment_rate": 3.8,
-    "min10": 3.7
+    "similar_middle": 11.0,
+    "similar_mean": 8.4,
+    "topics": 4.4,
+    "title_views": 3.3,
+    "comment_rate": 3.1,
+    "min10": 3.0,
+    "same_length": 3.0,
+    "like_rate": 3.0
   }
 }
