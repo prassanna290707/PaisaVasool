@@ -176,7 +176,7 @@ function Describe({ language, onCheck, onRead }: Pick<Props, "language" | "onChe
       <Button type="button" variant="outline" className="bg-transparent" disabled={reading || text.trim().length < 10 || !language?.ready} onClick={read}>
         {reading && <Spinner data-icon="inline-start" />}{reading ? "Reading your brief" : "Fill in the form"}
       </Button>
-      <FieldDescription aria-live="polite">{note || (language && !language.ready ? "The language model is off, so fill in the form yourself." : "Or fill in the form yourself.")}</FieldDescription>
+      <FieldDescription aria-live="polite">{note || (language && !language.ready ? "The language model is off, so fill in the form yourself." : `${language?.online ? "Your words are sent to Groq, which runs the language model. " : ""}Or fill in the form yourself.`)}</FieldDescription>
     </Field>
   )
 }

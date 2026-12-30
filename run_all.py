@@ -26,6 +26,7 @@ STEPS = [("Make the clues", "Influencer_Intel", ["features.py"]),
          ("Test the range of the whole plan", "Planner", ["range_test.py"]),
          ("Test the safe and bold plans", "Planner", ["style_test.py"]),
          ("Measure the drop for labelled ads", "Planner", ["sponsored.py"]),
+         ("Save the agents' findings for the app", "Planner", ["findings.py"]),
          ("Make one plan and time it", "Planner", ["planner.py"])]
 
 

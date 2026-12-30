@@ -14,8 +14,12 @@ function download(plan: Plan) {
   const q = (x: string | number) => `"${String(x).replaceAll('"', '""')}"`
   const rows = [["Creator", "Posts", "Amount (Rs)", "Expected views a post", "Low", "High", "Trust", "Reasons"],
     ...plan.picks.map((c) => ["'" + c.username, c.posts, c.spend, c.expected, c.low, c.high, c.trust, c.reasons.join(" | ")])]
-  const url = URL.createObjectURL(new Blob(["\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv" }))
-  Object.assign(document.createElement("a"), { href: url, download: "spending-plan.csv" }).click()
+  save("spending-plan.csv", "\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n"), "text/csv")
+}
+
+function save(name: string, text: string, type: string) {
+  const url = URL.createObjectURL(new Blob([text], { type }))
+  Object.assign(document.createElement("a"), { href: url, download: name }).click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
@@ -24,13 +28,14 @@ export function ApproveBar({ plan, ask, goal, busy, approved, onApproved, decisi
   const [name, setName] = useState("")
   const [note, setNote] = useState("")
   const [saving, setSaving] = useState(false)
-  const save = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setSaving(true)
     try {
       const r = await approve(ask, name.trim(), note.trim(), decisions)
       onApproved(name.trim()); setOpen(false)
-      toast.success("Plan approved", { description: `Saved as ${r.saved} in the approvals folder.` })
+      if (r.record) save(r.saved, JSON.stringify(r.record, null, 2), "application/json")
+      toast.success("Plan approved", { description: r.record ? `The record was downloaded as ${r.saved}. This online copy does not keep it.` : `Saved as ${r.saved} in the approvals folder.` })
     } catch (x) { toast.error("Not approved", { description: (x as Error).message }) } finally { setSaving(false) }
   }
   return (
@@ -46,7 +51,7 @@ export function ApproveBar({ plan, ask, goal, busy, approved, onApproved, decisi
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild><Button size="lg" disabled={busy || !!approved}><CheckIcon data-icon="inline-start" aria-hidden />{approved ? "Approved" : "Approve plan"}</Button></DialogTrigger>
           <DialogContent>
-            <form onSubmit={save} className="flex flex-col gap-6">
+            <form onSubmit={submit} className="flex flex-col gap-6">
               <DialogHeader>
                 <DialogTitle className="text-xl">Approve this plan?</DialogTitle>
                 <DialogDescription className="text-base">{rupees(plan.spent)} for {plan.picks.map((c) => c.username).join(", ")}. This records your decision. It does not send money or contact anyone.</DialogDescription>

@@ -51,8 +51,8 @@ def model_reasons(r, intel):
 
 
 def explain(p, intel):
-    """p: the plan table. Returns {channel_id: [reasons]} for every creator in it."""
-    push = model_reasons(p, intel)
+    """p: the plan table. intel: the model, or its saved pushes. Returns {channel_id: [reasons]} for every creator in it."""
+    push = intel.loc[p.index] if isinstance(intel, pd.DataFrame) else model_reasons(p, intel)
     value = p.expected / p.price
     rank = value.rank(ascending=False).astype(int)
     width = np.log(p.high_views / p.low_views)

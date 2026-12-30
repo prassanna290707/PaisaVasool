@@ -72,6 +72,7 @@ export function AskPlan({ plan, ask, language, turns, onTurns, onChange, onCheck
         ) : (
           <div className="flex flex-wrap gap-2">{ideas.map((x) => <Button key={x} variant="secondary" size="sm" disabled={!!asked} onClick={() => send(x)}>{x}</Button>)}</div>
         )}
+        {language?.online && !off && <p className="max-w-[65ch] text-sm text-muted-foreground">Your message and this plan's figures are sent to Groq, a service that runs open language models. Leave out anything private.</p>}
         {error && <p role="alert" className="text-destructive">{error}</p>}
       </div>
     </section>

@@ -2,7 +2,8 @@
 
 Run:  python language_test.py                       uses the address the app remembers (App/settings.json)
       python language_test.py --model-at 192.168.1.25
-Makes: language_results.json (about 2 to 5 minutes)
+      python language_test.py --model-at online      the main model of the online copy (10 to 15 minutes, because the free plan is limited)
+Makes: language_results.json (about 2 to 5 minutes), or language_results_online.json
 
 Reading: did it understand? Writing: how often was its first wording free of invented numbers and names?
 The cases were written by the builder, so a good score here is a check, not proof for every message.
@@ -66,6 +67,9 @@ def main():
     a.add_argument("--model-at")
     a = a.parse_args()
     lm = lang.connect(a.model_at)
+    online = isinstance(lm, lang.OnlineModel)
+    if online:
+        lm = lang.OnlineModel(models=lang.ONLINE[:1], patient=True)          # only the main model, so the score belongs to it
     print(f"{lm.name} at {lm.at}\n\n1. Understanding messages", flush=True)
     names = pd.read_csv(ROOT / "Data" / "creators.csv", encoding="utf-8-sig").username.tolist()
     right, costs, wrong = [0, 0], [], []
@@ -114,12 +118,12 @@ def main():
         ok = r["by_model"] and (r["decision"] == want or (want == "ask a person" and r["decision"] == "leave out"))
         settled += ok
         times.append(dict(seconds=r["seconds"], tokens=r["tokens"]))
-        print(f"  {'ok   ' if ok else 'WRONG'} {r['seconds']:5.1f}s  {name}: {r['decision']}, by {r['decided_by']}. {r['reason']}", flush=True)
+        print(f"  {'ok   ' if ok else 'WRONG'} {r['seconds']:5.1f}s  {name}{'' if r['by_model'] else ' (its wording failed the check, so the fixed rule decided)'}: {r['decision']}, by {r['decided_by']}. {r['reason']}", flush=True)
     c = lang.add(*costs, *times)
     out = {"model": lm.name, "messages understood": f"{right[0]} of {len(CASES)}", "new messages understood": f"{right[1]} of {len(FRESH)}", "briefs read": f"{briefs} of {len(READ)}",
            "answers with no invented number or name on the first try": f"{clean} of {len(WRITE)}", "disagreements settled as expected": f"{settled} of {len(SETTLE)}",
            "seconds to read a message": round(sum(x["seconds"] for x in costs[:len(CASES + FRESH)]) / len(CASES + FRESH), 1), "tokens used in this test": c["tokens"], "cost in Rs": 0, "mistakes": wrong}
-    (HERE / "language_results.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    (HERE / ("language_results_online.json" if online else "language_results.json")).write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("\n" + "\n".join(f"{k}: {v}" for k, v in out.items() if k != "mistakes"))
 
 

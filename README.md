@@ -3,6 +3,8 @@
 An AI system that helps a brand spend its creator budget well. Give it a campaign brief and a budget, and it will return
 which creators to back, how much each should get, and what result to expect.
 
+**Try it:** https://paisavasool-seven.vercel.app
+
 Built for the EnCode challenge "Spend It Right" (Live2.ai). It uses YouTube Shorts data.
 
 ## Status
@@ -77,7 +79,7 @@ View counts change over time, so rebuilt data will not match ours exactly. If a 
 python run_all.py
 ```
 
-It takes about 8 to 18 minutes. To run one part alone, start from the main folder each time.
+It takes about 10 to 25 minutes. To run one part alone, start from the main folder each time.
 
 ```
 cd Influencer_Intel
@@ -109,6 +111,8 @@ cd App
 python app.py
 ```
 
+The agents study every creator once and the app keeps their findings (`Planner/findings.py`), so a plan takes about a second.
+
 **4. Turn on the language model (optional, free).** It reads typed briefs, weighs disagreements and answers questions. Install
 [Ollama](https://ollama.com), run `ollama pull qwen3.5:4b`, then open the app as above. If Ollama runs on another computer on the same
 Wi-Fi, give its address once: `python app.py --model-at 192.168.1.25`. To test the model: `cd Planner`, then `python language_test.py`.
@@ -116,7 +120,22 @@ Wi-Fi, give its address once: `python app.py --model-at 192.168.1.25`. To test t
 The language model never makes a number. It copies the manager's words and our code turns them into rupees. Every number and creator
 name in its answers must be in the facts it was given, or the plain figures are shown instead.
 
-**5. The final test.** Practise with `python final_test.py --practice --model-at 192.168.1.25`. The real one, `--final`, runs only once, after
+**5. Put the app online (optional, free).** The online copy uses bigger open models on [Groq](https://console.groq.com)'s free plan, because a
+web host cannot reach Ollama on your computer. Put `GROQ_API_KEY=...` in a file named `.env` in the main folder (it is never uploaded), and test it
+with `python app.py --model-at online`. Then, with [Node](https://nodejs.org) installed:
+
+```
+cd App
+python make_online.py
+cd ../../PaisaVasool_Online
+npx vercel --prod
+npx vercel env add GROQ_API_KEY --environment production
+npx vercel --prod
+```
+
+The online copy holds the findings, not the dataset, titles or models. Typed messages and the plan's figures go to Groq.
+
+**6. The final test.** Practise with `python final_test.py --practice --model-at 192.168.1.25`. The real one, `--final`, runs only once, after
 everything is committed, and writes down the commit ID.
 
 ## Tools used
@@ -125,6 +144,7 @@ everything is committed, and writes down the commit ID.
 - **Page:** React, Vite, Tailwind CSS, shadcn/ui, Recharts (full list in `App/web/package.json`, design guides in `App/web/README.md`)
 - **Data:** YTShorts-92K (CC0 1.0), YouTube Data API v3
 - **Language model in the app:** Qwen3.5 4B, run locally with Ollama (prompts are in `Planner/language.py`)
+- **Language models in the online copy:** Qwen3.8 27B, with GPT-OSS 120B and 20B as backups when a free limit is reached, run by Groq. Hosted on Vercel
 - **AI tools:** Claude (planning, code and data checks), Gemini (some channel suggestions)
 
 ## Limits

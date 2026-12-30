@@ -11,12 +11,16 @@ import json
 import sys
 import time
 import zlib
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
-import disagreements
-from agents import BRIEFS, HERE, Agents
-from reasons import explain as explain_creators, short
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "Campaign_Auditor"))
+import disagreements  # noqa: E402
+from brand_fit import BRIEFS  # noqa: E402
+from reasons import explain as explain_creators, short  # noqa: E402
 
 LIMITS = dict(min_creators=4, max_big=2, max_posts=3, max_share=.35)
 BIG = 1_000_000
@@ -49,8 +53,11 @@ EDGES = [4, 6, 9, 14, 22]
 
 class Planner:
     def __init__(self, agents=None):
-        self.agents = agents or Agents()
-        self.publish = publish_table(self.agents.posts)
+        if agents is None:
+            from agents import Agents
+            agents = Agents()
+        self.agents = agents                 # the live agents, or their saved findings (findings.py)
+        self.publish = agents.publish if hasattr(agents, "publish") else publish_table(agents.posts)
 
     # ---- one creator -------------------------------------------------------------------------------------------
     def outlook(self, r, without=()):
@@ -290,8 +297,8 @@ if __name__ == "__main__":
     a = a.parse_args()
     if pd.Timestamp(a.date) > pd.Timestamp("2026-03-06"):
         raise SystemExit("Dates after 6 March 2026 would use the final test weeks.")
-    t0 = time.time()
-    pl = Planner()
+    from findings import DATE, load
+    pl = Planner(load() if a.date == DATE else None)         # for the plan date the agents' findings are already saved
     t1 = time.time()
     r = pl.agents.report(a.date, pl.agents.who_fits(BRIEFS[a.brief], a.date))
     banned = r.index[r.username.str.lower().isin(["@" + x.lower().lstrip("@") for x in a.without_creator])]
@@ -300,7 +307,8 @@ if __name__ == "__main__":
     pl.plan(r, a.budget - 100_000, goal=a.goal, banned=banned, style=a.style)
     t3 = time.time()
     show(result, f"{BRIEFS[a.brief]['brand']}, plan date {a.date}, {len(r)} creators considered")
-    speed = {"start-up seconds": round(t1 - t0, 1), "first plan seconds": round(t2 - t1, 1),
-             "changed plan seconds": round(t3 - t2, 1), "language model cost per plan (Rs)": 0}
-    (HERE / "speed.json").write_text(json.dumps(speed, indent=2), encoding="utf-8")
-    print(f"\nSpeed: start-up {t1 - t0:.0f}s, first plan {t2 - t1:.0f}s, changed plan {t3 - t2:.1f}s. Language model cost: Rs 0 (not used yet).")
+    if a.date == DATE:
+        speed = {"seconds for the agents to study every creator, once for a plan date": pl.agents.f["seconds"], "seconds for the first plan of a brief": round(t2 - t1, 1),
+                 "seconds for a changed plan": round(t3 - t2, 1), "language model cost per plan (Rs)": 0}
+        (HERE / "speed.json").write_text(json.dumps(speed, indent=2), encoding="utf-8")
+    print(f"\nSpeed: first plan {t2 - t1:.1f}s, changed plan {t3 - t2:.1f}s. Language model cost: Rs 0 (not used here).")

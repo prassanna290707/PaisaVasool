@@ -1,6 +1,7 @@
 """The language model: reads the brief, settles disagreements and answers the manager.
 
 It runs in Ollama on this computer or another one on the same Wi-Fi, so it costs nothing and needs no key.
+The online copy of the app uses bigger open models on Groq's free plan instead (GROQ_API_KEY, from the environment or the .env file).
 It never makes a number:
   - reading: it copies the words ("7.5 lakh") and this file turns them into rupees, or drops them if they were never said
   - writing: every number and creator name in its answer must be in the facts it was given. If not, it tries once more,
@@ -9,6 +10,7 @@ The check cannot tell if a true number is put in the wrong sentence, so the fact
 """
 import difflib
 import json
+import os
 import re
 import time
 import urllib.error
@@ -20,6 +22,7 @@ import numpy as np
 from reasons import short
 
 MODEL = "qwen3.5:4b"
+ONLINE = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]      # the next one is asked when the free limit of the one before is used up
 WORDS = dict(zip("one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty".split(),
                  [*range(1, 13), 15, 20, 30, 40, 50]))
 UNITS = dict(crore=1e7, crores=1e7, cr=1e7, lakh=1e5, lakhs=1e5, lac=1e5, lacs=1e5, l=1e5, thousand=1e3, k=1e3)
@@ -61,8 +64,11 @@ class LanguageModel:
             body["format"] = shape
         t = time.time()
         r = self._call("/api/chat", body)
-        text = re.sub(r"<think>.*?</think>", "", r.get("message", {}).get("content", ""), flags=re.S).strip()
-        cost = dict(seconds=round(time.time() - t, 1), tokens=r.get("prompt_eval_count", 0) + r.get("eval_count", 0))
+        cost = dict(seconds=round(time.time() - t, 1), tokens=r.get("prompt_eval_count", 0) + r.get("eval_count", 0), model=self.name)
+        return self._read(r.get("message", {}).get("content", ""), shape, cost)
+
+    def _read(self, text, shape, cost):
+        text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S).strip()
         if not shape:
             return text, cost
         try:
@@ -72,17 +78,102 @@ class LanguageModel:
         return found if isinstance(found, dict) else {}, cost
 
 
+class OnlineModel(LanguageModel):
+    """The same questions, answered by an open model on Groq's free plan."""
+    def __init__(self, key=None, models=ONLINE, patient=False):
+        """patient: for tests. Waits when the limit for this minute is used up, instead of asking the next model."""
+        self.at, self.name, self.key, self.models, self.patient = "https://api.groq.com/openai/v1", models[0], key or online_key(), models, patient
+        self.web = urllib.request.build_opener()
+
+    def ready(self):
+        if not self.key:
+            raise ModelAway("The online language model has no key yet. Put GROQ_API_KEY=... in the .env file in the main folder.")
+
+    def ask(self, system, user, shape=None, longest=300):
+        self.ready()
+        t, why, turns = time.time(), "", [n for n in self.models for _ in range(4 if self.patient else 1)]
+        if shape:                                    # Ollama forces the shape. Here the model has to be told, or it sometimes leaves out the quotes.
+            system += f"\n\nAnswer with one JSON object and nothing else. Put double quotes around every key and every text. Fill in all of these keys:\n{describe(shape)}"
+        while turns:
+            name = turns.pop(0)
+            qwen = name.startswith("qwen")          # Qwen can answer without thinking first. The other two always think a little, so they need more room.
+            body = dict(model=name, temperature=0, seed=2027, max_completion_tokens=longest if qwen else longest + 600, reasoning_effort="none" if qwen else "low",
+                        messages=[dict(role="system", content=system), dict(role="user", content=user)])
+            body.update(dict(reasoning_format="hidden") if qwen else dict(include_reasoning=False))
+            if shape:
+                body["response_format"] = dict(type="json_schema", json_schema=dict(name="answer", strict=True, schema=strict(shape)))
+            ask = urllib.request.Request(self.at + "/chat/completions", json.dumps(body).encode(),
+                                         {"Content-Type": "application/json", "Authorization": f"Bearer {self.key}", "User-Agent": "PaisaVasool/1.0"})
+            try:
+                with self.web.open(ask, timeout=40) as r:
+                    r = json.load(r)
+                cost = dict(seconds=round(time.time() - t, 1), tokens=r.get("usage", {}).get("total_tokens", 0), model=name)
+                return self._read(r["choices"][0]["message"].get("content"), shape, cost)
+            except urllib.error.HTTPError as e:
+                said = e.read().decode(errors="replace")
+                why = f"{e.code}: {said[:400]}"
+                if e.code == 401:
+                    raise ModelAway("The online language model did not accept the key.")
+                wait = float(e.headers.get("retry-after") or 20)
+                if self.patient and e.code == 429 and wait <= 120:          # only the limit for this minute: wait and ask again
+                    print(f"  (waiting {wait:.0f} seconds for the free limit)", flush=True)
+                    time.sleep(wait + 1)
+                    turns.insert(0, name)
+                    t = time.time()
+                    continue
+            except (OSError, ValueError, KeyError, IndexError) as e:
+                why = type(e).__name__
+            print(f"{name} did not answer ({why})", flush=True)
+        raise ModelAway("The free language model has reached its limit or is not answering. Try again in a minute.")
+
+
+def describe(x):
+    """The shape in words, for example {"kind": "change" or "question", "budget_text": text or null}."""
+    if "anyOf" in x:
+        return " or ".join(describe(v) for v in x["anyOf"])
+    if "enum" in x:
+        return " or ".join(json.dumps(v) for v in x["enum"]) if len(x["enum"]) <= 6 else "text from the list above"
+    if x["type"] == "object":
+        return "{" + ", ".join(f'"{k}": {describe(v)}' for k, v in x["properties"].items()) + "}"
+    if x["type"] == "array":
+        return f"[list of {describe(x['items'])}]"
+    return {"string": "text", "integer": "whole number", "boolean": "true or false"}.get(x["type"], x["type"])
+
+
+def strict(x):
+    """The shape in the form Groq asks for: nothing extra allowed, and no list lengths (the code checks those)."""
+    if isinstance(x, list):
+        return [strict(v) for v in x]
+    if not isinstance(x, dict):
+        return x
+    x = {k: strict(v) for k, v in x.items() if k != "maxItems"}
+    return dict(x, additionalProperties=False) if x.get("type") == "object" else x
+
+
+def online_key():
+    """GROQ_API_KEY from the environment, or from the .env file in the main folder. It is never printed or saved anywhere else."""
+    file = Path(__file__).resolve().parent.parent / ".env"
+    lines = file.read_text(encoding="utf-8-sig").splitlines() if file.exists() else []
+    saved = [x.split("=", 1)[1].strip().strip("\"'") for x in lines if x.replace(" ", "").startswith("GROQ_API_KEY=")]
+    return os.environ.get("GROQ_API_KEY", "").strip() or (saved[-1] if saved else "")
+
+
+def model_at(at, name=MODEL):
+    """at: an address on the Wi-Fi, or "online"."""
+    return OnlineModel() if at == "online" else LanguageModel(at, name)
+
+
 def connect(at=None):
     """The language model at this address, or at the one the app remembers."""
     memory = Path(__file__).resolve().parent.parent / "App" / "settings.json"
     known = json.loads(memory.read_text(encoding="utf-8")) if memory.exists() else {}
-    lm = LanguageModel(at or known.get("model_at", "127.0.0.1"), known.get("model", MODEL))
+    lm = model_at(at or known.get("model_at", "127.0.0.1"), known.get("model", MODEL))
     lm.ready()
     return lm
 
 
 def add(*costs):
-    return dict(seconds=round(sum(c["seconds"] for c in costs), 1), tokens=sum(c["tokens"] for c in costs))
+    return dict(seconds=round(sum(c["seconds"] for c in costs), 1), tokens=sum(c["tokens"] for c in costs), model=costs[-1].get("model", ""))
 
 
 # ---- numbers -----------------------------------------------------------------------------------------------------
@@ -280,8 +371,8 @@ Topics: {"; ".join(topics)}"""
     near = [c for c in re.findall(r"\b(?:avoid\w*|away from|clear of|nothing (?:about|with|on|to do with)|(?:do not|don't|dont|never) (?:want|show|be)|not? (?:near|next to)|without|no)\b([^.!?;\n]*)", text.lower())
             if not re.match(r"\s*(more|single|less|fewer)\b", c)]
     avoid = [w for w in avoid if any(w[:5] in c for c in near) and w not in have]         # only what the brief said, and never the product itself
-    out = dict(brand=words("product", 80), goal=words("goal", 120), audience=words("audience", 120), categories=keep(x.get("categories"), categories),
-               topics=keep(x.get("topics"), topics), avoid=", ".join(w for w in dict.fromkeys(avoid) if w not in dull)[:300],
+    out = dict(brand=words("product", 80), goal=words("goal", 120), audience=words("audience", 120), categories=keep(x.get("categories"), categories)[:3],
+               topics=keep(x.get("topics"), topics)[:6], avoid=", ".join(w for w in dict.fromkeys(avoid) if w not in dull)[:300],
                budget=budget_from(text, x.get("budget_text"), 1_000_000) if x.get("budget_text") else round(value(money[0])[0]) if len(money) == 1 else None, limits=limits, style=style)
     return out, cost
 
@@ -304,7 +395,7 @@ def write(lm, system, facts, question, plain, longest=220):
 ANSWER = """You explain a campaign plan to a brand manager who is not technical. Answer the message in 1 to 3 short sentences of plain English, and stop once it is answered.
 Use only the facts. Copy every number and @name exactly as written, and do no arithmetic. If the facts do not hold the answer, say what is missing.
 Answer only what was asked. Add no reasons, advice or conclusions that are not in the facts. Never talk about calculations or about the facts themselves.
-Expected views are estimates, never promises. Do not use lists, headings or bold."""
+If asked about risk, give the likely range. Expected views are estimates, never promises. Do not use lists, headings or bold."""
 
 
 def plan_facts(p, styles=None):
@@ -361,7 +452,7 @@ reason: 1 or 2 short plain sentences that name the finding that won and the one 
     for _ in range(2):
         r, cost = lm.ask(system + note, "Facts:\n" + "\n".join(facts), form, 260)
         costs.append(cost)
-        reason, wrong = str(r.get("reason") or "").strip(), invented(str(r.get("reason") or ""), "\n".join(facts))
+        reason, wrong = str(r.get("reason") or "").strip(), invented(str(r.get("reason") or ""), "\n".join(facts) + "\n50 of 100")          # 50 is the line in the rules above
         if reason and not wrong and r.get("decision") in may and r.get("decided_by") in agents:
             return dict(username=d.username, decision=r["decision"], decided_by=r["decided_by"], reason=reason, by_model=True, facts=facts, **add(*costs))
         note = f"\nYour last answer used {', '.join(wrong[:5]) or 'a wrong field'}, which is not in the facts. Copy exactly."

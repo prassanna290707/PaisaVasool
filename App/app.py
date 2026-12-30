@@ -3,6 +3,7 @@
 Run:  python app.py                              then open http://127.0.0.1:8000 (it opens by itself)
       python app.py --model-at 192.168.1.25      the language model runs in Ollama on another laptop (remembered next time)
       python app.py --model-at 127.0.0.1         the language model runs on this laptop
+      python app.py --model-at online            open models on Groq's free plan (needs GROQ_API_KEY in the .env file)
 Without a language model the plan still works. Only the typed questions and briefs stop.
 
 The page is in web/dist, already built. Its source is in web/src.
@@ -19,7 +20,6 @@ from pathlib import Path
 from typing import Literal
 
 import numpy as np
-import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -28,12 +28,12 @@ from pydantic import BaseModel, Field
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "Planner"))
 from planner import BIG, LIMITS, STYLES, Planner  # noqa: E402
-from agents import BRIEFS  # noqa: E402
+from brand_fit import BRIEFS  # noqa: E402
+from findings import DATE, load  # noqa: E402
 import language as lang  # noqa: E402
 from reasons import short  # noqa: E402
 from topics import TOPICS  # noqa: E402
 
-DATE = "2026-03-06"          # the last day before the final test weeks
 ENOUGH = 8                    # with fewer creators than this, a brief of your own is widened
 SAMPLES = {
     "headset": dict(goal="Launch awareness", audience="Students", avoid_note="Violent or adult content"),
@@ -92,17 +92,21 @@ class Approval(Ask):
     note: str = Field("", max_length=500)
 
 
+MEMORY = HERE / "settings.json"          # where the language model is
+settings = json.loads(MEMORY.read_text(encoding="utf-8")) if MEMORY.exists() else {}
+
+
 class Desk:
     """Keeps the planner in memory, and remembers what the agents said about each brief."""
     def __init__(self):
         self.lock, self.planner, self.reports = threading.Lock(), None, {}
         self.compared, self.plans, self.rulings = {}, {}, {}
-        self.lm = lang.LanguageModel()
+        self.lm = lang.model_at(settings.get("model_at", "127.0.0.1"), settings.get("model", lang.MODEL))
 
     def warm_up(self):
         with self.lock:
             if self.planner is None:
-                self.planner = Planner()
+                self.planner = Planner(load())
         self.report(Brief(sample="headset"))
 
     def report(self, b):
@@ -119,7 +123,7 @@ class Desk:
         key = json.dumps(brief, sort_keys=True)
         with self.lock:
             if self.planner is None:
-                self.planner = Planner()
+                self.planner = Planner(load())
             if key not in self.reports:
                 fits = self.planner.agents.who_fits(brief, DATE)
                 r, close = self.planner.agents.report(DATE, fits), None
@@ -258,9 +262,9 @@ def language():
     """Is the language model there?"""
     try:
         desk.lm.ready()
-        return dict(ready=True, name=desk.lm.name, problem="")
+        return dict(ready=True, name=desk.lm.name, problem="", online=isinstance(desk.lm, lang.OnlineModel))
     except lang.ModelAway as e:
-        return dict(ready=False, name=desk.lm.name, problem=str(e))
+        return dict(ready=False, name=desk.lm.name, problem=str(e), online=isinstance(desk.lm, lang.OnlineModel))
 
 
 @app.post("/api/brief")
@@ -371,30 +375,31 @@ def settle(a: AskWhy):
 def approve(a: Approval):
     """Record that a person approved the plan. No money is moved."""
     brief, fits, p = desk.plan(a)
-    folder = HERE / "approvals"
-    folder.mkdir(exist_ok=True)
-    now = dt.datetime.now()
-    path = folder / f"plan_{now:%Y%m%d_%H%M%S}.json"
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5.5)))          # Indian time
+    path = HERE / "approvals" / f"plan_{now:%Y%m%d_%H%M%S}.json"
     record = dict(approved_by=a.approved_by, approved_at=now.isoformat(timespec="seconds"), note=a.note, limits=a.limits.model_dump(),
                   removed_creators=a.banned, risk_choice=a.style, posts_are_labelled_ads=a.sponsored,
                   labelled_ad_effect=saved("sponsored_effect.json") if a.sponsored else None, language_model=dict(name=desk.lm.name, decisions=a.decisions), plan=to_json(brief, fits, p))
-    path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
-    return dict(saved=path.name, approved_at=record["approved_at"])
+    try:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+    except OSError:                          # the online copy cannot keep files, so the manager gets the record as a download
+        return dict(saved=path.name, approved_at=record["approved_at"], record=record)
+    return dict(saved=path.name, approved_at=record["approved_at"], record=None)
 
 
 app.mount("/", StaticFiles(directory=HERE / "web" / "dist", html=True, check_dir=False))
 
 if __name__ == "__main__":
+    import uvicorn
     c = argparse.ArgumentParser()
-    c.add_argument("--model-at", help="address of the computer that runs Ollama")
+    c.add_argument("--model-at", help="address of the computer that runs Ollama, or: online")
     c.add_argument("--model", help="name of the model in Ollama")
     c = c.parse_args()
-    memory = HERE / "settings.json"
-    known = json.loads(memory.read_text(encoding="utf-8")) if memory.exists() else {}
-    known.update({k: v for k, v in dict(model_at=c.model_at, model=c.model).items() if v})
-    if known:
-        memory.write_text(json.dumps(known, indent=2), encoding="utf-8")
-    desk.lm = lang.LanguageModel(known.get("model_at", "127.0.0.1"), known.get("model", lang.MODEL))
+    settings.update({k: v for k, v in dict(model_at=c.model_at, model=c.model).items() if v})
+    if settings:
+        MEMORY.write_text(json.dumps(settings, indent=2), encoding="utf-8")
+    desk.lm = lang.model_at(settings.get("model_at", "127.0.0.1"), settings.get("model", lang.MODEL))
     print(f"Language model: {desk.lm.name} at {desk.lm.at}")
     print("The app: http://127.0.0.1:8000   (Ctrl+C stops it)")
     threading.Thread(target=desk.warm_up, daemon=True).start()

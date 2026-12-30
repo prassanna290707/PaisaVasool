@@ -34,7 +34,7 @@ export default function App() {
   const [rulings, setRulings] = useState<Record<string, Ruling>>({})
   const [used, setUsed] = useState<Cost>({ seconds: 0, tokens: 0 })
   const shown = useRef("")
-  const check = useCallback(() => getLanguage().then(setLanguage).catch((e) => setLanguage({ ready: false, name: "", problem: e.message })), [])
+  const check = useCallback(() => getLanguage().then(setLanguage).catch((e) => setLanguage({ ready: false, name: "", problem: e.message, online: false })), [])
   const spend = useCallback((c: Cost) => setUsed((u) => ({ seconds: u.seconds + c.seconds, tokens: u.tokens + c.tokens })), [])
   useEffect(() => { check() }, [check])
 
@@ -98,7 +98,7 @@ export default function App() {
               <Debate items={plan.disagreements} ask={ask} ready={!!language?.ready} rulings={rulings} onCheck={check}
                 onRuling={(k, r) => { setRulings((x) => ({ ...x, [k]: r })); spend(r) }} onRemove={(u) => change({ banned: [...ask.banned, u] })} />
               <LeftOut plan={plan} ask={ask} onAllow={(u) => change({ banned: ask.banned.filter((x) => x !== u) })} />
-              <Honest plan={plan} options={options!} used={used} />
+              <Honest plan={plan} options={options!} used={used} online={!!language?.online} />
             </div>
           )}
         </div>
@@ -123,7 +123,7 @@ function Waiting() {
     <div className="flex flex-col gap-10" role="status">
       <div className="flex flex-col gap-3">
         <p className="headline flex max-w-[24ch] items-center gap-4"><Spinner className="size-8 shrink-0 text-primary" />The agents are studying creators</p>
-        <p className="max-w-[60ch] text-lg text-muted-foreground">The first plan for a brief takes about 20 seconds. After that, changing the budget or limits takes about a second.</p>
+        <p className="max-w-[60ch] text-lg text-muted-foreground">A plan takes a few seconds. Changing the budget or limits is just as quick.</p>
       </div>
       <Skeleton className="h-72 rounded-xl" />
       <div className="flex flex-col gap-3">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-16" />)}</div>
@@ -131,7 +131,7 @@ function Waiting() {
   )
 }
 
-function Honest({ plan, options, used }: { plan: Plan; options: Options; used: Cost }) {
+function Honest({ plan, options, used, online }: { plan: Plan; options: Options; used: Cost; online: boolean }) {
   const t = options.track, day = new Date(plan.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
   return (
     <section aria-labelledby="honest" className="flex flex-col gap-3 text-muted-foreground">
@@ -153,7 +153,7 @@ function Honest({ plan, options, used }: { plan: Plan; options: Options; used: C
         </p>
       )}
       <p>This plan took {plan.seconds < 0.1 ? "under 0.1" : plan.seconds} seconds to calculate. {used.tokens
-        ? <>The language model has read and written {used.tokens.toLocaleString("en-IN")} word pieces for it in {Math.round(used.seconds)} seconds. That cost ₹0, because it runs on our own computer.</>
+        ? <>The language model has read and written {used.tokens.toLocaleString("en-IN")} word pieces for it in {Math.round(used.seconds)} seconds. That cost ₹0, because {online ? "it is an open model on a free plan" : "it runs on our own computer"}.</>
         : "The language model has not been used for it yet."}</p>
     </section>
   )

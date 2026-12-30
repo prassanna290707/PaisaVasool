@@ -29,7 +29,8 @@ async function call<T>(path: string, body?: unknown, signal?: AbortSignal): Prom
     r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal } : { signal })
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e
-    throw new Error("The app's server is not answering. Check that python app.py is still running, then try again.")
+    throw new Error(["127.0.0.1", "localhost"].includes(location.hostname) ? "The app's server is not answering. Check that python app.py is still running, then try again."
+      : "The app is not answering. Check your internet connection, then try again.")
   }
   if (r.ok) return r.json()
   const d = await r.json().catch(() => null)
@@ -40,7 +41,7 @@ export const getOptions = () => call<Options>("/api/options")
 export const getPlan = (a: Ask, signal?: AbortSignal) => call<Plan>("/api/plan", a, signal)
 export const getWhy = (a: Ask, creator: string) => call<Why>("/api/why", { ...a, creator })
 export type Cost = { seconds: number; tokens: number }
-export type Language = { ready: boolean; name: string; problem: string }
+export type Language = { ready: boolean; name: string; problem: string; online: boolean }
 export type Change = Omit<Ask, "brief">
 export type Answer = Cost & { answer: string; by_model: boolean; facts: string[]; change: Change | null }
 export type Ruling = Cost & { username: string; decision: "buy" | "leave out" | "ask a person"; decided_by: string; reason: string; by_model: boolean }
@@ -52,4 +53,4 @@ export const askPlan = (a: Ask, message: string, last: { question: string; answe
 export const settle = (a: Ask, creator: string) => call<Ruling>("/api/settle", { ...a, creator })
 
 export const approve = (a: Ask, approved_by: string, note: string, decisions: object[]) =>
-  call<{ saved: string; approved_at: string }>("/api/approve", { ...a, approved_by, note, decisions })
+  call<{ saved: string; approved_at: string; record: object | null }>("/api/approve", { ...a, approved_by, note, decisions })
