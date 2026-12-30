@@ -1,6 +1,6 @@
 # Results on the tuning weeks
 
-Made by `run_all.py`. The final test has not been run, so these are not the final scores.
+Made by `run_all.py`. These are not the final scores. The final test has been run since: see `README.md` and `Final_Test`.
 
 ## Influencer Intel
 
