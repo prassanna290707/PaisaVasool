@@ -107,6 +107,8 @@ Dates where the real total fell inside the plan's 80% range: 5 of 5.
 
 The width was chosen after seeing these plans, so the second row is the fairer number.
 
+Added over the 24 plans, the expected views were 1.17 times the real ones.
+
 ## Safe, Balanced and Bold
 
 Safe is the plan with the best bad case, Bold the one with the best great case. Checked on the same 24 past plans. If no clearly better plan is found, the choice stays the same as Balanced.
@@ -126,7 +128,7 @@ Labelled ads got 0.65 times the views the planner expects for a normal Short (95
 
 | Measure | Value |
 | --- | --- |
-| Start-up seconds | 27.3 |
-| First plan seconds | 26.5 |
-| Changed plan seconds | 0.8 |
+| Seconds for the agents to study every creator, once for a plan date | 58.5 |
+| Seconds for the first plan of a brief | 0.4 |
+| Seconds for a changed plan | 0.5 |
 | Language model cost per plan (rs) | 0 |

@@ -1,6 +1,6 @@
 {
-  "start-up seconds": 27.3,
-  "first plan seconds": 26.5,
-  "changed plan seconds": 0.8,
+  "seconds for the agents to study every creator, once for a plan date": 58.5,
+  "seconds for the first plan of a brief": 0.4,
+  "seconds for a changed plan": 0.5,
   "language model cost per plan (Rs)": 0
 }

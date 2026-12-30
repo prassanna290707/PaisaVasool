@@ -44,7 +44,7 @@ def main():
                 continue
             real = sum(sum(ag.next_views(c, date)[:k]) for c, k in p["picks"].posts.items())
             q = p["picks"]
-            rows.append(dict(date=date, brief=name, real=int(real), raw_low=int(p["low"]), raw_high=int(p["high"]), middle=int(np.median(p["total"])),
+            rows.append(dict(date=date, brief=name, real=int(real), expected=int(p["expected"]), raw_low=int(p["low"]), raw_high=int(p["high"]), middle=int(np.median(p["total"])),
                              added_low=int((q.low_views * q.posts).sum()), added_high=int((q.high_views * q.posts).sum())))
             print(date, name, f"{len(r)} creators, earned {real / 1e6:.1f} million", flush=True)
     d = pd.DataFrame(rows)
@@ -69,6 +69,7 @@ def main():
            "best width on all plans": round(float(best(d)), 2),
            "width chosen without the tested date, inside": int(sum(x.sum() for x in left_out)),
            "adding up creator ranges, inside": int(added.sum()),
+           "expected views of all plans divided by the real views": round(float(d.expected.sum() / d.real.sum()), 2),
            "typical high divided by low": {"planner": ratio(lo, hi), "raw simulation": ratio(d.raw_low, d.raw_high), "added up": ratio(d.added_low, d.added_high)},
            "by plan": json.loads(d.to_json(orient="records"))}
     (HERE / "range_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")

@@ -183,8 +183,12 @@ class Planner:
         p = r.join(o[["expected", "low", "high", "risk", "blocked", "lift"]].rename(columns={"low": "low_views", "high": "high_views"}))
         p["usual_views"], p["posts"] = o.usual, posts
         p["spend"] = p.posts * p.price
+        # the plan's expected views: each creator's average times the posts they will probably publish, added up. On 24 past plans this was
+        # closer to the real totals than the average of the simulation, which a few enormous imagined hits pull up.
+        published = np.column_stack([np.zeros(len(o)), o[["p1", "p2", "p3"]].values.cumsum(1)])[np.arange(len(o)), p.posts.values]
+        p["brings"] = p.expected * published
         res = dict(state=(r, o, v, posts, budget, limits, banned, style), style=style, total=total, table=p, picks=p[p.posts > 0].sort_values("spend", ascending=False), spent=int(p.spend.sum()), budget=budget,
-                   expected=total.mean(), low=np.quantile(total, .1), high=np.quantile(total, .9),
+                   expected=p.brings.sum(), low=np.quantile(total, .1), high=np.quantile(total, .9),
                    goal=goal, goal_chance=None if goal is None else float((total >= goal).mean()))
         if explain:
             res["reasons"] = explain_creators(p, self.agents.intel)

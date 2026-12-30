@@ -96,6 +96,7 @@ def summary():
             row("Before the width was corrected", w["raw simulation, inside"], w["typical high divided by low"]["raw simulation"]),
             row("Adding up each creator's low and high", w["adding up creator ranges, inside"], w["typical high divided by low"]["added up"]), "",
             "The width was chosen after seeing these plans, so the second row is the fairer number.", "",
+            f"Added over the {w['plans']} plans, the expected views were {w['expected views of all plans divided by the real views']} times the real ones.", "",
             "## Safe, Balanced and Bold", "",
             f"Safe is the plan with the best bad case, Bold the one with the best great case. Checked on the same {y['plans']} past plans. "
             "If no clearly better plan is found, the choice stays the same as Balanced.", "",
