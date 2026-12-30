@@ -1,0 +1,286 @@
+{
+ "mode": "final",
+ "commit": "f1685fa68049c9b9a21f70dc5856b1761e6c36b2",
+ "code": "9562844594e54374a8e8d2f99bbf1225c579d99d",
+ "started": "2026-12-30T17:05:08",
+ "Influencer Intel": {
+  "later posts": {
+   "posts": 14498,
+   "creators": 337,
+   "baseline": 0.9478,
+   "model": 0.8785,
+   "better_by_percent": 7.31,
+   "gain_low": 0.052,
+   "gain_high": 0.087,
+   "clear_win": true
+  },
+  "unseen creators": {
+   "posts": 1217,
+   "creators": 36,
+   "baseline": 1.0761,
+   "model": 0.9849,
+   "better_by_percent": 8.48,
+   "gain_low": 0.0498,
+   "gain_high": 0.1382,
+   "clear_win": true
+  },
+  "80% range": {
+   "all posts": {
+    "inside": 78.7,
+    "width": 2.687,
+    "baseline inside": 76.7,
+    "baseline width": 2.836
+   },
+   "later posts": {
+    "inside": 79.0,
+    "width": 2.682,
+    "baseline inside": 77.1,
+    "baseline width": 2.836
+   },
+   "unseen creators": {
+    "inside": 75.6,
+    "width": 2.748,
+    "baseline inside": 72.5,
+    "baseline width": 2.836
+   }
+  }
+ },
+ "Three earlier posts": {
+  "unseen creators, 3 posts": {
+   "posts": 1217,
+   "creators": 36,
+   "baseline": 1.0761,
+   "model": 1.0676,
+   "better_by_percent": 0.79,
+   "gain_low": -0.0351,
+   "gain_high": 0.0483,
+   "clear_win": false
+  }
+ },
+ "Language model": {
+  "prompt": "start",
+  "posts": 200,
+  "creators": 106,
+  "language model": "qwen3.5:4b",
+  "answers it could not give (counted as the usual result)": 0,
+  "answers within 1% of the middle value": 166,
+  "seconds a post": 0.7,
+  "cost in Rs": 0,
+  "all 200": {
+   "usual result": 1.0311,
+   "language model": 1.21,
+   "influencer intel": 0.9454,
+   "ours against the language model": {
+    "better_by": 0.2646,
+    "low": 0.1361,
+    "high": 0.3934,
+    "clear_win": true
+   },
+   "ours against the usual result": {
+    "better_by": 0.0856,
+    "low": 0.0232,
+    "high": 0.1441,
+    "clear_win": true
+   },
+   "language model against the usual result": {
+    "better_by": -0.179,
+    "low": -0.2919,
+    "high": -0.0847,
+    "clear_win": false
+   }
+  },
+  "known creators": {
+   "usual result": 0.8746,
+   "language model": 1.0597,
+   "influencer intel": 0.8406,
+   "ours against the language model": {
+    "better_by": 0.2191,
+    "low": 0.0453,
+    "high": 0.4264,
+    "clear_win": true
+   },
+   "ours against the usual result": {
+    "better_by": 0.034,
+    "low": -0.0538,
+    "high": 0.1274,
+    "clear_win": false
+   },
+   "language model against the usual result": {
+    "better_by": -0.1851,
+    "low": -0.3823,
+    "high": -0.0311,
+    "clear_win": false
+   }
+  },
+  "new creators": {
+   "usual result": 1.1876,
+   "language model": 1.3604,
+   "influencer intel": 1.0503,
+   "ours against the language model": {
+    "better_by": 0.3101,
+    "low": 0.1661,
+    "high": 0.4935,
+    "clear_win": true
+   },
+   "ours against the usual result": {
+    "better_by": 0.1373,
+    "low": 0.0621,
+    "high": 0.2244,
+    "clear_win": true
+   },
+   "language model against the usual result": {
+    "better_by": -0.1728,
+    "low": -0.3041,
+    "high": -0.07,
+    "clear_win": false
+   }
+  }
+ },
+ "Trend Scout": {
+  "average": {
+   "trend_scout": 4.6,
+   "last_month_fastest": 1.4,
+   "random": 2.0
+  },
+  "by date": [
+   {
+    "date": "2026-03-06",
+    "topics": 127,
+    "trend_scout": 4,
+    "last_month_fastest": 0,
+    "random": 2
+   },
+   {
+    "date": "2026-03-13",
+    "topics": 126,
+    "trend_scout": 5,
+    "last_month_fastest": 1,
+    "random": 2
+   },
+   {
+    "date": "2026-03-20",
+    "topics": 124,
+    "trend_scout": 5,
+    "last_month_fastest": 0,
+    "random": 2
+   },
+   {
+    "date": "2026-03-27",
+    "topics": 126,
+    "trend_scout": 5,
+    "last_month_fastest": 3,
+    "random": 2
+   },
+   {
+    "date": "2026-04-03",
+    "topics": 125,
+    "trend_scout": 4,
+    "last_month_fastest": 3,
+    "random": 2
+   }
+  ]
+ },
+ "Campaign Auditor": {
+  "creators": 401,
+  "campaign_auditor": {
+   "caught_of_10": 8.7,
+   "spikes_of_3": 2.55,
+   "gaps_of_3": 2.6,
+   "swaps_of_4": 3.55,
+   "worst_draw": 7
+  },
+  "biggest_jump_rule": {
+   "caught_of_10": 2.45,
+   "spikes_of_3": 0.65,
+   "gaps_of_3": 0.4,
+   "swaps_of_4": 1.4,
+   "worst_draw": 0
+  }
+ },
+ "Spending plan": {
+  "brief": "headset",
+  "views by date": {
+   "2026-03-06": {
+    "creators": 70,
+    "most followed": 79500399,
+    "our plan": 102321812,
+    "without Influencer Intel": 88053854,
+    "without Trend Scout": 102321812,
+    "without Campaign Auditor": 102321812,
+    "planner baseline": 88053854
+   },
+   "2026-03-13": {
+    "creators": 73,
+    "most followed": 72134733,
+    "our plan": 81681283,
+    "without Influencer Intel": 81681283,
+    "without Trend Scout": 81681283,
+    "without Campaign Auditor": 81681283,
+    "planner baseline": 81681283
+   },
+   "2026-03-20": {
+    "creators": 72,
+    "most followed": 19454877,
+    "our plan": 28515035,
+    "without Influencer Intel": 26419549,
+    "without Trend Scout": 28515035,
+    "without Campaign Auditor": 28515035,
+    "planner baseline": 26419549
+   },
+   "2026-03-27": {
+    "creators": 70,
+    "most followed": 5845973,
+    "our plan": 12551435,
+    "without Influencer Intel": 12515689,
+    "without Trend Scout": 12551435,
+    "without Campaign Auditor": 12551435,
+    "planner baseline": 12515689
+   },
+   "2026-04-03": {
+    "creators": 68,
+    "most followed": 31436483,
+    "our plan": 43306860,
+    "without Influencer Intel": 42058892,
+    "without Trend Scout": 43306860,
+    "without Campaign Auditor": 43306860,
+    "planner baseline": 42058892
+   }
+  },
+  "total views": {
+   "most followed": 208372465,
+   "our plan": 268376425,
+   "without Influencer Intel": 250729267,
+   "without Trend Scout": 268376425,
+   "without Campaign Auditor": 268376425,
+   "planner baseline": 250729267
+  },
+  "our plan against": {
+   "most followed": "+28.8%",
+   "without Influencer Intel": "+7.0%",
+   "without Trend Scout": "+0.0%",
+   "without Campaign Auditor": "+0.0%",
+   "planner baseline": "+7.0%"
+  },
+  "dates inside the 80% range": "3 of 5",
+  "20% of creators altered": {
+   "total views": {
+    "most followed": 168588988,
+    "our plan": 227172004,
+    "without Campaign Auditor": 214542076
+   },
+   "budget wasted on altered creators": {
+    "most followed": "21.3%",
+    "our plan": "3.3%",
+    "without Campaign Auditor": "22.4%"
+   }
+  }
+ },
+ "our reading of the points": {
+  "Error on later posts (12)": 12,
+  "Error on unseen creators (6)": 6,
+  "Ranges (4)": 4,
+  "Trend Scout (4)": 4,
+  "Campaign Auditor (4)": 4,
+  "Spending plan result (10)": 10
+ }
+}

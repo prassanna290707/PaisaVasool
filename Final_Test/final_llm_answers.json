@@ -1,0 +1,1008 @@
+{
+ "model": "qwen3.5:4b",
+ "settings": "Ollama, thinking off, temperature 0",
+ "prompt": "You predict how many views a new YouTube Short will get in the end.\nYou see its caption, its publishing date and the final views of 10 earlier Shorts by the same creator, oldest first.\nYour score is the average distance between the logarithm of your number and the logarithm of the real views, so being 2 times too high is as bad as being 2 times too low. Always answering the middle value of the 10 is a reasonable start. Move away from it only if the caption, the date or the pattern of the 10 gives a reason.\nReply only as JSON with one key, views: a whole number.",
+ "answers": {
+  "o6y4mDtPCFI": {
+   "views": 836501,
+   "seconds": 7.7,
+   "tokens": 304
+  },
+  "pZ72znhhWmU": {
+   "views": 3462977,
+   "seconds": 0.7,
+   "tokens": 316
+  },
+  "0co7qO7z154": {
+   "views": 954318,
+   "seconds": 0.7,
+   "tokens": 295
+  },
+  "sLha47o7RWY": {
+   "views": 3385602,
+   "seconds": 0.7,
+   "tokens": 311
+  },
+  "4wrnGufSZ2Q": {
+   "views": 168961,
+   "seconds": 0.6,
+   "tokens": 297
+  },
+  "2QsH8i8cfZw": {
+   "views": 101019,
+   "seconds": 0.6,
+   "tokens": 290
+  },
+  "Q37U8d2LZYg": {
+   "views": 48696,
+   "seconds": 0.5,
+   "tokens": 286
+  },
+  "ZlIMWxbNFpM": {
+   "views": 726669,
+   "seconds": 0.6,
+   "tokens": 303
+  },
+  "QGrdiEVKHQ8": {
+   "views": 223078,
+   "seconds": 0.6,
+   "tokens": 295
+  },
+  "EXar3b89FOE": {
+   "views": 3040,
+   "seconds": 0.6,
+   "tokens": 271
+  },
+  "m-Q0hJEzeXc": {
+   "views": 2200,
+   "seconds": 0.6,
+   "tokens": 280
+  },
+  "dXP2SQexBII": {
+   "views": 136144,
+   "seconds": 0.6,
+   "tokens": 294
+  },
+  "3igO47Sgiz8": {
+   "views": 11000,
+   "seconds": 1.0,
+   "tokens": 298
+  },
+  "Xi24ELImoZs": {
+   "views": 134612,
+   "seconds": 0.6,
+   "tokens": 289
+  },
+  "NYws6DBdYNs": {
+   "views": 1971,
+   "seconds": 0.5,
+   "tokens": 289
+  },
+  "27CeZtXX-Po": {
+   "views": 2466988,
+   "seconds": 0.6,
+   "tokens": 292
+  },
+  "3NuVcDSqL0Y": {
+   "views": 794260,
+   "seconds": 0.7,
+   "tokens": 302
+  },
+  "xRgHvkfGH2U": {
+   "views": 88915,
+   "seconds": 0.6,
+   "tokens": 283
+  },
+  "eVwYMa6MRNI": {
+   "views": 166925,
+   "seconds": 0.6,
+   "tokens": 293
+  },
+  "Ay13dPhWLGQ": {
+   "views": 23277796,
+   "seconds": 0.7,
+   "tokens": 318
+  },
+  "JapXsaEqc7s": {
+   "views": 256919,
+   "seconds": 0.6,
+   "tokens": 288
+  },
+  "Of0K9jPkdKQ": {
+   "views": 256919,
+   "seconds": 0.6,
+   "tokens": 285
+  },
+  "_WYaoStzh9w": {
+   "views": 17437,
+   "seconds": 0.7,
+   "tokens": 299
+  },
+  "wAMZgaBkMZc": {
+   "views": 137330,
+   "seconds": 0.9,
+   "tokens": 310
+  },
+  "sqD2tD5cYbo": {
+   "views": 505493,
+   "seconds": 0.6,
+   "tokens": 294
+  },
+  "YLRcHuSnxXE": {
+   "views": 13453317,
+   "seconds": 0.6,
+   "tokens": 314
+  },
+  "9SIHoOM1yB8": {
+   "views": 24298,
+   "seconds": 0.6,
+   "tokens": 301
+  },
+  "KDo-W1bdcwQ": {
+   "views": 35984,
+   "seconds": 0.6,
+   "tokens": 285
+  },
+  "KCrPjI8fs9w": {
+   "views": 17020,
+   "seconds": 0.6,
+   "tokens": 288
+  },
+  "KlezBUuhMrc": {
+   "views": 1793725,
+   "seconds": 0.6,
+   "tokens": 337
+  },
+  "NASeyHtzPrk": {
+   "views": 25688,
+   "seconds": 0.6,
+   "tokens": 282
+  },
+  "k-tv3wF5THY": {
+   "views": 1750819,
+   "seconds": 0.6,
+   "tokens": 308
+  },
+  "Xbw7Wdfb9eY": {
+   "views": 30091,
+   "seconds": 0.9,
+   "tokens": 278
+  },
+  "KUQtuvBZfEY": {
+   "views": 30000,
+   "seconds": 0.5,
+   "tokens": 291
+  },
+  "NqhraHVAfZA": {
+   "views": 149157,
+   "seconds": 0.6,
+   "tokens": 300
+  },
+  "SlDkk2HlR1k": {
+   "views": 8004,
+   "seconds": 0.5,
+   "tokens": 280
+  },
+  "VyYXDktu1yg": {
+   "views": 42849,
+   "seconds": 0.6,
+   "tokens": 280
+  },
+  "VpWgh5umxj8": {
+   "views": 58241,
+   "seconds": 0.5,
+   "tokens": 294
+  },
+  "wOc8ynYFSjQ": {
+   "views": 158966,
+   "seconds": 0.7,
+   "tokens": 293
+  },
+  "7f54CTGbDQE": {
+   "views": 11186,
+   "seconds": 0.6,
+   "tokens": 290
+  },
+  "eBrPRrBNnEg": {
+   "views": 58325,
+   "seconds": 0.6,
+   "tokens": 294
+  },
+  "P_9y1EzxiHE": {
+   "views": 36224,
+   "seconds": 0.6,
+   "tokens": 294
+  },
+  "ChlgrCmZK2I": {
+   "views": 210594,
+   "seconds": 0.6,
+   "tokens": 307
+  },
+  "t2npsoQa0uo": {
+   "views": 456302,
+   "seconds": 0.6,
+   "tokens": 304
+  },
+  "irdkCHkdOi4": {
+   "views": 28104,
+   "seconds": 0.6,
+   "tokens": 287
+  },
+  "w1d74j9Wor0": {
+   "views": 163935,
+   "seconds": 0.6,
+   "tokens": 289
+  },
+  "jJcmWIC_76U": {
+   "views": 3363,
+   "seconds": 0.5,
+   "tokens": 268
+  },
+  "LLipwbl2MdU": {
+   "views": 622727,
+   "seconds": 0.5,
+   "tokens": 295
+  },
+  "xv3WiOSlUsM": {
+   "views": 16625,
+   "seconds": 0.6,
+   "tokens": 284
+  },
+  "hbwKn1FLGJw": {
+   "views": 68641,
+   "seconds": 0.6,
+   "tokens": 283
+  },
+  "k2jQ8zGPTTk": {
+   "views": 20467,
+   "seconds": 0.6,
+   "tokens": 293
+  },
+  "5KeTSbuq8Kk": {
+   "views": 28752,
+   "seconds": 0.6,
+   "tokens": 278
+  },
+  "Lv1D2ehCdZs": {
+   "views": 10227093,
+   "seconds": 0.6,
+   "tokens": 307
+  },
+  "S1bFRMOC90k": {
+   "views": 877352,
+   "seconds": 0.6,
+   "tokens": 321
+  },
+  "bqucDCEJ_C4": {
+   "views": 5011,
+   "seconds": 0.6,
+   "tokens": 278
+  },
+  "Gs2Fll_7myk": {
+   "views": 863295,
+   "seconds": 0.6,
+   "tokens": 302
+  },
+  "ASQG5kIrx2g": {
+   "views": 1284814,
+   "seconds": 0.7,
+   "tokens": 312
+  },
+  "udg5YhGGVAI": {
+   "views": 14842,
+   "seconds": 0.6,
+   "tokens": 276
+  },
+  "18jlGosoM_c": {
+   "views": 756334,
+   "seconds": 0.6,
+   "tokens": 308
+  },
+  "e_r8fG6h1U0": {
+   "views": 393513,
+   "seconds": 1.0,
+   "tokens": 302
+  },
+  "phSEK3BO2r8": {
+   "views": 8019,
+   "seconds": 0.6,
+   "tokens": 270
+  },
+  "H0Htw27qnJ4": {
+   "views": 24908,
+   "seconds": 0.6,
+   "tokens": 289
+  },
+  "QpLQn-4ezxU": {
+   "views": 2356,
+   "seconds": 0.5,
+   "tokens": 282
+  },
+  "_0Y4aJ87A80": {
+   "views": 2387026,
+   "seconds": 0.6,
+   "tokens": 324
+  },
+  "yNJJxzyR_lk": {
+   "views": 2584475,
+   "seconds": 0.7,
+   "tokens": 313
+  },
+  "1OUzKXICJZI": {
+   "views": 8298,
+   "seconds": 0.5,
+   "tokens": 288
+  },
+  "RhmS6yr8-_U": {
+   "views": 369806,
+   "seconds": 0.7,
+   "tokens": 289
+  },
+  "OIzVDAn0dl8": {
+   "views": 5661,
+   "seconds": 0.5,
+   "tokens": 271
+  },
+  "NnwbQfemiD4": {
+   "views": 4277631,
+   "seconds": 0.7,
+   "tokens": 310
+  },
+  "Iq39_4hlSH0": {
+   "views": 5893639,
+   "seconds": 0.9,
+   "tokens": 303
+  },
+  "0w_TNjYnCho": {
+   "views": 14923,
+   "seconds": 0.6,
+   "tokens": 290
+  },
+  "2pvRJGMxOcM": {
+   "views": 1342,
+   "seconds": 0.6,
+   "tokens": 278
+  },
+  "X_hjUZ6-MAs": {
+   "views": 540318,
+   "seconds": 0.9,
+   "tokens": 306
+  },
+  "U17Cu5gWprI": {
+   "views": 365494,
+   "seconds": 0.6,
+   "tokens": 292
+  },
+  "nWrga-M2pNQ": {
+   "views": 67006,
+   "seconds": 0.6,
+   "tokens": 296
+  },
+  "QqlImn-jM5I": {
+   "views": 13155244,
+   "seconds": 0.6,
+   "tokens": 286
+  },
+  "i35fnMIV6ms": {
+   "views": 339301,
+   "seconds": 0.6,
+   "tokens": 288
+  },
+  "WxHC-PBTtFE": {
+   "views": 348949,
+   "seconds": 0.7,
+   "tokens": 315
+  },
+  "CgAVaEr-Ig0": {
+   "views": 65599,
+   "seconds": 0.6,
+   "tokens": 281
+  },
+  "-W0hwFsaf2E": {
+   "views": 3120856,
+   "seconds": 0.6,
+   "tokens": 304
+  },
+  "ersMFqrQ6WE": {
+   "views": 12001,
+   "seconds": 0.6,
+   "tokens": 279
+  },
+  "XnTu-lTTor0": {
+   "views": 532664,
+   "seconds": 0.5,
+   "tokens": 302
+  },
+  "bQEAxulI_ZE": {
+   "views": 69485,
+   "seconds": 0.6,
+   "tokens": 290
+  },
+  "IHT-rMxkOGY": {
+   "views": 400,
+   "seconds": 0.7,
+   "tokens": 284
+  },
+  "BvFkzZ6iLhg": {
+   "views": 11022727,
+   "seconds": 0.6,
+   "tokens": 303
+  },
+  "Gk8RMPdtqI0": {
+   "views": 167217,
+   "seconds": 0.6,
+   "tokens": 297
+  },
+  "shIoHeZBoxk": {
+   "views": 1415022,
+   "seconds": 0.9,
+   "tokens": 295
+  },
+  "MNtpEGqme9Q": {
+   "views": 133493,
+   "seconds": 0.6,
+   "tokens": 288
+  },
+  "9it9SsaN3MM": {
+   "views": 11066,
+   "seconds": 0.6,
+   "tokens": 291
+  },
+  "PDpN9pruqAE": {
+   "views": 146672,
+   "seconds": 0.7,
+   "tokens": 316
+  },
+  "kyVLKUy58YA": {
+   "views": 187867,
+   "seconds": 0.6,
+   "tokens": 307
+  },
+  "MsmjHdAR_hg": {
+   "views": 455766,
+   "seconds": 0.6,
+   "tokens": 303
+  },
+  "VHk-DTsKycs": {
+   "views": 156812,
+   "seconds": 0.8,
+   "tokens": 307
+  },
+  "K4jv7H3ZIbs": {
+   "views": 42032,
+   "seconds": 0.6,
+   "tokens": 280
+  },
+  "RTIUwhfiazY": {
+   "views": 500000,
+   "seconds": 0.6,
+   "tokens": 307
+  },
+  "OnyDnhP0g90": {
+   "views": 12000,
+   "seconds": 0.9,
+   "tokens": 274
+  },
+  "I5IUJp3bg4w": {
+   "views": 14298,
+   "seconds": 0.5,
+   "tokens": 277
+  },
+  "NvF8RClLWfc": {
+   "views": 110074,
+   "seconds": 0.7,
+   "tokens": 298
+  },
+  "SOvKCN6NR_M": {
+   "views": 100000,
+   "seconds": 0.7,
+   "tokens": 305
+  },
+  "YvVMx3-x9ok": {
+   "views": 173379,
+   "seconds": 0.6,
+   "tokens": 288
+  },
+  "GggEL1q6q3s": {
+   "views": 6069071,
+   "seconds": 0.6,
+   "tokens": 302
+  },
+  "p33PHGm3Fyw": {
+   "views": 1720,
+   "seconds": 0.6,
+   "tokens": 293
+  },
+  "o2d4OI5lNyM": {
+   "views": 25425,
+   "seconds": 0.9,
+   "tokens": 276
+  },
+  "QPjsJX6NZlA": {
+   "views": 1421,
+   "seconds": 0.6,
+   "tokens": 277
+  },
+  "n9XO4OZCD9s": {
+   "views": 216,
+   "seconds": 0.6,
+   "tokens": 263
+  },
+  "Ux_qq0kLJjo": {
+   "views": 164390,
+   "seconds": 0.6,
+   "tokens": 283
+  },
+  "q5CK9TqEyYY": {
+   "views": 10597,
+   "seconds": 0.8,
+   "tokens": 295
+  },
+  "PiTE_9ajeFA": {
+   "views": 10977,
+   "seconds": 0.5,
+   "tokens": 259
+  },
+  "YmiRtKsU7yg": {
+   "views": 1486,
+   "seconds": 0.7,
+   "tokens": 288
+  },
+  "rU6hPFKeOsA": {
+   "views": 230202,
+   "seconds": 0.6,
+   "tokens": 301
+  },
+  "j4rtQzOsN0k": {
+   "views": 1981621,
+   "seconds": 0.9,
+   "tokens": 323
+  },
+  "sm9yo91dXcc": {
+   "views": 200,
+   "seconds": 0.7,
+   "tokens": 255
+  },
+  "beQ8TLzF5j8": {
+   "views": 1207638,
+   "seconds": 0.6,
+   "tokens": 299
+  },
+  "gZ9S2nEJ6Sc": {
+   "views": 3898,
+   "seconds": 0.5,
+   "tokens": 268
+  },
+  "GWFC2YVKtio": {
+   "views": 352688,
+   "seconds": 0.5,
+   "tokens": 310
+  },
+  "QlsVBkWiW-Y": {
+   "views": 91192,
+   "seconds": 0.6,
+   "tokens": 301
+  },
+  "Tg5-2nXBbAg": {
+   "views": 104153,
+   "seconds": 0.8,
+   "tokens": 290
+  },
+  "OjFjxxNkpbE": {
+   "views": 19191,
+   "seconds": 0.6,
+   "tokens": 276
+  },
+  "fxENgbYwpok": {
+   "views": 1540172,
+   "seconds": 0.5,
+   "tokens": 287
+  },
+  "_ZBpF96xU10": {
+   "views": 354011,
+   "seconds": 0.7,
+   "tokens": 298
+  },
+  "oWnhfBIRfiY": {
+   "views": 13558,
+   "seconds": 0.7,
+   "tokens": 290
+  },
+  "uG4v3PilvOg": {
+   "views": 14874,
+   "seconds": 0.5,
+   "tokens": 295
+  },
+  "Gq6c3STRpWM": {
+   "views": 80,
+   "seconds": 0.8,
+   "tokens": 263
+  },
+  "6iFgr_LrXu4": {
+   "views": 44335,
+   "seconds": 0.6,
+   "tokens": 299
+  },
+  "VrR6PE4rXhQ": {
+   "views": 130310,
+   "seconds": 0.7,
+   "tokens": 294
+  },
+  "w5lXZdbF8U4": {
+   "views": 565694,
+   "seconds": 0.7,
+   "tokens": 292
+  },
+  "_b0A9LewfuQ": {
+   "views": 3016913,
+   "seconds": 0.7,
+   "tokens": 320
+  },
+  "aR8opbPdA3M": {
+   "views": 73001,
+   "seconds": 0.8,
+   "tokens": 294
+  },
+  "89hUIDQ8wZM": {
+   "views": 57266,
+   "seconds": 0.6,
+   "tokens": 293
+  },
+  "ct-9mgem_tY": {
+   "views": 1554525,
+   "seconds": 0.7,
+   "tokens": 314
+  },
+  "-R7YUT6970I": {
+   "views": 830862,
+   "seconds": 0.9,
+   "tokens": 298
+  },
+  "ZbqCWDE3oy8": {
+   "views": 71784,
+   "seconds": 0.6,
+   "tokens": 294
+  },
+  "wX9MNyU0Xz8": {
+   "views": 90272,
+   "seconds": 0.6,
+   "tokens": 288
+  },
+  "Nk7m0ielhgk": {
+   "views": 157541,
+   "seconds": 0.6,
+   "tokens": 284
+  },
+  "3ZTeivf-ANM": {
+   "views": 76720,
+   "seconds": 0.6,
+   "tokens": 295
+  },
+  "kQF7TTjP_y0": {
+   "views": 116474,
+   "seconds": 0.7,
+   "tokens": 289
+  },
+  "CWIfU-195OU": {
+   "views": 1267,
+   "seconds": 0.6,
+   "tokens": 275
+  },
+  "zfydjzorzmk": {
+   "views": 180000,
+   "seconds": 0.6,
+   "tokens": 291
+  },
+  "lALDlLNjgMc": {
+   "views": 59182,
+   "seconds": 0.6,
+   "tokens": 292
+  },
+  "m8wHDw3G9jQ": {
+   "views": 2289489,
+   "seconds": 0.6,
+   "tokens": 295
+  },
+  "cTtXKhbCi90": {
+   "views": 83583,
+   "seconds": 0.7,
+   "tokens": 289
+  },
+  "2f10J1bn0k8": {
+   "views": 70406,
+   "seconds": 0.5,
+   "tokens": 282
+  },
+  "CyyHMfXToGc": {
+   "views": 148375,
+   "seconds": 1.0,
+   "tokens": 292
+  },
+  "GGEHJ9QyTPQ": {
+   "views": 1051671,
+   "seconds": 0.5,
+   "tokens": 301
+  },
+  "lRXjDS4kdWo": {
+   "views": 467454,
+   "seconds": 0.9,
+   "tokens": 297
+  },
+  "FdMkrUE-BfU": {
+   "views": 8731380,
+   "seconds": 0.6,
+   "tokens": 316
+  },
+  "jVf2NF3eRwg": {
+   "views": 65541,
+   "seconds": 0.6,
+   "tokens": 287
+  },
+  "eIRU-N8IuD0": {
+   "views": 17108,
+   "seconds": 0.7,
+   "tokens": 300
+  },
+  "_7kQh7uta6I": {
+   "views": 90272,
+   "seconds": 0.7,
+   "tokens": 287
+  },
+  "Af2sYq9fhFQ": {
+   "views": 127651,
+   "seconds": 0.6,
+   "tokens": 310
+  },
+  "-LkAZxwWUFo": {
+   "views": 12009,
+   "seconds": 0.6,
+   "tokens": 297
+  },
+  "WcPfx6bqDHs": {
+   "views": 364713,
+   "seconds": 0.6,
+   "tokens": 293
+  },
+  "fY0GoWZcoac": {
+   "views": 11135,
+   "seconds": 0.9,
+   "tokens": 296
+  },
+  "ZLKxncCrvRY": {
+   "views": 3546,
+   "seconds": 0.6,
+   "tokens": 266
+  },
+  "5UlDWtodHu4": {
+   "views": 78528,
+   "seconds": 0.7,
+   "tokens": 283
+  },
+  "V-74-QkI3PE": {
+   "views": 101199,
+   "seconds": 0.6,
+   "tokens": 287
+  },
+  "7BCBomhW3Dg": {
+   "views": 58545,
+   "seconds": 0.5,
+   "tokens": 297
+  },
+  "pCw0F6Al8Y4": {
+   "views": 82044,
+   "seconds": 0.5,
+   "tokens": 291
+  },
+  "9s6XBhRQues": {
+   "views": 4107,
+   "seconds": 0.7,
+   "tokens": 264
+  },
+  "It1WOMkgEEE": {
+   "views": 1152,
+   "seconds": 0.5,
+   "tokens": 278
+  },
+  "XgSkJucCwBo": {
+   "views": 32535,
+   "seconds": 0.5,
+   "tokens": 274
+  },
+  "tIvRwyZeTE4": {
+   "views": 73001,
+   "seconds": 0.6,
+   "tokens": 292
+  },
+  "DYWdPg1AkCA": {
+   "views": 1486,
+   "seconds": 0.6,
+   "tokens": 287
+  },
+  "BolsgrEa5jY": {
+   "views": 36795,
+   "seconds": 0.5,
+   "tokens": 284
+  },
+  "0l6qX-67OIk": {
+   "views": 81086,
+   "seconds": 0.6,
+   "tokens": 295
+  },
+  "41CxIEHLSD8": {
+   "views": 42301,
+   "seconds": 0.7,
+   "tokens": 299
+  },
+  "K3wmnqnlUaY": {
+   "views": 47950,
+   "seconds": 0.6,
+   "tokens": 293
+  },
+  "j44cAnYopUU": {
+   "views": 103824,
+   "seconds": 0.6,
+   "tokens": 292
+  },
+  "2HVkmMkSw9I": {
+   "views": 12380607,
+   "seconds": 0.6,
+   "tokens": 316
+  },
+  "4EuyoarPUSQ": {
+   "views": 1000000,
+   "seconds": 0.9,
+   "tokens": 288
+  },
+  "PPA9qBgyPc4": {
+   "views": 1486,
+   "seconds": 0.6,
+   "tokens": 280
+  },
+  "cqRxN1DpP-E": {
+   "views": 7150704,
+   "seconds": 0.8,
+   "tokens": 311
+  },
+  "fYuKskwmBAI": {
+   "views": 574420,
+   "seconds": 0.6,
+   "tokens": 312
+  },
+  "wY7NzDIzwZY": {
+   "views": 16345,
+   "seconds": 0.6,
+   "tokens": 278
+  },
+  "5hzHMkxcRT4": {
+   "views": 352799,
+   "seconds": 0.6,
+   "tokens": 294
+  },
+  "5N0K_kPeEoE": {
+   "views": 4367,
+   "seconds": 0.8,
+   "tokens": 264
+  },
+  "_25fhxR0PYs": {
+   "views": 1220769,
+   "seconds": 0.8,
+   "tokens": 296
+  },
+  "valRCEyUD-k": {
+   "views": 20000,
+   "seconds": 0.7,
+   "tokens": 276
+  },
+  "uSlB09Qikn0": {
+   "views": 82052,
+   "seconds": 0.6,
+   "tokens": 282
+  },
+  "Jufed5_extI": {
+   "views": 22384,
+   "seconds": 0.7,
+   "tokens": 304
+  },
+  "tMKB1_xHxMU": {
+   "views": 29000,
+   "seconds": 0.6,
+   "tokens": 278
+  },
+  "l2u7O8Pbwuw": {
+   "views": 13176919,
+   "seconds": 0.6,
+   "tokens": 303
+  },
+  "1WPU35ZcrHI": {
+   "views": 534851,
+   "seconds": 0.6,
+   "tokens": 293
+  },
+  "kR21lGq5QXo": {
+   "views": 700073,
+   "seconds": 0.7,
+   "tokens": 289
+  },
+  "Nh93Zut9HxI": {
+   "views": 9794,
+   "seconds": 0.5,
+   "tokens": 283
+  },
+  "kMvMsLhCqJI": {
+   "views": 1051671,
+   "seconds": 0.6,
+   "tokens": 300
+  },
+  "NUqgfhmm4b4": {
+   "views": 26510,
+   "seconds": 0.9,
+   "tokens": 298
+  },
+  "kqYMy_-fG2g": {
+   "views": 4995551,
+   "seconds": 0.7,
+   "tokens": 328
+  },
+  "SrI5ZhTHZq0": {
+   "views": 15859,
+   "seconds": 0.6,
+   "tokens": 287
+  },
+  "Wk5Gg6jlCmA": {
+   "views": 18962,
+   "seconds": 0.9,
+   "tokens": 296
+  },
+  "IjRLKVA8c_M": {
+   "views": 230202,
+   "seconds": 0.6,
+   "tokens": 305
+  },
+  "bvHAxS48eKQ": {
+   "views": 33434,
+   "seconds": 0.7,
+   "tokens": 273
+  },
+  "YUMvOcT51AA": {
+   "views": 21729,
+   "seconds": 0.6,
+   "tokens": 297
+  },
+  "RgQKesMCIWQ": {
+   "views": 15336,
+   "seconds": 0.7,
+   "tokens": 290
+  },
+  "MVDzLUb2spo": {
+   "views": 12009,
+   "seconds": 0.8,
+   "tokens": 291
+  },
+  "l3P1YtizC8I": {
+   "views": 4000,
+   "seconds": 0.8,
+   "tokens": 285
+  },
+  "-9AyV8pd_lg": {
+   "views": 3016913,
+   "seconds": 0.6,
+   "tokens": 319
+  },
+  "X4IvCYQ0ZgY": {
+   "views": 467454,
+   "seconds": 0.6,
+   "tokens": 292
+  },
+  "Z0CWvmcRLao": {
+   "views": 111568,
+   "seconds": 0.5,
+   "tokens": 288
+  },
+  "2SFV-EBk_Zs": {
+   "views": 1583271,
+   "seconds": 0.9,
+   "tokens": 299
+  }
+ },
+ "example of a question": "Caption: (caption)\nPublished: Friday 09 January 2026\n10 earlier results, oldest first: 1000, 1200, 900, 1500, 800, 1100, 2000, 950, 1300, 1050\nMiddle value: 1075"
+}
