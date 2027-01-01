@@ -1,0 +1,12 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "messages understood": "32 of 32",
+  "new messages understood": "10 of 10",
+  "briefs read": "6 of 6",
+  "answers with no invented number or name on the first try": "6 of 6",
+  "disagreements settled as expected": "4 of 4",
+  "seconds to read a message": 0.5,
+  "tokens used in this test": 40958,
+  "cost in Rs": 0,
+  "mistakes": []
+}
